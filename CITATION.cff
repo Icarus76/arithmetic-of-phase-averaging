@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the three preprints as one collection, indicating the individual paper and theorem when appropriate."
+title: "Arithmetic of Phase Averaging (相位平均的算术)"
+authors:
+  - family-names: "ICARUS"
+    orcid: "https://orcid.org/0009-0005-1631-8843"
+version: "R2"
+date-released: 2026-12-16
+repository-code: "https://github.com/Icarus76/arithmetic-of-phase-averaging"
+url: "https://github.com/Icarus76/arithmetic-of-phase-averaging/releases/tag/r2"
+doi: "10.5281/zenodo.25299242"
+preferred-citation:
+  type: unpublished
+  title: "Arithmetic of Phase Averaging (相位平均的算术)"
+  authors:
+    - family-names: "ICARUS"
+      orcid: "https://orcid.org/0009-0005-1631-8843"
+  year: 2026
+  version: "R2"
+  notes: "Three mathematical preprints. English and Chinese editions."
+  url: "https://github.com/Icarus76/arithmetic-of-phase-averaging/releases/tag/r2"
+  doi: "10.5281/zenodo.25299242"
+

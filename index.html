@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相位平均的算术 · 修订版 R2</title>
+<style>
+:root{color-scheme:light;--ink:#192d39;--muted:#536574;--accent:#105951;--line:#c6d0ca}*{box-sizing:border-box}
+body{margin:0;background:#fbfaf6;color:var(--ink);font:16px/1.85 "Microsoft YaHei","Noto Sans SC",sans-serif}
+main{max-width:980px;padding:50px 40px;margin:auto}
+header{border-top:3px solid var(--ink);padding-top:19px}h1,h2,.en{font-family:Georgia,"Noto Serif CJK SC",SimSun,serif}
+h1{font-size:clamp(30px,4.7vw,49px);font-weight:600;line-height:1.35;margin:26px 0 5px;letter-spacing:.05em}
+h2{font-size:22px;line-height:1.52;margin:0 0 4px}
+.en{font-size:17px;line-height:1.44;color:var(--muted);margin:0}
+header .en{font-size:22px}p{margin:10px 0 13px}small,aside,footer{font-size:14px;color:var(--muted)}
+small{letter-spacing:.07em}nav,.links{display:flex;flex-wrap:wrap;gap:10px 23px}nav{margin:29px 0 27px;gap:12px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.27em}
+a:hover,a:focus{color:#893719}
+nav a{padding:9px 18px;font-weight:600;border:1px solid var(--accent);text-decoration:none;border-radius:3px}
+nav a:first-child{background:var(--accent);color:#fff}nav a:hover,nav a:focus{background:#173b42;color:white}
+article{border-top:1px solid var(--line);display:grid;grid-template-columns:100px 1fr;padding:25px 0 28px}
+article>small{font-weight:600;color:var(--accent);padding-top:3px}.links{font-size:15px}
+details,footer{padding:16px 0;border-top:1px solid var(--line)}summary{font-weight:600;cursor:pointer}.fixes{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px 16px;font-size:15px;align-items:baseline}.fixes a{white-space:nowrap}.fixes span{padding:3px 0}.fixes b{color:var(--muted);font-weight:500}@media(max-width:535px){.fixes{font-size:14px;gap:7px 10px}}
+code{font:14px/1.8 Consolas,monospace;overflow-wrap:anywhere}footer p{margin:4px 0}
+@media(max-width:650px){main{padding:25px 20px}article{display:block}article>small{display:block;margin-bottom:7px}.links{gap:9px 17px}h2{font-size:20px}}
+</style></head><body><main>
+<header><small>ICARUS　·　数学预印本　·　R2　·　2026 年 12 月 16 日</small><h1>相位平均的算术</h1>
+<p class="en" lang="en">Arithmetic of Phase Averaging</p>
+<nav aria-label="合订本"><a href="phase-averaging-zh.pdf">中文合订本　68 页</a><a href="phase-averaging-en.pdf">English collection　60 pages</a><a href="REVISIONS.md">修订说明</a></nav>
+<p>三篇论文各自编号。合订本从总论读起，左侧书签可以直达各节及附录。中英文的定理号与公式号相同，页码按各自版式编排。</p>
+<details><summary>本次修订的主要位置</summary><p>以下页码对应单行本。点击页码可直接查看相应的定理、引理或附录。</p>
+<div class="fixes"><span><b>总论 0 · 定义 4.1</b><br>上支撑泛函的复基约定</span>
+<a href="Paper-0/paper-0-zh.pdf#page=7">中文 · 7</a>
+<a href="Paper-0/paper-0-en.pdf#page=7">EN · 7</a>
+<span><b>总论 0 · 引理 5.5</b><br>排序增益所需的模数与非对角条件</span>
+<a href="Paper-0/paper-0-zh.pdf#page=13">中文 · 13</a>
+<a href="Paper-0/paper-0-en.pdf#page=12">EN · 12</a>
+<span><b>总论 0 · 定理 5.7</b><br>重数反演的条件及模数为一的反例</span>
+<a href="Paper-0/paper-0-zh.pdf#page=14">中文 · 14</a>
+<a href="Paper-0/paper-0-en.pdf#page=13">EN · 13</a>
+<span><b>专论 I · 定理 1.1</b><br>依次取极限和参数允许范围</span>
+<a href="Paper-I/paper-I-zh.pdf#page=2">中文 · 2</a>
+<a href="Paper-I/paper-I-en.pdf#page=2">EN · 2</a>
+<span><b>专论 I · 引理 3.2</b><br>入选概率和为零的分支</span>
+<a href="Paper-I/paper-I-zh.pdf#page=6">中文 · 6</a>
+<a href="Paper-I/paper-I-en.pdf#page=5">EN · 5</a>
+<span><b>专论 I · 引理 5.2</b><br>全部改动的标签与块外差值</span>
+<a href="Paper-I/paper-I-zh.pdf#page=12">中文 · 12</a>
+<a href="Paper-I/paper-I-en.pdf#page=11">EN · 11</a>
+<span><b>专论 II · 定理 3.1</b><br>正整数容量与误差范围</span>
+<a href="Paper-II/paper-II-zh.pdf#page=4">中文 · 4</a>
+<a href="Paper-II/paper-II-en.pdf#page=4">EN · 4</a>
+<span><b>专论 II · 定理 4.4</b><br>首次分离和阶数下界</span>
+<a href="Paper-II/paper-II-zh.pdf#page=9">中文 · 9</a>
+<a href="Paper-II/paper-II-en.pdf#page=8">EN · 8</a>
+<span><b>专论 II · 命题 6.2</b><br>非对称相移下的谱投影平均</span>
+<a href="Paper-II/paper-II-zh.pdf#page=15">中文 · 15</a>
+<a href="Paper-II/paper-II-en.pdf#page=13">EN · 13</a>
+<span><b>专论 II · 命题 7.1</b><br>连续模型的两种容差范围</span>
+<a href="Paper-II/paper-II-zh.pdf#page=16">中文 · 16</a>
+<a href="Paper-II/paper-II-en.pdf#page=14">EN · 14</a>
+<span><b>专论 II · 附录 D</b><br>余数为零的公式和行列严格排序</span>
+<a href="Paper-II/paper-II-zh.pdf#page=20">中文 · 20</a>
+<a href="Paper-II/paper-II-en.pdf#page=17">EN · 17</a></div></details></header>
+<article><small>总论　0</small><div>
+<h2>相位平均的算术：谱三元组、算术率失真与几何反演</h2>
+<p class="en" lang="en">Arithmetic of phase averaging. Spectral triples, arithmetic rate–distortion and inverse geometry</p>
+<p>同样六个单位的能量，排成 6 × 1 与 3 × 2 两种矩形，容量少一个单位就能看出差别。第 5 节比较高斯探针和对称两点探针，给出在相同读数预算下恢复能量表的噪声界。</p>
+<div class="links"><a href="Paper-0/paper-0-zh.pdf">中文 PDF · 20 页</a><a href="Paper-0/paper-0-en.pdf">English PDF · 18 pages</a><a href="Paper-0/paper-0-en.tex" download>英文 LaTeX</a><a href="Paper-0/paper-0-zh.pdf#page=9">定理 5.2</a></div>
+</div></article>
+<article><small>专论　I</small><div>
+<h2>最小公倍数张量的算术率失真与临界相变</h2>
+<p class="en" lang="en">Arithmetic rate–distortion and critical scaling of least common multiple tensors</p>
+<p>从一个频带上的整除计数出发，计算最低网格误差稍微放宽后可以节省的切片数。定理 1.1 给出依次取极限的端点定律，附录 B 用两条计算路径核算三阶常数。</p>
+<div class="links"><a href="Paper-I/paper-I-zh.pdf">中文 PDF · 24 页</a><a href="Paper-I/paper-I-en.pdf">English PDF · 21 pages</a><a href="Paper-I/paper-I-en.tex" download>英文 LaTeX</a><a href="Paper-I/paper-I-zh.pdf#page=2">定理 1.1</a></div>
+</div></article>
+<article><small>专论　II</small><div>
+<h2>有损谱几何与等谱空间的算术辨识</h2>
+<p class="en" lang="en">Lossy spectral geometry and arithmetic distinguishability of isospectral spaces</p>
+<p>在 Milnor 的两个等谱环面上保留动量的共同端点。容量乘积为 57,600 时，归一化平方失真相差 433/8784。反向固定误差时，D 型最低容量乘积仍只知落在 68,864 至 69,936 之间。</p>
+<div class="links"><a href="Paper-II/paper-II-zh.pdf">中文 PDF · 24 页</a><a href="Paper-II/paper-II-en.pdf">English PDF · 21 pages</a><a href="Paper-II/paper-II-en.tex" download>英文 LaTeX</a><a href="Paper-II/paper-II-zh.pdf#page=9">图 1</a><a href="Paper-II/paper-II-zh.pdf#page=14">定理 6.1</a></div>
+</div></article>
+<details><summary>英文源码与复算材料</summary>
+<p>每篇英文稿均为独立的 ASCII 编码 LaTeX 文件，正文、表格、参考文献及图示均内嵌。使用带 AMS 与 Latin Modern 字体的完整 TeX 发行版，在对应目录以 XeLaTeX 编译三遍即可更新引用。三份源码分别在空目录重编后，60 页英文 PDF 的渲染与交付稿一致。</p>
+<p>五个脚本在 Python 3.10 及以上版本仅需标准库，可在各篇的 <code>verification</code> 文件夹运行，例如 <code>python -I -B -S -X utf8 check_inverse.py</code>。下列链接打开对应的复算记录。</p>
+<ul>
+<li>总论核对 <a href="Paper-0/verification/check_inverse.json">矩形预算、热核矩阵、双探针反演与切片台阶</a>。</li>
+<li>专论 I 核对 <a href="Paper-I/verification/check_endpoint.json">约数分组、端点边界与直接级数</a>，以及 <a href="Paper-I/verification/check_grid.json">欧拉乘积、容量、零概率分支与舍入余量</a>。</li>
+<li>专论 II 核对 <a href="Paper-II/verification/check_graphs.json">图的枚举、首次分离及相位扰动</a>，精确正向值见 <a href="Paper-II/verification/check_roots.json">附录 D 的整数计算及构造</a>。</li>
+</ul>
+<p>每份脚本已在隔离环境下连续复算两次。有限核算用于复查文中指定的算例和界。一般性命题的论证见各篇正文与附录。</p>
+</details>
+<footer><p>作者 ICARUS　·　ORCID 0009-0005-1631-8843　·　预印本，尚未经正式同行评议。</p>
+<p>英文稿参照 <i>Arithmetic tensor geometry</i> 的 AMS 版式，中文稿增加行间、段间和公式周围留白。<a href="SHA256SUMS.txt">文件校验清单</a></p><p>© 2026 ICARUS。公开阅读与下载，作者保留版权。<a href="RIGHTS.md">版权声明</a>　<a href="README.md">引用与复算</a></p></footer>
+</main></body></html>

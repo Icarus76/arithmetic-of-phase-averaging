@@ -1,0 +1,949 @@
+% !TeX program = xelatex
+% Arithmetic of Phase Averaging, Paper II. Self-contained manuscript.
+% Compile three times with XeLaTeX. All references are embedded below.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\XeTeXversion\AtBeginDocument{\special{pdf:mapfile lm.map}}\fi
+
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsthm,mathrsfs,bm,booktabs,color,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[depth=3]{bookmark}
+\hypersetup{pdftitle={Lossy spectral geometry and arithmetic distinguishability of isospectral spaces},pdfauthor={ICARUS},pdfsubject={Arithmetic of Phase Averaging, Paper II}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\definecolor{ink}{RGB}{24,65,99}
+\newcommand{\N}{\mathbf N}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\R}{\mathbf R}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Qp}{\mathcal Q}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\vt}[1]{\boldsymbol{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\fro}[1]{\norm{#1}_{\mathrm F}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\sr}{\operatorname{sr}_{\C}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcmop}{\operatorname{lcm}}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+
+\title[Lossy spectral geometry and isospectral spaces]{\large Lossy spectral geometry and arithmetic\\ distinguishability of isospectral spaces}
+% Public preprint, revision R2.
+\author{ICARUS}
+\date{December 16, 2026}
+\makeatletter
+\let\paperdate\@date
+\let\@date\@empty
+\let\titleblock\@settitle
+\renewcommand{\@settitle}{\global\topskip=18pt\relax\titleblock
+  \ifx\authors\@empty\begingroup\centering\normalfont\normalsize\paperdate\par\endgroup\fi}
+\renewcommand{\@setauthors}{\begingroup\centering
+  \large\authors\par\vskip4pt\normalfont\normalsize\paperdate\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}
+  {.5\baselineskip \@plus .25\baselineskip \@minus .15\baselineskip}
+  {-.5em}{\normalfont\bfseries\boldmath}}
+\makeatother
+
+\begin{document}
+
+\begin{abstract}
+Milnor's two sixteen-dimensional flat tori have the same Dirac spectrum for the trivial spin structure. A common phase filter on their first momentum shells gives the same inner-product histogram, the same slice distortion curve and the same exact cost for a single triangle network. Retaining shared character labels yields a gap of exactly $433/8784$ in normalized squared distortion at edge capacity product $57\,600$. We reduce the optimization for dense graphs to counting edges in subrectangles. For a second family of cospectral graphs we find the first relative error at which the costs differ, asymptotic to $\sqrt{12/n}$.
+\end{abstract}
+\makeatletter
+\begingroup
+\let\uppercasenonmath\@gobble
+\maketitle
+\markboth{\shorttitle}{\shorttitle}
+\endgroup
+\makeatother
+
+\section{Equal spectral records and different costs}
+\subsection{How much incidence information survives?}
+Consider the flat tori $\R^{16}/(2\pi\Lambda)$ for $\Lambda_E=E_8\oplus E_8$ and $\Lambda_D=D_{16}^{+}$. Each torus has 480 momentum characters of squared length two. Applying the same phase filter to every ordered pair tells us whether the two momenta are orthogonal. The histograms of these readings agree. Keeping the row and column labels lets us ask a quantitative question. How many orthogonality relations can a triangle network retain at a given capacity?
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Observation or budget & $E_8\oplus E_8$ & $D_{16}^{+}$\\
+\midrule
+Ordered orthogonal pairs $Q^2\fro T^2$ & $175\,680$ & $175\,680$\\
+Minimum product at zero error & $230\,400$ & $230\,400$\\
+$Q^2\cD^2$ at product $57\,600$ & $118\,080$ & $126\,740$\\
+Minimum product at $Q^2\varepsilon^2=118\,080$ & $57\,600$ & $[68\,864,69\,936]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bottom right cell gives proved bounds. All other values are exact. Here $T$ is the incidence tensor of Section~\ref{sec:obs} and $Q$ is the denominator of the output grid. The last two rows fix capacity and error respectively. Agreement at the exact endpoint leaves room for different intermediate steps. We prove the entries in Theorem~\ref{th:milnor}.
+
+This is the second paper accompanying the overview \cite{P0} on admissible observations and inverse geometry. We develop the observation models for graphs and tori, their arithmetic constraints and the finite-budget arguments independently.
+
+\subsection{Levels of observation}
+Equality of discrete spectra with multiplicity gives a unitary identification of the eigenspaces. If all inputs, tests, lattices and costs travel with this identification, conjugation averages cannot distinguish the operators. Our experiments also use vertex projections on graphs, or multiplication by functions and the zero-mode projection on tori. The former let us address vertices and the latter let us observe differences of characters. Erasing the labels leaves unordered readings. Retaining them records which entries share an endpoint.
+
+Graphs exhibit the difference between the two costs directly. With $r$ slices the greatest number of directed edges retained is the maximum number covered by $r$ vertices across two sides. For a single network of capacity product $B$, under our density condition, the corresponding maximum counts edges in a rectangle of area at most $B$. The first quantity agrees for regular graphs of the same order and degree. The second also depends on adjacency. Section~\ref{sec:graph} gives one family with a persistent normalized gap and another whose first separating relative error tends to zero.
+
+\subsection{Related comparisons}
+The rook and Shrikhande graphs form a classical cospectral pair of strongly regular graphs \cite{Brouwer,BH}. Milnor's tori arise from lattices with the same length spectrum \cite{Milnor,NRR}. See \cite{MP} for the role of spin structures in the Dirac spectrum. Hamilton \cite{Ham} studied energy spectra of harmonic maps from other flat tori and higher degree theta series. Mohades \cite{Moh} studied timed heat kernels integrated along closed geodesics. We use labelled character multiplication on the first shell to compare two tradeoffs between prescribed loss and representation cost.
+
+Our three-point layout, shared indices and two kinds of error follow \cite{ATG}. In $Y=Z+G+L$ that work requires $Z\in 2^{-b}\Z$ and $G\in2^q\Z$ entrywise, with $b\ge0,q\ge1$. Here $QZ,A$ are integral entrywise and $G=KA$, giving the corresponding constraints when $Q=2^b,K=2^q$. We charge the sum of the logarithms of the three capacities of a single finite network and compare with slices \cite{Tao}. Strassen's upper support functional and its successors \cite{Str91,CVZ} optimize support after changes of basis. The budget here constrains the individual network through its finite edge capacities. Divisibility vectors in join and gcd tensors \cite{Kaa,CP} also generate shared labels. Our labels are vertices or momenta.
+
+\section{Data transported by a unitary identification}\label{sec:obs}
+\subsection{Multipliers on spectral differences}
+Let $(\mathcal A,\mathcal H,D)$ be a spectral triple. Thus $\mathcal A$ is a $*$-algebra of bounded operators on a Hilbert space, $D$ is self-adjoint with compact resolvent, and $[D,A]$ extends to a bounded operator for $A\in\mathcal A$. Write $P_\lambda$ for the spectral projections of $D$. For a real Borel function $f$, $H=f(D)$ and a finite complex measure $\mu$ define a weak operator integral by
+\begin{equation}\label{eq:phase}
+ \begin{aligned}
+ \Qp_\mu^{H}(A)&=\int\ee^{\ii xH}A\ee^{-\ii xH}\dif\mu(x),\\
+ P_\lambda\Qp_\mu^H(A)P_\eta
+ &=\widehat\mu(f(\lambda)-f(\eta))P_\lambda AP_\eta,\qquad
+ \widehat\mu(u)=\int\ee^{\ii ux}\dif\mu(x).
+ \end{aligned}
+\end{equation}
+The second line follows by computing matrix elements between two eigenspaces. For trace-class $w(D)$ and bounded $A_j$ we may read
+\[
+ \operatorname{Tr}\left(w(D)\prod_{j=1}^r\Qp_{\mu_j}^{f_j(D)}(A_j)\right).
+\]
+We also allow blocks between finite-rank projections and their Hilbert--Schmidt norms. Conjugation averaging with $f(D)=D^2$ is well defined without a further boundedness assumption on $[D^2,A]$.
+
+\begin{proposition}[Limits of unitary transport]\label{prop:unitary}
+Suppose $D'=UDU^*$ for a unitary $U$. If all admissible inputs, tests, labelled coordinate lattices, representation classes and costs are transported by $U$, corresponding spectral moments and block energies agree, as do the optimal curves in both directions. In particular, observations of this kind determined solely by eigenvalues and multiplicities cannot separate discrete isospectral systems.
+
+\end{proposition}
+\begin{proof}
+Functional calculus gives $f(D')=Uf(D)U^*$. Equation \eqref{eq:phase} gives
+$\Qp_\mu^{f(D')}(UAU^*)=U\Qp_\mu^{f(D)}(A)U^*$. The interior factors $U^*U$ cancel, and the trace and Hilbert--Schmidt norms are preserved. With labels retained, the coordinate lattices travel with them by hypothesis. Feasible representations correspond bijectively with equal errors and costs. Taking minima in each direction proves the claim. For equal discrete spectra with multiplicity, take the direct sum of unitary maps on corresponding eigenspaces.
+\end{proof}
+
+This proposition gives no assurance that a unitary intertwining the two operators $D$ will also preserve a prescribed multiplication algebra, vertex projections or momentum characters. An arbitrary orthonormal basis in a multiple eigenspace carries no canonical geometric integer lattice.
+
+\subsection{Shared endpoints}
+\begin{definition}[Incidence tensor]\label{def:inc}
+Run the same test on every ordered pair from a finite set of labels $V$ to obtain a binary matrix $Y=(Y_{uv})$. Give each outer axis a copy of $V$ and the middle axis the labels $V\times V$. Set
+\begin{equation}\label{eq:TY}
+ T_Y=\frac1Q\sum_{u,v\in V}Y_{uv}\,e_u\otimes e_{(u,v)}\otimes e_v .
+\end{equation}
+This includes all zero entries. For a graph, $Y$ is the adjacency matrix of a simple undirected graph, so each edge occurs in both directions. For a torus the labels are first-shell momenta and the entries come from phase readings. Each repeated endpoint uses the same outer vector, while each pair has its own middle coordinate.
+\end{definition}
+
+Simultaneous relabelling induces three coordinate permutations preserving the standard lattice, the error and the capacities below. We may also delete identically zero middle rows and extend by zero using the original labels. These operations prove the two inequalities between the optima. Thus proofs can work with directed edges alone even though the experiment needs no edge list in advance.
+
+\section{Rectangles for one network and covers for slices}\label{sec:rect}
+\subsection{Constraints and the two tradeoffs}
+Let $Y$ be the adjacency matrix of a simple graph of order $n$, let $\vec E$ be its directed edge set and put $m=|\vec E|$. Fix integers $Q,K\ge1$ with $M=QK\ge2$. The common feasible set requires
+\begin{equation}\label{eq:gmodel}
+ T_Y=Z+KA+L,\qquad QZ,\ A\ \text{integral entrywise},\qquad
+ \text{distortion } \fro L .
+\end{equation}
+The three axes are left, middle and right. Capacities $a,b,c$ join left to middle, middle to right and right to left respectively. We assign unit length to each of the three edges, so each logarithmic capacity enters the cost with weight one. The output and cost of one network are
+\begin{equation}\label{eq:gnet}
+  Z=\sum_{\alpha=1}^{a}\sum_{\beta=1}^{b}\sum_{\chi=1}^{c}
+  x_{\alpha\chi}\otimes y_{\alpha\beta}\otimes z_{\beta\chi},
+  \qquad W=\log_2(abc).
+\end{equation}
+The capacities are arbitrary positive integers and local vectors may be complex. Only the total output must lie on the grid. Zero output is feasible at $a=b=c=1$ and costs zero bits. Neither local precision nor correction height is charged. Write
+\[
+ \cD_Y(w)=\min_{W\le w}\fro{T_Y-Z-KA},\qquad
+ \cR_Y(\varepsilon)=\min_{\fro{T_Y-Z-KA}\le\varepsilon}W .
+\]
+Both optima use \eqref{eq:gmodel} and \eqref{eq:gnet}, with $+\infty$ for an empty minimum. Only finitely many arrays $U=QZ+MA$ occur in a bounded error ball. A cost bound also leaves only finitely many capacity triples. Thus feasible minima are attained without assuming that the image of the continuous network parametrization is closed. For real $w\ge0$ we need only consider the positive integer $B=\lfloor2^w\rfloor$. Define
+\[
+ e_Y(S,T)=\sum_{u\in S,\ v\in T}Y_{uv},\qquad
+ H_Y(B)=\max_{|S||T|\le B}e_Y(S,T).
+\]
+The two vertex subsets may overlap. We count directed edges, so an undirected edge can contribute twice in a rectangle.
+
+\begin{theorem}[Subrectangles of dense graphs]\label{th:rect}
+Let $Y$ be the adjacency matrix of a simple graph. In \eqref{eq:gmodel} take positive integers $Q,K$ with $QK\ge2$. Let $B$ be a positive integer and $\varepsilon\ge0$. For every such graph,
+\begin{equation}\label{eq:rectgeneral}
+ H_Y(B)\le m-Q^2\cD_Y(\log_2 B)^2
+ \le\min\{m,\max(H_Y(B),\lfloor B/2\rfloor)\}.
+\end{equation}
+If $n\ge2$ and
+\begin{equation}\label{eq:density}
+ \frac{m}{n^2}\ge \frac{n}{2(n-1)},
+\end{equation}
+then the two optimal values are
+\begin{equation}\label{eq:rect}
+ \begin{aligned}
+ Q^2\cD_Y(\log_2 B)^2&=m-H_Y(B),\\
+ 2^{\cR_Y(\varepsilon)}
+ &=\min\{\max(1,|S||T|):e_Y(S,T)\ge m-\lfloor Q^2\varepsilon^2\rfloor\}.
+ \end{aligned}
+\end{equation}
+If in addition there are no isolated vertices, then $2^{\cR_Y(0)}=n^2$.
+
+\end{theorem}
+\begin{proof}
+For nonempty $S,T$ take $(a,b,c)=(|S|,|T|,1)$. Let the outer axes output the coordinate vectors of the selected vertices. For each $(u,v)$ the middle axis outputs $Y_{uv}e_{(u,v)}/Q$. With $A=0$ the scaled squared loss is exactly $m-e_Y(S,T)$. For an empty side use zero output. This proves the left inequality of \eqref{eq:rectgeneral}.
+
+\paragraph{Exact rows from an integral residual}
+Given a representation, put $D_0=Q^2\fro{T_Y-Z-KA}^2$. The residual multiplied by $Q$ is integral entrywise. Thus at most $D_0$ middle rows contain a nonzero residual. Let $F\subset\vec E$ consist of the directed edges whose entire row is correct, so $|F|\ge m-D_0$. Choose a prime $p\mid M$. These rows of $QZ$ reduce modulo $p$ to distinct matrix units. A minor of order $|F|$ in the middle flattening is nonzero modulo $p$ and hence over the complex numbers. By \eqref{eq:gnet} this flattening has rank at most $ab$. When $c\ge2$ we obtain $m-D_0\le |F|\le\lfloor B/2\rfloor$.
+
+If $c=1$, let $S_F,T_F$ be the left and right endpoints used by $F$. For each left endpoint choose an incident edge and pair its middle row with the corresponding right endpoint to form a column of the left flattening. Restrict the left axis to $S_F$. The resulting square matrix reduces to a permutation matrix modulo $p$, so $|S_F|\le a$. Similarly $|T_F|\le b$ on the right. Hence $m-D_0\le|F|\le e_Y(S_F,T_F)\le H_Y(B)$. Only the integer array $QZ$ has been reduced modulo a prime. Combining the two cases for $c$ proves \eqref{eq:rectgeneral}.
+
+\paragraph{The density boundary}
+Suppose $1\le B\le n^2$ and put $u=\lceil B/n\rceil$ and $v=\lfloor B/u\rfloor$. Then $1\le u,v\le n$. Write $B=(u-1)n+r$ with $1\le r\le n$. Thus
+\[
+ uv\ge B-(u-1)=B(1-1/n)+r/n>B(1-1/n).
+\]
+Choose two independent uniform subsets of sizes $u,v$. The expected number of directed edges is $muv/n^2$. Even at equality in \eqref{eq:density} this expectation strictly exceeds $B/2$, so the rectangle construction is optimal. For $B\ge n^2$ the entire graph is retained. Minimizing area for a required number of edges yields the inverse formula. In the absence of isolated vertices both sides must include every vertex to retain all edges.
+\end{proof}
+
+Condition \eqref{eq:density} is sufficient. Equation \eqref{eq:rect} reduces the representation problem to a finite combinatorial extremum. Computing that extremum efficiently on general inputs is a separate question.
+
+\subsection{The slice curve for arbitrary graphs}
+A complex slice is a vector on one axis times an arbitrary matrix on the remaining axes. Its direction may vary by term. Write $\sr Z$ for the least slice count and $\cD_{\rm slice}(r)$ for the least distortion in \eqref{eq:gmodel} with $\sr Z\le r$. Use disjoint copies of the vertex set on the left and right, with $\vec E$ as the edges of a bipartite graph. Let $C_Y(r)$ be the largest number of edges covered by at most $r$ vertices across both sides, counting each edge once.
+
+\begin{lemma}[A diagonal congruence from a matching]\label{lem:smod}
+If an $l\times l\times l$ integer tensor $V$ is the unit diagonal modulo a prime $p$, then $\sr V=l$.
+\end{lemma}
+\begin{proof}
+For $l>0$ put $f_j(x)=V(x,x,e_j)$, so modulo $p$ we have $f_j(x)=x_j^2$. Each monomial of degree $l+1$ contains a square $x_j^2$. Choose one such square and replace it by $f_j$. The resulting square coefficient matrix is the identity modulo $p$, hence invertible over $\C$. Thus the ideal $(f_j)$ contains every monomial of degree at least $l+1$.
+
+If $V$ is a sum of $r$ slices, each slice on the first two axes supplies a linear form and each last-axis slice supplies a quadratic form. All $f_j$ belong to the ideal generated by these homogeneous forms. For the Hilbert series $H(z)$ of the quotient, adjoining a generator of degree $b$ gives $H_{\rm new}(z)\ge(1-z^b)H(z)$ for $0<z<1$. Indeed the dimension lost in degree $k$ is at most the former dimension in degree $k-b$. Starting from $(1-z)^{-l}$ gives the final lower bound $(1-z)^{r-l}$. For $r<l$ this diverges as $z\uparrow1$, contradicting vanishing in high degrees. The row expansion gives $l$ slices. The case $l=0$ is immediate.
+\end{proof}
+
+\begin{theorem}[Vertex cover formula]\label{th:cover}
+For every graph and nonnegative integer $r$,
+\begin{equation}\label{eq:cover}
+ Q^2\cD_{\rm slice}(r)^2=m-C_Y(r).
+\end{equation}
+For a $d$-regular graph the right hand side is $d(n-r)_+$.
+\end{theorem}
+\begin{proof}
+Use one outer slice per selected vertex, assigning each covered edge to just one selected endpoint. Taking $A=0$ gives the construction. Conversely use $F$ from the proof of Theorem~\ref{th:rect}. For a matching of size $l$ restrict the three axes to the matching edges and their corresponding left and right endpoints. After reindexing, $QZ$ is the unit diagonal modulo $p$. Restriction cannot increase slice count, so Lemma~\ref{lem:smod} gives $l\le r$.
+
+Take a maximum matching in $F$. Starting at unmatched left vertices, follow unmatched edges to the right and matched edges to the left. Reaching an unmatched right vertex would yield an augmenting path. The unreachable left vertices and reachable right vertices form a cover, since every neighbor of a reachable left vertex is reachable. Both ends of a matched edge are reachable or both are unreachable, so exactly one end is chosen. No unmatched vertex is chosen. The cover has the size of the matching and $|F|\le C_Y(r)$ follows. Now $m-D_0\le |F|$ gives the converse bound. In the regular case each vertex contributes at most $d$ and choosing $\min(r,n)$ vertices on the left attains the bound.
+\end{proof}
+
+\section{Two scales for cospectral graphs}\label{sec:graph}
+\subsection{Regular blow-ups and spectral energy}
+Encode $(a,b)\in(\Z/4\Z)^2$ as $4a+b$. Let $R$ be the $4\times4$ rook graph, joining distinct vertices in the same row or column. In the Shrikhande graph $S$ adjacency means that the difference belongs to
+$\{\pm(1,0),\pm(0,1),\pm(1,1)\}$. Write $A_X$ for the adjacency matrix of $X\in\{R,S\}$. We use the loopless complements. Replace each vertex by $t$ independent copies and each edge by a complete bipartite graph. Write
+\begin{equation}\label{eq:expansion}
+ Y_X(t)=(J_{16}-I_{16}-A_X)\otimes J_t,\qquad
+ G_X(t)\ \text{for the resulting graph}.
+\end{equation}
+Here $J_l$ is the all-ones matrix of order $l$. Both base graphs are 6-regular and every two distinct vertices have two common neighbors. For the rook graph consider vertices in a common row, a common column or neither. For $S$ each of the 15 nonzero residues occurs twice among the 30 ordered nonzero differences of the six generators. Thus $A_X^2=4I+2J$. On the orthogonal complement of the constants the eigenvalues are $\pm2$. Trace zero gives respective multiplicities 6 and 9. Taking complements and using the spectrum of $J_t$ gives
+\begin{equation}\label{eq:gspec}
+ \operatorname{Spec}Y_X(t)=\{(9t)^1,t^9,(-3t)^6,0^{16(t-1)}\},
+ \qquad n=16t,\quad m=144t^2 .
+\end{equation}
+Superscripts denote multiplicities. Both graphs are $9t$-regular and connected since the degree exceeds $n/2$. Their Laplacian spectra agree as well.
+
+For spectral projections $P_\lambda$ of either the adjacency or Laplacian generator and an arbitrary multiplier $f$, put $\mathcal L_f(B)=\sum_{\lambda,\eta}f(\lambda,\eta)P_\lambda BP_\eta$. Distinct spectral blocks are orthogonal in the Frobenius inner product. For a matrix unit $E_{ij}$ we have
+\begin{equation}\label{eq:energy}
+ \fro{\mathcal L_f(E_{ij})}^2
+ =\sum_{\lambda,\eta}|f(\lambda,\eta)|^2(P_\lambda)_{ii}(P_\eta)_{jj}.
+\end{equation}
+Translations and permutations within each group of copies act transitively on vertices. Each projection therefore has constant diagonal equal to its rank divided by $n$. Equation \eqref{eq:energy} agrees at every position for the two graphs. This concerns the energy of one matrix unit. Coherent superpositions of several units can have additional cross terms.
+
+By \eqref{eq:density} and Theorems~\ref{th:rect} and~\ref{th:cover},
+\begin{equation}\label{eq:shared}
+ Q^2\cD_{\rm slice}(r)^2=9t(16t-r)_+,\qquad
+ 2^{\cR_{G_X(t)}(0)}=256t^2 .
+\end{equation}
+A graph subscript means that the definition is applied to its adjacency matrix.
+
+\subsection{A common phase experiment without an edge list}
+At order $n=16t$ use the full matrix algebra on $\C^n\oplus\C^n$ and put
+\[
+ D=(4I+Y_X(t)/t)\oplus0,\qquad
+ X_0=\begin{pmatrix}0&I\\0&0\end{pmatrix}.
+\]
+The lower layer is a reference at frequency zero. Write $L_i,R_j$ for the projections onto upper vertex $i$ and lower vertex $j$ respectively. We prescribe the correspondence between layers and all these projections. The graph enters only through the generator $D$. Neither an adjacency list nor a partition into groups is supplied to the test. Shifting by 4 relative to the reference separates even the zero eigenvalue of the upper adjacency matrix from the lower layer.
+
+\begin{proposition}[A fixed probability measure on 27 phases]\label{prop:27}
+Let $x_k=2\pi k/27$ for $0\le k<27$ and set
+\begin{equation}\label{eq:27}
+ p_k=\frac1{27}\left(1+\frac{9\cos(13x_k)-3\cos x_k+\cos(5x_k)}{13}\right),
+ \qquad \nu=\sum_{k=0}^{26}p_k\delta_{x_k}.
+\end{equation}
+For either family and every $t$ the same measure gives
+\[
+  \Qp_\nu^D(X_0)=\begin{pmatrix}0&Y_X(t)/(26t)\\0&0\end{pmatrix}.
+\]
+Thus taking $Q=26t$ and testing all $(i,j)$ gives \eqref{eq:TY}.
+\end{proposition}
+\begin{proof}
+The absolute cosine coefficients sum to 13, so the weights are nonnegative. The identity $27^{-1}\sum_k\ee^{\ii h x_k}=\Id_{27\mid h}$ gives total mass one and
+\[
+\begin{array}{c|rrrrr}
+ u &0&1&4&5&13\\\hline
+ 26\widehat\nu(u)&26&-3&0&1&9
+\end{array}
+\]
+Hence $\widehat\nu(u)=(u-4)/26$ at every possible upper eigenvalue. Equation \eqref{eq:phase} gives the block identity. Take the matrix unit $J_{ji}$ mapping upper vertex $i$ back to lower vertex $j$. Then
+$\Tr(L_i\Qp_\nu^D(X_0)R_jJ_{ji})=Y_{ij}/(26t)$. By cyclicity this is also a third spectral moment with inputs $J_{ji}L_i,X_0,R_j$ and measures $\delta_0,\nu,\delta_0$.
+\end{proof}
+
+The number 27 counts phases in one average. There are $n^2$ scalar positions in the full array. Reading one phase at one position at a time requires at most $27n^2$ direct evaluations. The phases must be combined at the amplitude level. Retaining the full matrix already reconstructs the graph. Our question is how much incidence survives a specified representation cost.
+
+\begin{proposition}[Equal records after erasing shared endpoints]\label{prop:anonymous}
+Choose any finite family of measures. At each cross-layer position keep the whole vector of amplitudes produced by these measures and erase the position label. The resulting multisets of vectors agree. The mixed energy table below, measured by averaging on both sides, agrees as well.
+\end{proposition}
+\begin{proof}
+Put $Y=Y_X(t)$, $B_0=I_{16}\otimes J_t$ and $J=J_n$. In order of the upper eigenvalues $13,5,1,4$, the spectral projections are
+\[
+  \frac Jn,\quad\frac{4Y+12B_0-3J}{n},\quad
+  \frac{4B_0-4Y+2J}{n},\quad I-\frac{B_0}t .
+\]
+On the within-group zero-sum space $Y=0$. On group constants orthogonal to the global constant, $Y/t$ has just the eigenvalues $1,-3$. Substitution verifies all four projections. Each amplitude vector depends only on $(I_{ij},(B_0)_{ij},Y_{ij})$. The multiplicities on both sides are
+\[
+ \begin{array}{c|cccc}
+ \text{Triple} &(1,1,0)&(0,1,0)&(0,0,1)&(0,0,0)\\\hline
+ \text{Count}&16t&16t(t-1)&144t^2&96t^2
+ \end{array}
+\]
+
+Now sum the squared norm of $\Qp_\mu^D(X_0)C\Qp_\xi^D(X_0^*)$ over all lower-layer matrix units $C$. With $\Pi_a$ denoting the upper projections above, the coefficient of block $(a,b)$ is
+\[
+ W_{ab}=\sum_{i,j}\fro{\Pi_a E_{ij}\Pi_b}^2
+       =\rank\Pi_a\,\rank\Pi_b .
+\]
+Both weighted sums are $\sum_{a,b}|\widehat\mu(a)|^2|\widehat\xi(-b)|^2 W_{ab}$. Taking $C=R_j,\xi=\delta_0$ also recovers column $j$ of the original upper matrix. The same experiment can thus retain coordinates or just energy.
+\end{proof}
+
+\subsection{Separation at a fixed relative error}
+\begin{theorem}[Forward and inverse gaps for blow-ups]\label{th:blowup}
+Write $H_X=H_{Y_X(t)}$. At $B=32t^2$ we have
+\begin{equation}\label{eq:expsep}
+ H_S(B)=26t^2,\qquad H_R(B)\le(48-16\sqrt2)t^2,\qquad
+ \lim_{t\to\infty}H_R(32t^2)/t^2=48-16\sqrt2 .
+\end{equation}
+Thus after normalization by the common total energy, the squared distortion on the $R$ side exceeds that on the $S$ side by at least $(16\sqrt2-22)/144$. For $\varepsilon_t=\sqrt{118}\,t/Q$ we have
+\[
+ 2^{\cR_{G_S(t)}(\varepsilon_t)}\le32t^2,\qquad
+ 2^{\cR_{G_R(t)}(\varepsilon_t)}\ge(10+16\sqrt2)t^2.
+\]
+
+\end{theorem}
+\begin{proof}
+Write $F_X(i,j)$ for the largest edge count of a rectangle with exactly $i$ rows and $j$ columns in the 16-vertex complement. Appendix~\ref{app:table} gives a verifiable table. In the blow-up let $u,v\in[0,1]^{16}$ be the selected fractions on the two sides and put $x=\sum u_i,y=\sum v_i$. Dividing area by $t^2$ gives $xy$ and dividing edge count by $t^2$ gives $u^\top Y_X(1)v$. For an upper bound allow real fractions at fixed $x,y$. Holding $v$ fixed, place the mass of $u$ on groups in decreasing coefficient order, leaving at most one fractional group. Fix this new $u$ and optimize $v$ in the same way. Each vector is a convex combination of indicators of sets of consecutive sizes. Thus bilinear interpolation of $F_X$ at $(x,y)$ gives an upper bound. The four maximizing corner sets need not be compatible.
+
+Increasing fractions coordinatewise cannot decrease the count, so it suffices to consider $xy=32$. By symmetry take $2\le x\le\sqrt{32}$. Appendix~\ref{app:interp} bounds the interpolant on each interval by 26 for $S$ and by $48-16\sqrt2$ for $R$. In the complement of $S$ choose rows $\{0,1,4,5\}$ and columns $\{2,7,8,10,11,13,14,15\}$. The 26 edges attain the upper bound after taking all copies.
+
+In the complement of $R$ choose rows $\{0,1,2,3,4,5\}$ and columns $\{8,9,10,11,14,15\}$, giving 28 edges. Removing row 2 or column 8 leaves 24 edges in each case. Removing both leaves 21. Put $z=\lfloor\sqrt{32}\,t\rfloor/t$. In the two specified groups keep a fraction $z-5$ each and take the other five groups on either side in full. The scaled area is $z^2\le32$ and the scaled edge count is $21+6(z-5)+(z-5)^2=16-4z+z^2$. Letting $t\to\infty$ proves the limit.
+
+Finally, in a fractional rectangle of area $xy>32$ scale $u$ by $32/(xy)$. This loses at most $xy-32$ scaled edges. To retain 26 scaled units on the $R$ side requires $xy\ge32+26-(48-16\sqrt2)$. Theorem~\ref{th:rect} gives both assertions.
+\end{proof}
+
+For $t=1$ the following table lists exactly the exceptional budgets among the $256$ positive integer budgets of the two complements. It gives the numbers retained. The squared distortion multiplied by $Q^2$ is 144 minus the entry.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$B$&27&32&33&34&44&96&97&98\\\midrule
+$H_R(B)$&21&25&25&25&33&61&61&61\\
+$H_S(B)$&22&26&26&26&32&62&62&62\\
+\bottomrule
+\end{tabular}
+\end{center}
+Figure 1 lists row and column labels attaining both optima at $B=32$. Numbers above and to the left give column and row indices respectively. The complete table in Appendix~\ref{app:table} rules out any improvement by changing the aspect ratio.
+\begin{center}
+\begingroup\footnotesize\setlength{\tabcolsep}{3.1pt}\renewcommand{\arraystretch}{1.09}
+\newcommand{\yescell}{\textcolor{ink}{\rule{6.4pt}{6.4pt}}}
+\newcommand{\nocell}{\textcolor{black}{\raisebox{2.65pt}{\rule{6.4pt}{.7pt}}}}
+\begin{minipage}[t]{.48\linewidth}\centering
+{\small\bfseries $\overline{R}$ \quad 25 edges retained}\par\vspace{1pt}
+\begin{tabular}{@{}r*{8}{c}r@{}}
+ & 4 & 7 & 9 & 10 & 11 & 13 & 14 & 15 & Sum\\
+\midrule
+0 & \nocell & \yescell & \yescell & \yescell & \yescell & \yescell & \yescell & \yescell & 7\\
+1 & \yescell & \yescell & \nocell & \yescell & \yescell & \nocell & \yescell & \yescell & 6\\
+2 & \yescell & \yescell & \yescell & \nocell & \yescell & \yescell & \nocell & \yescell & 6\\
+4 & \nocell & \nocell & \yescell & \yescell & \yescell & \yescell & \yescell & \yescell & 6\\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\centering
+{\small\bfseries $\overline{S}$ \quad 26 edges retained}\par\vspace{1pt}
+\begin{tabular}{@{}r*{8}{c}r@{}}
+ & 2 & 7 & 8 & 10 & 11 & 13 & 14 & 15 & Sum\\
+\midrule
+0 & \yescell & \yescell & \yescell & \yescell & \yescell & \yescell & \yescell & \nocell & 7\\
+1 & \nocell & \yescell & \yescell & \yescell & \yescell & \nocell & \yescell & \yescell & 6\\
+4 & \yescell & \nocell & \nocell & \yescell & \yescell & \yescell & \yescell & \yescell & 6\\
+5 & \yescell & \yescell & \yescell & \nocell & \yescell & \yescell & \yescell & \yescell & 7\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\par\vspace{4pt}
+{\small \textsc{Figure 1.}\quad Optimal rectangles of area 32. Squares mark edges and dashes mark empty cells.}
+\endgroup
+\end{center}
+Thus the losses at $B=32$ are 119 and 118. A loss of at most 118 requires minimum areas 35 and 32 respectively. At $B=44$ the ordering reverses. With $Q=26t$ from Proposition~\ref{prop:27} the forward gap in squared distortion is at least $(16\sqrt2-22)/26^2$, independently of $t$.
+
+\subsection{The first separation from the exact endpoint}
+The preceding inverse comparison occurs at relative error $\sqrt{118/144}$. To work near the exact endpoint we change families. For $n>16$ put $p=n-16$ and join each 16-vertex complement to a complete graph on $p$ vertices by adding all cross edges. Write
+\[
+ J_R(n)=\overline R\vee K_p,\qquad J_S(n)=\overline S\vee K_p,\qquad
+ m=n(n-1)-96.
+\]
+Use the vertex incidence tensor \eqref{eq:TY} directly. The particular measure of Proposition~\ref{prop:27} applies only to the independent blow-ups.
+
+\begin{theorem}[First separation for joins]\label{th:join}
+Let $n\ge40$ be an integer and $\varepsilon\ge0$. Use positive integers $Q,K$ with $QK\ge2$ in \eqref{eq:gmodel}. The two graphs are connected and irregular. They have the same adjacency spectrum, Laplacian spectrum, degree sequence and multiset of \eqref{eq:energy} on directed edges. Their entire slice curves agree. Put $D_0=\lfloor Q^2\varepsilon^2\rfloor$, $D_*=12n-110$ and $B_X(D_0)=2^{\cR_{J_X(n)}(\varepsilon)}$. Then
+\begin{equation}\label{eq:join}
+ \begin{aligned}
+ B_R(0)&=B_S(0)=n^2,\\
+ B_R(D_0)&=B_S(D_0) &&(0\le D_0<D_*),\\
+ B_R(D_*)&=n^2-12n+35,\qquad&
+ B_S(D_*)&=n^2-12n+32.
+ \end{aligned}
+\end{equation}
+The first separating relative error is $\sqrt{(12n-110)/(n(n-1)-96)}\sim\sqrt{12/n}$.
+
+\end{theorem}
+\begin{proof}
+Call the original 16 vertices old and the added $p$ vertices new. Their degrees are $d=n-7$ and $d+6=n-1$ respectively. On the old zero-sum space the adjacency eigenvalues are $1,-3$ with multiplicities $9,6$. On the new zero-sum space the eigenvalue is $-1$ with multiplicity $p-1$. In the basis of the two normalized constant vectors the matrix is
+\[
+ \begin{pmatrix}9&4\sqrt p\\4\sqrt p&p-1\end{pmatrix}.
+\]
+The degree matrices act identically on the corresponding spaces, proving both spectral equalities. On old vertices the first two zero-sum projections have diagonal entries $9/16,6/16$. On its support the new zero-sum projection has diagonal $1-1/p$. Spectral projections on the two remaining dimensions depend only on $n$. Add projections when eigenvalues coincide. Thus \eqref{eq:energy} depends only on the types of the two endpoints, whose four counts are $144,16p,16p,p(p-1)$.
+
+\paragraph{Coverage}
+For $0\le r\le n$ we have $C_Y(r)=rd+6\min(r,p)$. Take only left vertices, choosing new vertices first, to attain the bound. If $c,e$ new vertices are chosen on the two sides and $c+e\le p$, the sum of degrees already gives the upper bound. Otherwise assume $c\ge e$. Then $c>p/2\ge12$. At least $(c-1)e\ge6(c+e-p)$ edges between selected new vertices are double counted, offsetting all excess degree. For $r\ge n$ the whole graph can be covered, so Theorem~\ref{th:cover} gives a common curve.
+
+\paragraph{Deleting rows and columns}
+Both graphs satisfy \eqref{eq:density} and have no isolated vertices. By Theorem~\ref{th:rect} we can delete $a$ rows and $b$ columns from the full rectangle, retaining area $n^2-nr+ab$ where $r=a+b$. Let $c,e$ count the deleted new vertices on the two sides and put $i=a-c,j=b-e$. The largest number of edges between the deleted rows and columns is
+\begin{equation}\label{eq:cross}
+ L_X=F_X(i,j)+cj+ei+ce-\max(0,c+e-p).
+\end{equation}
+The last term subtracts missing loops from overlapping new vertices. Attain the bound by minimizing the overlap of the new sets and choosing old sets realizing $F_X(i,j)$. The least loss for these sizes is $dr+6(c+e)-L_X$.
+
+For $r\le11$ the tables in Appendix~\ref{app:table} agree since $i+j\le11$. For $r\ge13$ the loss is at least $dr-r^2/4$. This concave function has its minimum on $[13,2n]$ at an endpoint. Subtracting $D_*$ gives $n-93/4$ and $n^2-26n+110$ respectively, both positive for $n\ge40$. This leaves $r=12$.
+
+\paragraph{The twelfth deletion}
+At $D_0=D_*$ this size is feasible exactly when $L_X-6(c+e)\ge26$. Below the threshold the right hand side is at least 27. If $c+e>0$ then $i+j\le11$, so the tables still agree. For deletions of old vertices only, symmetry leaves the following cases.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$(a,b)$ & $(0,12)$ & $(1,11)$ & $(2,10)$ & $(3,9)$ & $(4,8)$ & $(5,7)$ & $(6,6)$\\
+\midrule
+$ab$ & 0&11&20&27&32&35&36\\
+$F_R(a,b)$ &0&9&16&21&25&27&28\\
+$F_S(a,b)$ &0&9&16&22&26&27&28\\
+\bottomrule
+\end{tabular}
+\end{center}
+Before the threshold both differing entries fall short of 27, so feasibility agrees at every size. At the threshold the smallest $ab$ is 32 for $S$ and 35 for $R$. It remains to exclude mixed deletions. For $ab<32$ and $c+e>0$ the left hand side is at most $ab-6<26$. At $ab=32$ deleting at least two new vertices gives at most 20. With one new vertex the two bounds from \eqref{eq:cross} are
+\[
+ F_X(3,8)+8-6=22,\qquad F_X(4,7)+4-6=21 .
+\]
+No other value of $ab$ lies strictly between 32 and 35. For $r\le11$ the remaining area is at least $n^2-11n>n^2-12n+35$. Thus the two table values are globally optimal. Dividing the error by the common norm $\sqrt m/Q$ gives the relative threshold.
+\end{proof}
+
+\paragraph{The lower end of the size range}
+The same proof works for $35\le n<40$. Indeed $p\ge19$, so $c>p/2$ gives $c\ge10$ and $(c-1)e\ge6(c+e-p)$ since $c\le p$. The density condition and both endpoint tests for $r\ge13$ still hold. For $r\le11$ the weak inequality $n^2-11n\ge n^2-12n+35$ suffices, including equality at $n=35$. At $n=33,34$, deleting eleven old rows alone loses $11(n-7)\le D_*$ edges. The respective areas $726,782$ are already below the predicted $R$ values $728,783$. Thus 35 is the smallest uniform starting order for the two formulas at $D_*$.
+
+At fixed $Q$ the absolute error $\sqrt{12n-110}/Q$ grows with $n$, while for $Q=n$ it too tends to zero. The capacity products differ by three, corresponding to a bit gap of
+\[
+ \log_2\left(1+\frac3{n^2-12n+32}\right)\sim\frac{3}{n^2\log 2}.
+\]
+The shrinking gap has a general explanation. In a graph satisfying \eqref{eq:density} with minimum degree $d_{\min}>0$ and relative error $\delta$, each deleted row loses at least $d_{\min}$ edges. The same holds for columns counted separately. Put $\kappa=m/(nd_{\min})$. When $\kappa\delta^2<1$ we have
+\begin{equation}\label{eq:scale}
+ 2\log_2 n+2\log_2(1-\kappa\delta^2)\le
+ \cR_Y(\delta\fro{T_Y})\le2\log_2 n.
+\end{equation}
+Hence for two such sequences of equal orders and uniformly bounded $\kappa$, the difference in bit costs vanishes as $\delta\to0$. For regular graphs $\kappa=1$.
+
+\section{The first momentum shell of Milnor's tori}\label{sec:milnor}
+\subsection{Isospectrality and the spin structure}
+For $j=8,16$ write
+\[
+ D_j=\{x\in\Z^j:\textstyle\sum_i x_i\in2\Z\},\qquad
+ D_j^+=D_j\cup(D_j+\tfrac12\mathbf1),\qquad E_8=D_8^+.
+\]
+We take $\Lambda_E=E_8\oplus E_8,\Lambda_D=D_{16}^+$. Since $D_j$ has index two in $\Z^j$, adjoining the half-integral coset gives covolume one. The half-shift pairs integrally with $D_j$ and has squared norm $j/4$, so the resulting integral lattice is self-dual. For $\mathbb T_\Lambda=\R^{16}/(2\pi\Lambda)$ the momentum lattice is $\Lambda^*=\Lambda$.
+
+\begin{proposition}[Length and Dirac spectra]\label{prop:length}
+The two lattices have equal squared lengths with multiplicities. With the trivial spin structure the spin Dirac operators of the two tori are isospectral.
+\end{proposition}
+\begin{proof}
+We verify the classical identity \cite{Milnor,NRR} to fix the scale. For $0<q<1$ put
+\[
+ A=\sum_{m\in\Z}q^{m^2},\qquad
+ B=\sum_{m\in\Z}(-1)^m q^{m^2},\qquad C=\sum_{m\in\Z}q^{(m+1/2)^2}.
+\]
+Splitting by parity of the sum of the integer coordinates gives $\Theta_{D_j^+}=(A^j+B^j+C^j)/2$. In the half-integral part a single sign flip pairs the two classes. To prove $A^4=B^4+C^4$ take the orthogonal matrix
+\[
+ H=\frac12
+ \begin{pmatrix}
+ 1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1
+ \end{pmatrix}.
+\]
+We have $H^2=I$. It maps integral quadruples of odd sum bijectively to half-integral quadruples of even integral sum. Indeed, all numerators are odd and the image has sum $2x_1$. Conversely, on the latter quadruples the first numerator is even and each other numerator differs from it by twice a sum of two half-integers up to sign. The image is integral of odd sum. Flipping one sign pairs the two classes of half-integral quadruples. Hence $A^4-B^4=C^4$. Substitution yields
+\[
+ \Theta_{\Lambda_E}=\left(\frac{A^8+B^8+C^8}2\right)^2
+ =\frac{A^{16}+B^{16}+C^{16}}2=\Theta_{\Lambda_D}.
+\]
+The coefficients give lengths and multiplicities.
+
+For the trivial spin structure the operator $D$ at momentum $u$ is a self-adjoint Clifford matrix $c(u)$ satisfying $c(u)^2=|u|^2 I$. If $u\ne0$, Clifford multiplication by a unit vector perpendicular to $u$ exchanges the positive and negative eigenspaces. The eigenvalues $\pm |u|$ therefore have equal multiplicities. The zero shell consists of all constant spinors. Equality of the length spectra gives equality of the Dirac spectra. Other spin structures involve shifted momentum lattices \cite{MP} and are outside this assertion.
+\end{proof}
+
+Use the algebra $C^\infty(\mathbb T_\Lambda)$ of smooth functions, the space of square-integrable spinors and the preceding $D$. Let $R_\Lambda=\{u\in\Lambda^*:|u|^2=2\}$ and let $M_u$ denote multiplication by the character $\chi_u(x)=\ee^{\ii\langle u,x\rangle}$. On both sides allow all shell characters, their products and adjoints, and the zero-mode projection $P_0$. Put $h_0=\Tr P_0$. The normalized spinor trace requires no choice of integral basis in a multiple eigenspace.
+
+\subsection{Two phase realizations of the same incidence relation}
+\begin{proposition}[Four signed phases or at most nine probability phases]\label{prop:phase}
+For each ordered pair $u,v\in R_\Lambda$ put $A_{uv}=M_u^*M_v$. Take
+$\mu=\tfrac14\sum_{j=0}^3(-1)^j\delta_{\pi j/4}$. There is a common probability measure $\nu$ supported on $\{j\pi:-4\le j\le4\}$ such that
+\begin{equation}\label{eq:roots}
+ \begin{aligned}
+ Y_{uv}&=h_0^{-1}\Tr\!\left(P_0\Qp_\mu^{D^2}(M_u^*M_v)M_v^*M_u\right)\\
+       &=h_0^{-1}\fro{(I-P_0)\Qp_\nu^D(A_{uv})P_0}^{\,2}
+       =\Id_{\langle u,v\rangle=0}.
+ \end{aligned}
+\end{equation}
+The rule on both sides requires no prior selection of orthogonal pairs.
+
+\end{proposition}
+\begin{proof}
+Reading from right to left in the first identity, the momentum path is $0\to u\to u-v\to0$ and the squared spectral difference on its last edge is $-|u-v|^2$. Integrality of the lattices restricts $\langle u,v\rangle$ to $-2,-1,0,1,2$. The difference thus belongs to $0,-2,-4,-6,-8$. Summing fourth roots of unity shows that $\widehat\mu$ vanishes at all these points except $-4$, where it equals one. This is exactly the case $\langle u,v\rangle=0$. The signed measure of total variation one acts on amplitudes before squaring.
+
+For the implementation directly with $D$ set
+\[
+ \mathcal A_0=\{\sqrt2,\sqrt6,\sqrt8\},\qquad
+ (k_{\sqrt2},k_{\sqrt6},k_{\sqrt8})=(1,2,1),\qquad b_a=\cos(\pi k_a a).
+\]
+The three values $k_a a$ lie respectively in $(1/2,3/2)$, $(9/2,11/2)$ and $(5/2,7/2)$, so $b_a<0$. Take
+\begin{equation}\label{eq:prob}
+ \nu_a=\frac{-b_a\delta_0+(\delta_{\pi k_a}+\delta_{-\pi k_a})/2}{1-b_a},
+ \qquad \nu=\nu_{\sqrt2}*\nu_{\sqrt6}*\nu_{\sqrt8}.
+\end{equation}
+Each factor is a probability measure, with $\widehat\nu_a$ vanishing at $\pm a$ and equal to one at $\pm2$. The convolution has at most nine support points. The operator $A_{uv}$ maps the zero shell isometrically into the spinor block at momentum $v-u$, whose eigenvalues for nonzero momentum are $\pm |v-u|$. The three unwanted lengths vanish and length two passes unchanged. The projection $I-P_0$ removes the terms with $u=v$. This step is necessary since a probability measure always has Fourier transform one at zero. Taking the squared norm proves the second line.
+\end{proof}
+
+Translations give phases that cancel on closed paths or in squared moduli. Orthogonal lattice isomorphisms permute the labels. Thus the cost defined by inserting $Y$ in \eqref{eq:TY} is an isometry invariant. The four or nine phases count one filtering operation. A complete entrywise experiment uses $480^2$ ordered pairs. The prescribed inputs and reference phases retain multiplication relations unavailable from spectral data alone.
+
+\subsection{Common statistics and the exact endpoint}
+Half-integral vectors in $D_{16}^+$ have squared length at least four. The roots are precisely the $\pm e_i\pm e_j$, numbering $4\binom{16}2=480$. Each root is orthogonal to all roots of disjoint support and two with the same support, giving degree $4\binom{14}2+2=366$.
+
+Each copy of $E_8$ has $4\binom82=112$ roots on two coordinates and 128 roots of the form $(\pm1/2)^8$ with an even number of minus signs. A two-coordinate root is orthogonal to $4\binom62+2+64=126$ roots of its component. The half-integral roots here have one sign constraint on the two indicated coordinates and a parity constraint on the six remaining signs. A half-integral root is orthogonal to $2\binom82+\binom84=126$ roots in its component, where the second term corresponds to exactly four sign differences. All 240 roots of the other component are orthogonal, again giving 366.
+
+On either side the numbers of roots having inner products $-2,-1,0,1,2$ with a given root are respectively $1,56,366,56,1$. The values $\pm2$ come from the opposite and identical roots. Pair the remaining roots by sign. Both incidence graphs have $480$ vertices, are $366$-regular and satisfy \eqref{eq:density}. Appendix~\ref{app:roots} records the counts and filter values for all ordered pairs. Hence
+\begin{equation}\label{eq:equalmil}
+  m=175\,680,\quad Q^2\cD_{\rm slice}(r)^2=366(480-r)_+,\quad
+  2^{\cR(0)}=230\,400 .
+\end{equation}
+
+\section{Positive-error separation and stability for tori}\label{sec:separate}
+\subsection{Two forward extrema and the inverse budget}
+\begin{theorem}[Representation costs for Milnor's pair]\label{th:milnor}
+For the common experiment \eqref{eq:roots} and the integer model \eqref{eq:gmodel} let $B_0=57\,600$ and $\varepsilon_0=\sqrt{118\,080}/Q$. Write $D_\Lambda(B)=Q^2\cD_\Lambda(\log_2 B)^2$ and $B_\Lambda(\varepsilon)=2^{\cR_\Lambda(\varepsilon)}$. Then
+\begin{equation}\label{eq:mil}
+ \begin{aligned}
+ D_E(B_0)&=118\,080, &D_D(B_0)&=126\,740,\\
+ B_E(\varepsilon_0)&=57\,600, &68\,864&\le B_D(\varepsilon_0)\le69\,936 .
+ \end{aligned}
+\end{equation}
+Thus at budget $B_0$ the squared distortions normalized by their respective total energies differ by exactly $433/8784$. At the common relative error $\sqrt{41/61}$ the cost for type $D$ exceeds that for type $E$ by at least $\log_2(68\,864/57\,600)$ bits.
+
+\end{theorem}
+\begin{proof}
+Theorem~\ref{th:rect} reduces the question to computing or bounding $H_\Lambda(B)$. For type $E$ use one $E_8$ component for each side. This gives a full $240\times240$ rectangle. Since the number retained cannot exceed the area, $H_E(B_0)=57\,600$ and retaining this many edges requires at least this area.
+
+\paragraph{An upper bound for type $D$}
+Let $V$ be the $480\times16$ binary matrix whose rows indicate the two nonzero coordinates of each root. Let $C_{uv}$ indicate equal supports, $P_{uv}$ indicate $u=\pm v$ and $J$ be the all-ones matrix. Checking support intersections of sizes zero, one and two gives
+\begin{equation}\label{eq:matrix}
+ Y=J-VV^\top+2C-P,\qquad V^\top V=56I+4J_{16}.
+\end{equation}
+The second identity has diagonal entries $4\cdot15=60$ and off-diagonal entries four. Group together the four roots on each support. On vectors constant within groups we have $C=4I$ and $P=2I$. After removing constants, the eigenvalues of $VV^\top$ here are 56 and zero, so those of $Y$ are $-50$ and six. On vectors summing to zero in each group we have $Y=-P$ with eigenvalues $-2$ and zero. Thus $Y$ has operator norm 50 on the orthogonal complement of the constants.
+
+Center the row and column indicators and put $a=|S|,b=|T|,z=\sqrt{ab}$. Cauchy--Schwarz and $a+b\ge2z$ give
+\begin{equation}\label{eq:mix}
+ \begin{aligned}
+ e_Y(S,T)&\le\frac{366}{480}ab+
+  50\sqrt{ab(1-a/480)(1-b/480)}\\
+ &\le\frac{316}{480}z^2+50z .
+ \end{aligned}
+\end{equation}
+This upper bound is increasing. At $z=240$ it gives $49\,920$ and at $z=260$ it gives $172\,510/3<57\,600$. This spectral estimate alone gives a normalized gap of at least $8/183$ and a strict inverse separation. To find the exact value, Appendix~\ref{app:proofD} expresses the projection for the nontrivial eigenvalue of largest modulus through a sum of squared degrees on 16 coordinates. Degree constraints leave just 16 size pairs that could improve the construction below. We rule them out by support intersections.
+
+\paragraph{A feasible rectangle for type $D$}
+Take as rows all $4\binom{12}2=264$ roots supported in the first 12 coordinates. Classifying columns by the size of the intersection of their support with these coordinates gives
+\begin{center}
+\begin{tabular}{@{}crrl@{}}
+\toprule
+Size & Columns & Hits per column & Count\\\midrule
+0 & 24 & 264 & All rows are orthogonal\\
+1 & 192 & 220 & Avoid one coordinate, giving $4\binom{11}2$ choices\\
+2 & 264 & 182 & Avoid both, plus two on the same support\\
+\bottomrule
+\end{tabular}
+\end{center}
+Taking the best 218 columns gives area $57\,552\le B_0$ and retains $24\cdot264+192\cdot220+2\cdot182=48\,940$ edges. Appendix~\ref{app:proofD} gives the matching upper bound, determining the forward extremum.
+
+\paragraph{Mutually orthogonal additions for the inverse bound}
+Let $C_{12}$ denote the 264 roots in the first 12 coordinates and $A_4$ the other 216. Start with $A_4\times C_{12}$, giving $48\,576$ edges. Add as rows any 32 of the 40 roots in coordinates 1 through 5. Add 18 columns, each with one coordinate among 6 through 12 and the other among 13 through 16. There are $7\cdot4\cdot4=112$ choices. All added rows and columns are mutually orthogonal across the two sides. Each new row has 182 hits in $C_{12}$ and each new column has $366-220=146$ hits in $A_4$. Therefore
+\[
+  (216+32)(264+18)=69\,936,\qquad
+  48\,576+32\cdot182+18\cdot146+32\cdot18=57\,604 .
+\]
+This gives the inverse upper bound. For the lower bound use \eqref{eq:Uinteger} in Appendix~\ref{app:proofD}. Finally the common total in \eqref{eq:equalmil} gives
+\[
+ \frac{126\,740-118\,080}{175\,680}=\frac{433}{8784},
+ \qquad \frac{118\,080}{175\,680}=\frac{41}{61}.
+\]
+This proves \eqref{eq:mil} and the two normalized assertions.
+\end{proof}
+
+\subsection{Noise at two stages}
+\begin{proposition}[Separation margins]\label{prop:noise}
+At budget $B_0$, if the final scalar is normalized squared distortion, an absolute measurement error strictly below $433/17568$ suffices to distinguish the two candidates. For errors in the probability probe \eqref{eq:prob}, suppose the actual weights are nonnegative with sum one, their $\ell^1$ distance from the ideal weights is at most $\tau$ and each phase shifts by at most $h$. If
+\begin{equation}\label{eq:noise}
+ \rho=\tau+\sqrt8\,h\le1/10 ,
+\end{equation}
+and multiplication and zero-mode removal are exact, the perturbed optimal distortions are still strictly separated.
+
+\end{proposition}
+\begin{proof}
+For the first assertion use threshold $41/61+433/17568$. For the second let $\widetilde\nu$ denote the perturbed probability measure. If $u\ne v$, put $\omega=|v-u|$. The map $A_{uv}$ carries the zero mode isometrically onto the momentum block at $v-u$. The two Dirac eigenspaces in this block have dimension $h_0/2$ each by Proposition~\ref{prop:length}. Orthogonality therefore gives
+\[
+ \frac{1}{h_0}\fro{(I-P_0)\Qp_{\widetilde\nu}^D(A_{uv})P_0}^{\,2}
+ =\frac{|\widehat{\widetilde\nu}(\omega)|^2+
+             |\widehat{\widetilde\nu}(-\omega)|^2}{2}.
+\]
+
+This identity requires no symmetry of the perturbed phases. The two amplitudes are complex conjugates since the weights are real. At each unwanted nonzero frequency $\lambda$ the ideal amplitude vanishes, so $|\widehat{\widetilde\nu}(\lambda)|\le\tau+|\lambda|h\le\rho$. At $\lambda=\pm2$ every ideal phase contributes one and every perturbed phase has real part at least $1-2h^2$. Thus each squared modulus lies in $[1-4h^2,1]$ at these two frequencies. Since $4h^2\le\rho^2$, averaging preserves the error bound $\rho^2$. When $u=v$ the projection removes the zero mode exactly. For the measured tensor $\widetilde T$ this gives
+\[
+ Q\fro{\widetilde T-T}\le480\rho^2\le4.8 .
+\]
+At a fixed budget, distance to the same representation set is 1-Lipschitz by the triangle inequality applied in both directions. Thus $Q\cD$ changes on either side by at most $4.8$, whereas the ideal gap is at least
+\[
+ \sqrt{126\,740}-\sqrt{118\,080}
+ =\frac{8\,660}{\sqrt{126\,740}+\sqrt{118\,080}}>12>2\cdot4.8 .
+\]
+This leaves a positive separation after perturbation.
+\end{proof}
+
+The two errors here affect the final scalar and the probe respectively. A numerical error in estimating the optimum for the perturbed target must be charged separately against the remaining margin. In particular $433/17568$ is not an error allowance for each input reading.
+
+\section{Geometric information recovered by the comparison}\label{sec:limits}
+\subsection{Which arithmetic constraints enter the separation?}
+\begin{proposition}[Two continuous models]\label{prop:continuous}
+Let $Y$ be the adjacency matrix of a simple graph with $n\ge2$ satisfying \eqref{eq:density}. Let $B$ be a positive integer and $\varepsilon\ge0$. With the output grid removed and $A=0$, \eqref{eq:rect} holds even for arbitrary complex network outputs. With the grid removed and unrestricted integer corrections allowed, the minimum single-network cost is zero bits for every $\varepsilon>0$.
+\end{proposition}
+\begin{proof}
+For continuous outputs with $A=0$ the rectangle construction still applies. When $c=1$ all middle sections belong to $U\otimes V$ for outer spaces of dimensions at most $a,b$. Orthogonally projecting each section of the target retains at most the following scaled squared energy,
+\[
+ \sum_{(i,j)\in\vec E}\norm{P_Ue_i}^2\,\norm{P_Ve_j}^2 .
+\]
+Each family of weights lies in $[0,1]$ and the sums are at most $a,b$ respectively. Fixing either family gives a linear objective in the other, maximized by filling the largest coefficients first. With integral capacities one may use binary vectors. Doing this twice bounds the energy by $H_Y(B)$. When $c\ge2$ the middle flattening has rank at most $ab\le B/2$, and the nonzero middle rows of $QT_Y$ are orthonormal. Projecting onto any $ab$-dimensional row space retains energy at most $ab$. The density estimate of Theorem~\ref{th:rect} proves the first claim.
+
+For the second claim take any real tensor of order three. Index the axes from zero, with lengths $n_1,n_2,n_3$. Put $s=in_2+j$, choose an integer base $b\ge2$ and set
+\[
+ d_{sk}=\lfloor b\{T_{ijk}/K\}\rfloor,\qquad
+ z_k=\sum_{r=0}^{n_1n_2-1}d_{rk} b^{-r-1},\qquad
+ Z_{ijk}=K b^{in_2}b^j z_k .
+\]
+Take $A_{ijk}=\lfloor T_{ijk}/K\rfloor-\lfloor b^s z_k\rfloor$. The two fractional parts agree in their leading digit, giving $\fro{T-Z-KA}<K\sqrt{n_1n_2n_3}/b$. This simple tensor has all three capacities one. Take $b$ large enough. The argument requires a positive tolerance.
+\end{proof}
+
+\subsection{Scope of identification}
+A simpler test shows the role of the additional geometric data. Join distinct roots with nonzero inner product. For type $E$ there are no edges across the two components. In type $D$ roots sharing precisely one coordinate are adjacent. Disjoint supports can be joined through a support taking one coordinate from each. Roots on the same support can be joined through a third coordinate. Thus connectivity alone distinguishes the two lattices. This also shows geometrically why the tori are nonisometric.
+
+Theorem~\ref{th:milnor} quantifies the cost at a prescribed loss. For these dense relations the integer grid with corrections and direct continuous approximation have the same extremum. The comparison identifies two candidates under a specified experiment. Reconstruction of an arbitrary manifold from one network cost curve remains open, as does the exact position of the minimum area for $D_{16}^+$ within our interval at the specified tolerance.
+
+\appendix
+\section{A finite proof of the 16-vertex rectangle extrema}\label{app:table}
+We give a deterministic recurrence and all independent table entries for labels $0$ through $15$. Appendix~\ref{app:interp} uses these entries to bound the interpolants.
+
+\subsection{Computing the table from column sums}
+Write $g_j$ for the neighbor mask of column $j$, with bit $2^i$ corresponding to neighbor $i$. With the numbering of \eqref{eq:expansion} the hexadecimal masks of column zero in the two complements are $\mathtt{EEE0}$ and $\mathtt{6FC4}$. The remaining columns are translates under $(\Z/4\Z)^2$. Let $w(s)$ be the population count of mask $s$ and $s\mathbin{\&}g_j$ the bitwise intersection. For each row set $s$ compute
+\[
+ c_j(s)=w(s\mathbin{\&}g_j),\qquad
+ N_l(s)=\#\{j:c_j(s)\ge l\}.
+\]
+The sum of the largest $j$ column sums is $\sum_{l=1}^{9}\min(j,N_l(s))$, since a column contributes at most one unit at level $l$. A nonempty row set can be translated to contain zero, so only odd masks are needed. For $i\ge1$,
+\begin{equation}\label{eq:bitproof}
+ F_X(i,j)=\max_{\substack{1\le s<2^{16},\ s\ {\rm odd}\\w(s)=i}}
+ \ \sum_{l=1}^{9}\min(j,N_l(s)).
+\end{equation}
+For a finite implementation set $w(0)=0$ and use $w(2s)=w(s)$ and $w(2s+1)=w(s)+1$ in order. Run through odd $s$ from one to $65\,535$ in steps of two. Initialize $F_X=0$. For each column of row $w(s)$ replace the current entry by its maximum with the level sum in \eqref{eq:bitproof}. At each step this gives the maximum over all masks processed. The first eight rows follow. The graph names in the first column refer to the respective complements.
+\begin{center}
+\begingroup\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}cc*{16}{r}@{}}
+\toprule
+$X$ & $i\backslash j$ & 1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16\\
+\midrule
+$R$ & 1 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 9 & 9 & 9 & 9 & 9 & 9 & 9\\
+$R$ & 2 & 2 & 4 & 6 & 8 & 10 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 18 & 18 & 18 & 18\\
+$R$ & 3 & 3 & 6 & 9 & 12 & 14 & 16 & 18 & 20 & 21 & 23 & 25 & 27 & 27 & 27 & 27 & 27\\
+$R$ & 4 & 4 & 8 & 12 & 16 & 18 & 20 & 23 & 25 & 27 & 30 & 33 & 36 & 36 & 36 & 36 & 36\\
+$R$ & 5 & 5 & 10 & 14 & 18 & 21 & 24 & 27 & 30 & 33 & 36 & 39 & 42 & 43 & 44 & 45 & 45\\
+$R$ & 6 & 6 & 12 & 16 & 20 & 24 & 28 & 32 & 36 & 39 & 42 & 45 & 48 & 50 & 52 & 54 & 54\\
+$R$ & 7 & 7 & 13 & 18 & 23 & 27 & 32 & 37 & 42 & 45 & 48 & 51 & 54 & 57 & 60 & 63 & 63\\
+$R$ & 8 & 8 & 14 & 20 & 25 & 30 & 36 & 42 & 48 & 51 & 54 & 57 & 61 & 65 & 68 & 71 & 72\\
+\midrule
+$S$ & 1 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 9 & 9 & 9 & 9 & 9 & 9 & 9\\
+$S$ & 2 & 2 & 4 & 6 & 8 & 10 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 18 & 18 & 18 & 18\\
+$S$ & 3 & 3 & 6 & 9 & 12 & 14 & 16 & 18 & 20 & 22 & 24 & 25 & 26 & 27 & 27 & 27 & 27\\
+$S$ & 4 & 4 & 8 & 12 & 16 & 18 & 20 & 23 & 26 & 28 & 30 & 32 & 34 & 35 & 36 & 36 & 36\\
+$S$ & 5 & 5 & 10 & 14 & 18 & 21 & 24 & 27 & 30 & 33 & 36 & 39 & 41 & 43 & 44 & 45 & 45\\
+$S$ & 6 & 6 & 12 & 16 & 20 & 24 & 28 & 32 & 36 & 39 & 42 & 45 & 48 & 51 & 52 & 54 & 54\\
+$S$ & 7 & 7 & 13 & 18 & 23 & 27 & 32 & 37 & 42 & 45 & 48 & 51 & 55 & 58 & 60 & 63 & 63\\
+$S$ & 8 & 8 & 14 & 20 & 26 & 30 & 36 & 42 & 48 & 51 & 54 & 57 & 62 & 65 & 68 & 71 & 72\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+Row and column zero vanish. By symmetry and regularity,
+\[
+ F_X(i,j)=F_X(j,i),\qquad
+ F_X(i,j)=9(i+j-16)+F_X(16-i,16-j).
+\]
+The second identity follows by complementing both sets and summing both full margins. These two identities recover all table entries. Taking $\max_{ij\le B}F_X(i,j)$ gives the eight exceptional budgets in Section~\ref{sec:graph}. The joins require only $i+j\le12$. Entrywise comparison gives agreement for $i+j\le11$.
+
+\section{Fractional rectangle bounds for the blow-ups}\label{app:interp}
+On $[i,i+1]\times[j,j+1]$ put $f_{uv}=F_X(i+u,j+v)$ for $u,v\in\{0,1\}$. The bilinear interpolant is
+\[
+ f_{00}+(f_{10}-f_{00})(x-i)+(f_{01}-f_{00})(y-j)
+ +(f_{11}+f_{00}-f_{10}-f_{01})(x-i)(y-j).
+\]
+Set $y=32/x$. On
+\[
+ [i,i+1]\cap[32/(j+1),32/j]\cap[2,\sqrt{32}]
+\]
+the interpolant takes the form $a+bx+c/x$. The table lists all intervals of positive length, with isolated boundary points covered by continuity. Entries give $(a,b,c)$ in order.
+\begin{center}
+\small
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$i$ & $j$ & Rook complement & Shrikhande complement\\
+\midrule
+2 & $10,11$ & $(44,-3,-32)$ & $(-10,8,32)$\\
+2 & 12 & $(0,9,0)$ & $(58,-4,-64)$\\
+2 & $13,14,15$ & $(0,9,0)$ & $(0,9,0)$\\
+3 & 8 & $(53,-3,-64)$ & $(-14,6,64)$\\
+3 & 9 & $(44,-3,-32)$ & $(-14,6,64)$\\
+3 & 10 & $(44,-3,-32)$ & $(58,-4,-64)$\\
+4 & 6 & $(-14,4,96)$ & $(-14,4,96)$\\
+4 & 7 & $(53,-3,-64)$ & $(-14,4,96)$\\
+5 & $5,6$ & $(48,-2,-64)$ & $(48,-2,-64)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On both sides the last row is bounded by $48-16\sqrt2$ since $2x+64/x\ge16\sqrt2$. Check the other rows by rational arithmetic. For $R$ take $T=177/7$ and for $S$ take $T=26$. Since $x>0$, it suffices to prove
+\[
+ q(x)=-bx^2+(T-a)x-c\ge0.
+\]
+Test both endpoints and, when $b<0$, the vertex $(T-a)/(2b)$ if it lies inside. Substitution gives the following table. Rows spanning several $j$ use the smallest minimum. Each entry is the floor of 100 times that minimum.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$(i,j)$ & $(2,10\!:\!11)$ & $(2,12)$ & $(2,13\!:\!15)$ & $(3,8)$ & $(3,9)$ & $(3,10)$ & $(4,6)$ & $(4,7)$\\
+\midrule
+$\lfloor100\min q_R\rfloor$ & 285 & 342 & 770 & 114 & 283 & 281 & 0 & 0\\
+$\lfloor100\min q_S\rfloor$ & 400 & 711 & 946 & 0 & 237 & 256 & 326 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries are nonnegative and $177/7<48-16\sqrt2$. This proves the two upper bounds used in Theorem~\ref{th:blowup}.
+
+\section{Root enumeration and filter calibration}\label{app:roots}
+Doubling every root allows integer arithmetic throughout. For type $D$ enumerate pairs of nonzero coordinates with signs $\pm2$. For type $E$ use the same two-coordinate vectors within either eight-dimensional component and also enumerate the eight signs $\pm1$ with an even number of minus signs. For each ordered pair compute the integer inner product $s$. The actual inner product is $s/4$. The totals below multiply counts per root by 480. The last two lines give input differences for the $D^2$ filter and absolute spectral values for the probability probe.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$s$ & $-8$ & $-4$ & $0$ & $4$ & $8$\\\midrule
+Ordered pairs & 480 & $26\,880$ & $175\,680$ & $26\,880$ & 480\\
+$-|u-v|^2$ & $-8$ & $-6$ & $-4$ & $-2$ & 0\\
+$|u-v|$ & $\sqrt8$ & $\sqrt6$ & 2 & $\sqrt2$ & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The signed filter retains residue $4$ modulo $8$. The three factors of the probability filter remove the three nonintegral frequencies in the table and the projection removes zero. This enumeration checks the incidence matrix. Neither the spectral bound \eqref{eq:mix} nor the exact bound in the next appendix needs all subsets of the $480$ roots.
+
+\section{An extremal argument on sixteen coordinates}\label{app:proofD}
+We prove the exact forward value for type $D$ in Theorem~\ref{th:milnor}. The spectral estimate \eqref{eq:mix} treats each group of four roots on a support as part of an arbitrary real vector. It misses a constraint. Selecting $s$ roots gives sixteen coordinate counts that must be degrees of a loopless multigraph with at most four edges on each pair of coordinates.
+
+\subsection{Refining the spectral bound by coordinate degrees}
+For a root set $S$ write $s=|S|$ and $d(S)=V^\top\Id_S$, with $V$ as in \eqref{eq:matrix}. For simple graphs with $n$ vertices and $j$ edges let $D(n,j)$ be the largest sum of squared degrees. We always give $D(n,j)$ two integer arguments here to distinguish it from distortion. Set $D(n,0)=0$. For the other entries,
+\begin{equation}\label{eq:degdp}
+ D(n,j)=\max\{D(n-1,j),\ n(n-1)+4k+D(n-1,k)\},
+ \qquad k=j-n+1 .
+\end{equation}
+Drop branches with negative edge count or more than $\binom{n-1}{2}$ edges. Indeed, choose a maximum-degree vertex $u$. If a nonneighbor $w$ has positive degree, choose a neighbor $v$ of $w$ and replace $vw$ by $uw$. This increases the sum of squares by $2(d_u-d_v)+2$. Thus a maximizing graph has an isolated or a universal vertex. Deleting the former gives the first term. Deleting the latter lowers every remaining degree by one and expansion gives the second term. Both constructions are reversible.
+
+For $0\le s\le480$ write $s=4j+r$ with $0\le r<4$. Set
+\begin{equation}\label{eq:multideg}
+ M(s)=
+ \begin{cases}
+ 16D(16,j), & r=0,\\
+ 4\bigl((4-r)D(16,j)+rD(16,j+1)\bigr)-2r(4-r), & 1\le r\le3 .
+ \end{cases}
+\end{equation}
+At $s=480$ only $D(16,120)$ is needed. We claim $\norm{d(S)}_2^2\le M(s)$. Relax the multiplicity of each support to $[0,4]$ with fixed sum $s$. The sum of squares is convex. When two multiplicities are interior we may move along their constant-sum segment to an endpoint without decreasing the objective. Repeating leaves at most one partial support. For $r=0$ the degrees are four times the degrees of a simple graph with $j$ edges, giving the first bound. For $r>0$ there is exactly one partially used support. Replacing its multiplicity by zero and four gives degree vectors whose squared distance is 32. For the convex combination with weights $1-r/4,r/4$ the squared norm is the weighted mean of the squared norms minus $32(r/4)(1-r/4)$. This gives \eqref{eq:multideg}.
+
+Put $A(s)=s(480-s)/480$ and $L(s)=(M(s)-s^2/4)/56$. The centered indicator $f_S=\Id_S-(s/480)\mathbf1$ has squared norm $A(s)$. Since $V^\top V=56I+4J$, its orthogonal projection $P_- f_S$ onto the eigenspace for $-50$ satisfies
+\[
+ \norm{P_- f_S}_2^2
+ =\frac{\norm{V^\top f_S}_2^2}{56}
+ =\frac{\norm{d(S)}_2^2-s^2/4}{56}\le L(s).
+\]
+Here $V^\top f_S=d(S)-(s/8)\mathbf1$ since the column sums are 60. On the remaining nonconstant space the spectral norm is at most six. For two sets $S,T$ of sizes $a,b$ apply $2uv\le u^2+v^2$ on each orthogonal component to obtain
+\begin{align}
+ e_Y(S,T)&\le U(a,b)-\frac{22}{56}\bigl(M(a)-\norm{d(S)}_2^2+
+                                     M(b)-\norm{d(T)}_2^2\bigr),\label{eq:penalty}\\
+ U(a,b)&=\frac{61}{80}ab+3(A(a)+A(b))+22(L(a)+L(b)).\label{eq:Ub}
+\end{align}
+We can substitute each pair $1\le a\le b\le480$. More explicitly,
+\begin{equation}\label{eq:Uinteger}
+ \begin{aligned}
+ 3360 U(a,b)={}&2562ab+21\bigl(a(480-a)+b(480-b)\bigr)\\
+               &+330\bigl(4M(a)+4M(b)-a^2-b^2\bigr).
+ \end{aligned}
+\end{equation}
+For example, under $ab<68\,864$ the largest such integer is $193\,525\,641$ at $(220,313)$, strictly below $3360\cdot57\,600$. This already proves a lower bound for the inverse area.
+
+\subsection{From near-maximal degree sums to nearby extremal sets}
+Suppose for a contradiction that $ab\le57\,600$ and $e_Y(S,T)\ge48\,941$. Interchanging sides if necessary, take $a\le b$. By \eqref{eq:penalty} we must have
+\begin{equation}\label{eq:cut}
+ \delta=\left\lfloor\frac{3360U(a,b)-3360\cdot48\,941}{1320}\right\rfloor\ge0,
+ \qquad \norm{d(T)}_2^2\ge M(b)-\delta=:h .
+\end{equation}
+The table below lists all 16 possibilities. To explain the remaining columns we first convert the degree constraint into a linear one.
+
+\paragraph{Scoring supports by degree}
+Put $d=d(T)$. Give support $\{i,j\}$ score $d_i+d_j$, with four copies of every support. Take the top $b$ copies in decreasing score order, breaking ties lexicographically by the coordinate pair and then by copy index. Let $v$ be the resulting degree vector. Since $T$ itself consists of $b$ copies,
+\begin{equation}\label{eq:score}
+ v^\top d\ge d^\top d\ge h,\qquad v^\top v\ge h .
+\end{equation}
+The second inequality follows from Cauchy--Schwarz. The supports taken four times form a simple graph obtained by successively adding isolated or universal vertices. Indeed perturb the weight of coordinate $i$ to $d_i+2^{-i-2}$ for $1\le i\le16$. Pair scores are now distinct, preserving all strict comparisons and breaking ties lexicographically. If the largest and smallest weights sum to at least the cutoff, the vertex of largest weight is universal. Otherwise the smallest is isolated. Peel off these vertices successively. Empty and complete graphs are included.
+
+Thus only $2^{15}$ addition sequences need be considered. Starting from one vertex, give vertex $j+1$ either zero or $j$ edges to earlier vertices for $j=1,\ldots,15$. Keep outcomes having exactly $\lfloor b/4\rfloor$ edges and multiply all degrees by four. When $b\bmod4=r>0$, for each possible missing edge add $r$ to both endpoint degrees. Sort the resulting vectors in decreasing order, remove duplicates and discard vectors of squared norm below $h$. The table gives the number $n_v$ of remaining vectors. Some candidates may be extraneous, but after permuting $d$ in the same way the actual $v$ must be present.
+
+\paragraph{Symmetric differences from the linear constraint}
+For sorted $v$ let $C_{12}$ consist of roots supported entirely in the first 12 coordinates and let $A_5$ consist of roots meeting the first five coordinates. They use the same ordering but different partitions of the coordinates. For any reference set $P$ split the scores $v_i+v_j$ according to whether the corresponding root belongs to $P$, counting each support four times. Denote the sums of the largest $k$ terms in these two lists by $g_P(k),g_{P^c}(k)$, taking zero at $k=0$. Put
+\begin{equation}\label{eq:radius}
+ r_P(v)=\max\bigl\{b+|P|-2k:
+      g_P(k)+g_{P^c}(b-k)\ge h\bigr\}.
+\end{equation}
+Consider only $k$ for which both sums are defined. An empty feasible set may be discarded. If $|T\cap P|=k$ then $v^\top d(T)$ is at most the sum of the two partial sums. By \eqref{eq:score} we have $|T\mathbin{\triangle} P|\le r_P(v)$.
+
+Try $P=C_{12}$ first. If $r_P(v)<38$ include the radius in column $r_C$ below, taking the maximum over such vectors. For the remaining vectors use $P=A_5$ and record the corresponding maximum $r_A$. A dash means this class is empty. All computations use \eqref{eq:degdp} through \eqref{eq:radius} and two finite sorts. We derive the last column below.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$a$&$b$&$\delta$&$n_v$&$r_C$&$r_A$&Bound for $C_{12}$\\
+\midrule
+213&270&134&5&12&--&48\,792\\
+214&269&312&17&21&--&48\,866\\
+215&267&109&2&7&--&48\,794\\
+216&266&287&5&14&--&48\,868\\
+217&264&2&1&0&--&48\,758\\
+217&265&380&10&17&--&48\,905\\
+218&263&12&1&1&--&48\,756\\
+218&264&476&2&20&--&48\,940\\
+219&262&25&1&2&--&48\,754\\
+219&263&488&11&23&7&48\,938\\
+220&261&41&1&5&--&48\,752\\
+221&260&51&1&6&--&48\,750\\
+222&259&57&1&7&--&48\,748\\
+223&258&66&1&8&--&48\,746\\
+224&257&78&3&11&--&48\,744\\
+225&256&86&1&12&--&48\,742\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $(218,264)$ gives $h=23\,232-476=22\,756$. The degree vector of $C_{12}$ has twelve entries 44 and four zeros. For this vector, replacing a root by an outside root decreases the maximum score by at least 44. Thus at most ten roots can be replaced and the symmetric difference is at most 20.
+
+\subsection{Successive column and row bounds}
+Changing $l$ roots of the column set $T$, meaning a symmetric difference of size $l$, changes the difference of any two row counts by at most $l$. Each changed column contributes at most one unit to this difference. Hence two row types whose initial counts differ by more than $l$ stay in order. The same holds with rows and columns interchanged.
+
+\begin{proof}[Completion of the upper bound for type $D$]
+First suppose $|T\mathbin{\triangle} C_{12}|\le23$. Call the first 12 coordinates inner and the last four outer. Put $A_4=C_{12}^c$. Counting by the number of outer coordinates in the root support gives
+\[
+ \begin{array}{c|rrr}
+ \text{Outer coordinates} &2&1&0\\\hline
+ \text{Roots}&24&192&264\\
+ \text{Hits in }C_{12}&264&220&182\\
+ \text{Hits in }A_4&102&146&184
+ \end{array}
+\]
+The successive row gaps are $264-220=44$ and $220-182=38$, both greater than 23. All three types therefore stay in strict order. Put $p=a-216$. Since $213\le a\le225$ and there are only 24 roots with two outer coordinates, a best set of $a$ rows for fixed $T$ contains all 24. Starting from $A_4$, add $p$ inner roots if $p\ge0$. If $p<0$, remove $-p$ roots with exactly one outer coordinate. This changes at most nine rows.
+
+Against $A_4$ the descending column counts are $184,146,102$. Their gaps $38,44$ exceed nine, so the same ordering holds after the row changes. Put $q=b-264$. Since $256\le b\le270$, a best set of $b$ columns starts from $C_{12}$ and adds $q$ roots with exactly one outer coordinate if $q\ge0$, or removes $-q$ inner roots if $q<0$. Neither replacement decreases the edge count.
+
+The original rectangle $A_4\times C_{12}$ has $48\,576$ edges. The cross term between modifications is at most $pq$ for equal signs and nonpositive for opposite signs. With $v_+=\max(v,0)$ and $v_-=\min(v,0)$ the edge count is bounded by
+\begin{equation}\label{eq:finalD}
+  48\,576+182p_++220p_-+146q_++184q_-+(pq)_+ .
+\end{equation}
+These are the entries in the last column, all at most $48\,940$.
+
+Only $(a,b)=(219,263)$ can have $|T\mathbin{\triangle} A_5|\le7$. Now call the first five coordinates outer and the other eleven inner. The set $A_5$ has size 260 and its complement $C_{11}$ size 220. In order of $0,1,2$ outer coordinates the counts against $A_5$ are $220,186,146$ and those against $C_{11}$ are $146,180,220$. The row gaps $34,40$ exceed seven, so the best 219 rows delete just one root from $C_{11}$. The column gaps $34,40$ exceed this one deletion. Thus the best 263 columns add three inner roots to $A_5$. Hence the edge count is at most
+$48\,400-220+3\cdot146=48\,618$. This exhausts the cases and contradicts the assumption. By the construction of Section~\ref{sec:separate}, $H_D(57\,600)=48\,940$.
+\end{proof}
+
+\clearpage
+\begin{thebibliography}{Str91x}
+\setlength{\itemsep}{5pt plus 1pt minus 1pt}
+
+\bibitem[ATG]{ATG} OpenAI.
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}}.
+Manuscript dated 9 December 2026, OpenAI/math, 11 December 2026 release. See the results on three-point layouts and the two distortion models.
+\bibitem[Str91]{Str91} V. Strassen.
+\href{https://doi.org/10.1515/crll.1991.413.127}{Degeneration and complexity of bilinear maps: some asymptotic spectra}.
+\emph{J. Reine Angew. Math.} \textbf{413} (1991), 127--180.
+\bibitem[CVZ]{CVZ} M. Christandl, P. Vrana and J. Zuiddam.
+Universal points in the asymptotic spectrum of tensors. \arxiv{1709.07851}.
+\bibitem[Tao]{Tao} T. Tao.
+\href{https://terrytao.wordpress.com/2016/05/18/a-symmetric-formulation-of-the-croot-lev-pach-ellenberg-gijswijt-capset-bound/}{A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound}.
+\emph{What's New}, 18 May 2016.
+\bibitem[Kaa]{Kaa} V. Kaarnioja.
+On the structure of join tensors with applications to tensor eigenvalue problems. \arxiv{1705.06313}.
+\bibitem[CP]{CP} P. N. Choudhury and K. Panigrahy.
+\href{https://doi.org/10.1016/j.laa.2025.11.007}{Positivity of GCD tensors and their determinants}.
+\emph{Linear Algebra Appl.} \textbf{731} (2026), 22--40.
+
+\bibitem[BH]{BH} A. E. Brouwer and W. H. Haemers.
+\href{https://doi.org/10.1007/978-1-4614-1939-6}{\emph{Spectra of Graphs}}. Springer, 2012.
+\bibitem[Bro]{Brouwer} A. E. Brouwer.
+\href{https://aeb.win.tue.nl/drg/graphs/Shrikhande.html}{The Shrikhande graph}. Distance-regular graphs database, Eindhoven University of Technology.
+\bibitem[Mil]{Milnor} J. Milnor.
+\href{https://doi.org/10.1073/pnas.51.4.542}{Eigenvalues of the Laplace operator on certain manifolds}.
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{51} (1964), 542.
+\bibitem[NRR]{NRR} E. Nilsson, J. Rowlett and F. Rydell.
+The isospectral problem for flat tori from three perspectives. \arxiv{2110.09457}.
+\bibitem[MP]{MP} R. Miatello and R. Podest{\'a}.
+The spectrum of twisted Dirac operators on compact flat manifolds. \arxiv{math/0312004}.
+\bibitem[Ham]{Ham} M. J. D. Hamilton.
+Milnor's isospectral tori and harmonic maps. \arxiv{2008.01043}.
+\bibitem[Moh]{Moh} H. Mohades.
+Fixed-time heat kernel integrals on flat tori: a finer invariant than the heat trace. \arxiv{2611.29403}.
+
+\bibitem[P0]{P0} ICARUS. \emph{Arithmetic of Phase Averaging. Spectral Triples, Arithmetic Rate--Distortion and Inverse Geometry}. Companion overview, manuscript, 16 December 2026.
+\end{thebibliography}
+\end{document}
