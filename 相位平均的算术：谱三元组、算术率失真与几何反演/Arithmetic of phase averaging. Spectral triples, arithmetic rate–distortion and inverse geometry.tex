@@ -1,0 +1,931 @@
+% !TeX program = xelatex
+% Arithmetic of Phase Averaging, Paper 0. Self-contained manuscript.
+% Compile three times with XeLaTeX. All references are embedded below.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\XeTeXversion\AtBeginDocument{\special{pdf:mapfile lm.map}}\fi
+
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsthm,mathrsfs,bm,booktabs,color,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[depth=3]{bookmark}
+\hypersetup{pdftitle={Arithmetic of phase averaging. Spectral triples, arithmetic rate--distortion and inverse geometry},pdfauthor={ICARUS},pdfsubject={Arithmetic of Phase Averaging, Paper 0}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\definecolor{ink}{RGB}{24,65,99}
+\newcommand{\N}{\mathbf N}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\R}{\mathbf R}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Qp}{\mathcal Q}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\vt}[1]{\boldsymbol{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\fro}[1]{\norm{#1}_{\mathrm F}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\sr}{\operatorname{sr}_{\C}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcmop}{\operatorname{lcm}}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+
+\title[Arithmetic of phase averaging]{\large Arithmetic of phase averaging.\\ Spectral triples, arithmetic rate--distortion and inverse geometry}
+% Revision R3.
+\author{ICARUS}
+\date{December 17, 2026}
+\makeatletter
+\let\paperdate\@date
+\let\@date\@empty
+\let\titleblock\@settitle
+\renewcommand{\@settitle}{\global\topskip=18pt\relax\titleblock
+  \ifx\authors\@empty\begingroup\centering\normalfont\normalsize\paperdate\par\endgroup\fi}
+\renewcommand{\@setauthors}{\begingroup\centering
+  \large\authors\par\vskip4pt\normalfont\normalsize\paperdate\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}
+  {.5\baselineskip \@plus .25\baselineskip \@minus .15\baselineskip}
+  {-.5em}{\normalfont\bfseries\boldmath}}
+\makeatother
+
+\begin{document}
+
+\begin{abstract}
+Phase averaging selects spectral differences through the Fourier transform of a measure. Squaring and summing over spectral blocks gives a mixed energy table. Retaining the common endpoints of matrix units gives an incidence tensor. We define distortion and cost on the same class of representations. For absolute gaps $0,\ldots,L$ on both sides and a common budget of $(L+1)^2$ scalar readings, the worst-case noise amplification in recovering the table is $\Lambda_L\exp(c_*L+O(\log(L+1)))$ for Gaussian averages and $(3+o(1))\Lambda_L$ for symmetric two-point averages, with $\Lambda_L\asymp L$. Directional observations on a twisted circle and multiplicity recovery on finite spectral shells show how additional data can change or recover cost thresholds. For integer coefficients on an initial interval, the critical sieve constant is the asymptotic ratio of the minimum energy to the unrestricted real minimum. We relate its Poisson--Dirichlet representation to the price of removing divisor labels. With full divisor observations and ties rounded up, a nonnegative optimal sieve requires $\log_2\log N+O(1)$ successive roundings along a shortest chain retaining a nonzero final value.
+\end{abstract}
+\makeatletter
+\begingroup
+\let\uppercasenonmath\@gobble
+\maketitle
+\markboth{\shorttitle}{\shorttitle}
+\endgroup
+\makeatother
+
+\section{From six units to five}\label{sec:example}
+\subsection{Two rectangles of equal energy}
+Consider three eigenvalues $0,1,2$ with multiplicities $h,h,k$, where $1\le k\le h$. Fix orthonormal bases in their eigenspaces. The operator $A$ maps the middle space isometrically onto the zero eigenspace in basis order, and $B$ embeds the eigenspace at two into the first $k$ coordinates of the middle space. All other blocks vanish. Insert the matrix units $E_{ij}$ one at a time into the middle block. Then $AE_{ij}B$ is an outer matrix unit for $1\le i\le h,1\le j\le k$ and zero otherwise. Both absolute gaps are one. Recording squared energy alone shows $hk$ units concentrated at a single position.
+
+Apply a Gaussian conjugation average of variance $2\log Q$ on the right, leaving the left unchanged, with $Q\ge1$ integral. The multiplier formula of Section~\ref{sec:phase} gives amplitude $1/Q$ on the right. Retaining the input and endpoint coordinates and deleting identically zero middle rows gives
+\begin{equation}\label{eq:rectangle}
+ T_{h,k}=\frac1Q\sum_{i=1}^{h}\sum_{j=1}^k e_i\otimes e_{ij}\otimes e_j .
+\end{equation}
+Deletion of identically zero coordinates and extension by zero are integral local maps preserving feasibility in the two directions. Interchanging endpoints covers $h<k$.
+
+Fix an integer $K\ge2$. The output $Z$ and correction $A_0$ must have $QZ,A_0$ integral entrywise, with error $\fro{T_{h,k}-Z-KA_0}$. A network on an equilateral triangle has positive integer capacities $a,b,c$ on the left-middle, middle-right and right-left edges. Its output is
+\begin{equation}\label{eq:onetensor}
+ Z=\sum_{\alpha=1}^a\sum_{\beta=1}^b\sum_{\chi=1}^c
+ x_{\alpha\chi}\otimes y_{\alpha\beta}\otimes z_{\beta\chi}.
+\end{equation}
+Only the total output must lie on the grid. Local vectors may be complex. Write $\cD(\log_2 B)$ for the least error under $abc\le B$, with $B$ a positive integer.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Reading or cost & $6\times1$ & $3\times2$\\
+\midrule
+Mixed energy $W_{11}$ before filtering & 6 & 6\\
+Minimum capacity product at zero error & 6 & 6\\
+Units retained at product budget 5 & 5 & 4\\
+$Q^2\cD(\log_2 5)^2$ & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[The entire curve of a single rectangle]\label{th:rectangle}
+Let $1\le k\le h$, $Q\ge1$, $K\ge2$ and $B\ge1$ be integers. For $T_{h,k}=Q^{-1}\sum_{i\le h,j\le k}e_i\otimes e_{ij}\otimes e_j$, minimize $\fro{T_{h,k}-Z-KA_0}$ over a single triangle network of capacity product at most $B$, with $QZ$ and $A_0$ integral. The minimum is $\cD(\log_2 B)$.
+Let $H_{h,k}(B)=\max\{uv:1\le u\le h,\ 1\le v\le k,\ uv\le B,\ u,v\in\N\}$. Then
+\begin{equation}\label{eq:single}
+ Q^2\cD(\log_2 B)^2=hk-H_{h,k}(B).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take $a=u,b=v,c=1$. On the outside choose coordinate vectors for $u$ rows and $v$ columns. Put the corresponding $e_{ij}/Q$ in the middle and take $A_0=0$. This retains exactly $uv$ entries.
+
+Conversely, for any feasible output multiply the total residual by $Q$. This gives an integer tensor of squared norm $d_0$. At least $hk-d_0$ middle rows are exact. Denote them by $F$. For a prime $p\mid QK$ each exact row of $QZ$ reduces modulo $p$ to the corresponding matrix unit. Thus the middle flattening has a minor of order $|F|$ nonzero modulo $p$ and complex rank at least $|F|$. Equation \eqref{eq:onetensor} bounds this rank by $ab$. If $c=1$, choose one exact row for each left endpoint present. Use this row and its right endpoint as a column of the left flattening. Restricting to those left endpoints gives a minor invertible modulo $p$. Thus there are at most $a$ left endpoints and similarly at most $b$ right endpoints, so $|F|\le H_{h,k}(B)$.
+
+If $c\ge2$ then $|F|\le B/2$. When $B\le h$ take $(u,v)=(B,1)$. For $h<B\le hk$ take $(h,\lfloor B/h\rfloor)$. Since $\lfloor x\rfloor>x/2$ for $x\ge1$ the area exceeds $B/2$. For $B>hk$ we may retain everything. Hence in every case $hk-d_0\le H_{h,k}(B)$ and optimization proves the claim. The argument reduces only the scaled integer output modulo a prime.
+\end{proof}
+
+\begin{corollary}[Two boundary readings determine the rectangle]\label{cor:shape}
+Let $N$ be the least product at zero error. For $N>1$ put $s=Q^2\cD(\log_2(N-1))^2$. Then $\{h,k\}=\{s,N/s\}$ as multisets.
+\end{corollary}
+\begin{proof}
+We have $N=hk$. For $N>1$ the largest proper subrectangle has area $\max\{(h-1)k,h(k-1)\}$. A term with a zero side is discarded. In particular, if $k=1<h$, only $(h-1)k$ is feasible. Thus $s=\min(h,k)$, and the other side is $N/s$. For $N=1$ both sides are one.
+\end{proof}
+
+\subsection{Two inverse problems}
+The first problem is to recover an energy table from scalar observations. Section~\ref{sec:inverse} compares Gaussian and symmetric two-point averages on the same absolute gaps. A common lower bound argument covers deterministic adaptive sampling and arbitrary nonlinear reconstruction. The second problem is to infer relations between labels from cost steps. Theorem~\ref{th:rectangle} shows that equal energy can mask different shapes. Sections~\ref{sec:direction} and~\ref{sec:steps} address direction and multiplicity respectively, with explicit counterexamples when the inputs are insufficient.
+
+\subsection{A common experiment and four questions}
+Let $n$ be uniform on a complete period for a finite list of divisors. The circle experiment reads the zero-one values $v_q(n)=\Id_{q\mid n}$ on a gap of size $n$. The following operations on such data explain the relation among the four papers.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}c p{.38\linewidth} X@{}}
+\toprule
+Paper & Data retained & Quantity to be determined\\
+\midrule
+I & Joint moments of $v_q$ & Slices saved above the grid floor\\
+II & Shared endpoints and products & Cost of distinguishing labelled geometries\\
+III & Integer combinations of $v_q$ & Minimum mean square at fixed first coefficient\\
+IV & Conditional means at successive levels & Loss from committing to integers at every step\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The scalar model suffices for I, III and the divisor examples of IV. II keeps the incidence data before summation, as in the rectangle above. Section~\ref{sec:missing} explains the arithmetic of the scalar model. Section~\ref{sec:apps} compares the four sets of results.
+
+\subsection{Background and conventions}
+Spectral triples give a common setting for operators, function multiplication and spectral projections \cite{Connes}. Spatial sharing, the three-point layout and the two types of error come from \cite{ATG}, which writes $Y=Z+G+L$ with $Z\in2^{-b}\Z,G\in2^q\Z$ entrywise and $b\ge0,q\ge1$. Here we write $T=Z+KA_0+L_0$ and require $QZ,A_0$ integral entrywise, with $Q=2^b,K=2^q$ in the dyadic case. We specify the general integer grids, observations and finite budgets below.
+
+A spectral cutoff can change the metric information available from a triple \cite{DLM}. Spectral actions probe the Dirac operator through functions of its spectrum \cite{ILV}. Continuity of Dirac spectra under a metric on spectral triples gives a further comparison \cite{Lat}. Here we fix a finite reading rule and ask which changes in its input can be detected at a prescribed error.
+
+We distinguish slice count \cite{Tao}, the upper support functional \cite{Str91,CVZ} and the capacity cost of a single network. Join and gcd decompositions \cite{Kaa,CP} explain the occurrence of divisibility in gap filtering. The two scalar inverse problems use the discrete cosine transform \cite{Strang} and Gram matrices of M\"untz polynomials \cite{BEZ}. We first use results from the four companion papers in Section~\ref{sec:apps}.
+
+\paragraph{Notation across the series}
+The distortion $\cD$ minimizes the Frobenius error at a fixed cost. The inverse function $\cR$ minimizes the cost at a fixed error tolerance. The argument records the budget unit. In Paper~I it counts slices, whereas in the single-network model of Paper~II it counts bits. We write $B=abc$ for a capacity product, so its cost is $\log_2 B$. We use $\log$ for natural logarithms. For the correction tensor and residual, $(A_0,L_0)$ here correspond to $(A,L)$ in Papers~I and~II. The subscript avoids confusion with an input operator $A$.
+\section{Spectral triples, coordinate lattices and phase averaging}\label{sec:phase}
+\subsection{Admissible observations}
+Let $\mathcal A$ be a $*$-algebra of bounded operators acting faithfully on a Hilbert space $\mathcal H$. Suppose $D$ is self-adjoint with compact resolvent and, for each $A\in\mathcal A$, the operator $A$ preserves the domain of $D$ and $[D,A]$ extends to a bounded operator. We call $(\mathcal A,\mathcal H,D)$ a spectral triple. Write $P_\lambda$ for the finite-rank orthogonal projection corresponding to the discrete eigenvalue $\lambda$. In finite dimensions we allow the full matrix algebra. In infinite dimensions we specify test operators and finite compressions separately.
+
+An observation also specifies the inputs, available measures and generators, trace weight, retained labels and a coordinate lattice in each output space. For a fixed basis the lattice is its integer span. A unitary isomorphism may transport all these structures, preserving the original labelled array. Prescribing integer coordinates afresh in a new eigenbasis can change the nearest grid point. Graph vertices and momentum characters on flat tori each provide a means of addressing coordinates. A multiple eigenspace alone specifies neither.
+
+\subsection{Spectral difference multipliers}
+\begin{definition}[Phase average]\label{def:phase}
+For a real Borel function $f$ put $H=f(D)$. For a finite complex Borel measure $\mu$ and a bounded operator $A$ define
+\begin{equation}\label{eq:phase}
+ \Qp_\mu^H(A)=\int_\R\ee^{\ii xH}A\ee^{-\ii xH}\dif\mu(x),
+ \qquad \widehat\mu(u)=\int_\R\ee^{\ii ux}\dif\mu(x).
+\end{equation}
+The integral is taken in matrix elements. The integrand has norm at most $\norm A$, so the average has operator norm at most $\norm{\mu}_{\rm TV}\norm A$. A probability measure $\mu$ preserves the identity. Signed measures allow cancellation of amplitudes.
+\end{definition}
+
+\begin{proposition}[Spectral block formula]\label{prop:mult}
+On each pair of spectral spaces,
+\begin{equation}\label{eq:block}
+ P_\lambda\Qp_\mu^H(A)P_\eta
+ =\widehat\mu\bigl(f(\lambda)-f(\eta)\bigr)P_\lambda A P_\eta.
+\end{equation}
+\end{proposition}
+\begin{proof}
+On the left and right projections the exponentials act by $\ee^{\ii xf(\lambda)}$ and $\ee^{-\ii xf(\eta)}$ respectively. Substitute into \eqref{eq:phase}.
+\end{proof}
+
+We use the following three multipliers. The divisibility condition in the first row assumes an integral gap $u$. The other two rows apply to real gaps. The last column gives the energy factor obtained by squaring the modulus after combining amplitudes.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Measure & Amplitude multiplier & Energy factor\\\midrule
+$\omega_q=q^{-1}\sum_{j=0}^{q-1}\delta_{2\pi j/q}$ & $\Id_{q\mid u}$, $u\in\Z$ & $\Id_{q\mid u}$\\
+$\mathcal N(0,2t)$, $t\ge0$ & $\ee^{-tu^2}$ & $\ee^{-2tu^2}$\\
+$\nu_x=(\delta_x+\delta_{-x})/2$ & $\cos(xu)$ & $\cos^2(xu)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row follows by geometric summation. The second uses the Gaussian characteristic function, with a point mass at $t=0$. The third averages two conjugate exponentials. Squaring the norm separately for each unitary conjugation before averaging would give the constant factor one in the third row. All comparisons below use the order in the table.
+
+\subsection{Orientation and the zero mode}
+For conjugation by $H=D$ the two scalar phases from $D\mapsto D+cI$ cancel. This invariance need not hold for a nonlinear $f(D)$. In particular $D^2$ and $D$ generally measure different gaps. Directional readings explicitly use odd weights. Take $\operatorname{sgn}(0)=0$, use $P_+=\Id_{(0,\infty)}(D)$ for the positive projection and separate the zero mode $P_0$. If the compression $P_+UP_+$ is Fredholm on $P_+\mathcal H$, its index is the dimension of its kernel minus the dimension of its cokernel. Section~\ref{sec:direction} gives equal indices with different odd spectral traces.
+
+\section{From spectral moments to labelled tensors}\label{sec:moments}
+\subsection{Closed spectral paths and two readouts}
+\begin{definition}[Weighted spectral moment]\label{def:moment}
+Let $r\ge1$, let $w(D)$ be trace class and $A_j$ bounded, and take finite complex measures $\mu_j$ and real Borel functions $f_j$. Set
+\begin{equation}\label{eq:moment}
+ \mathcal M^{(r)}_{w;\vt\mu,\vt f}(A_1,\ldots,A_r)
+ =\Tr\left(w(D)\prod_{j=1}^r\Qp_{\mu_j}^{f_j(D)}(A_j)\right).
+\end{equation}
+The factors are written in increasing index order. We allow $\mu_j=\delta_0$ to leave a factor unfiltered.
+\end{definition}
+
+In a finite spectral truncation insert resolutions of the identity and set $\lambda_{r+1}=\lambda_1$. Equation \eqref{eq:moment} becomes
+\begin{equation}\label{eq:loop}
+ \begin{aligned}
+ \sum_{\lambda_1,\ldots,\lambda_r}
+ &w(\lambda_1)
+ \prod_{j=1}^r\widehat\mu_j\bigl(f_j(\lambda_j)-f_j(\lambda_{j+1})\bigr)\\
+ &{}\times\Tr\!\left(P_{\lambda_1}A_1P_{\lambda_2}A_2\cdots
+            P_{\lambda_r}A_rP_{\lambda_1}\right).
+ \end{aligned}
+\end{equation}
+In infinite dimensions restrict all spectral labels simultaneously to $|\lambda_j|\le X$ and then let $X\to\infty$. The finite projections converge strongly to the identity. The compressed filtered operators are uniformly bounded and converge strongly, as do their finite products. Approximate $w(D)$ in trace norm by a finite-rank operator. Pass to the limit in each matrix element on its finite-rank part and bound the remainder by the uniform operator bound. This proves convergence under the specified truncation without requiring absolute convergence of the multiple series.
+
+The second moment has a direct formula. For $w\ge0$,
+\begin{equation}\label{eq:quad}
+ \Tr\!\left(w(D)\Qp_\mu^H(A)^*\Qp_\mu^H(A)\right)
+ =\sum_{\lambda,\eta}w(\eta)
+   |\widehat\mu(f(\lambda)-f(\eta))|^2\fro{P_\lambda A P_\eta}^2 .
+\end{equation}
+Applying several averages successively to the column of $A$ multiplies the multipliers. Three divisibility labels can occur together in this second moment. A path through three operators returning to its starting point gives the third moment in \eqref{eq:loop}. The number of operators multiplied in the trace determines the order.
+
+\subsection{Divisor kernels, Jordan totients and heat weights}
+On the circle $De_m=me_m$ select the zeroth column. Take $w(D)=P_0$ and $Ae_0=X^{-1/2}\sum_{m=1}^Xe_m$ with all other columns zero. Applying $\omega_i,\omega_j,\omega_k$ successively gives $\lfloor X/[i,j,k]\rfloor/X$ in \eqref{eq:quad}, with brackets denoting the least common multiple. With two labels the limiting kernel is $1/[i,j]=\gcd(i,j)/(ij)$. More generally for $\alpha>0$ put
+$J_\alpha(n)=n^\alpha\prod_{p\mid n}(1-p^{-\alpha})$. Telescoping on prime powers and multiplicativity give $\sum_{d\mid n}J_\alpha(d)=n^\alpha$. Thus
+\begin{equation}\label{eq:jordan}
+ [i,j]^{-\alpha}=(ij)^{-\alpha}
+            \sum_{d\mid i,\ d\mid j}J_\alpha(d).
+\end{equation}
+Alternatively, for a common multiple $M$ of all labels take the quotients $M/i$ and apply the same decomposition to $(M/[i_1,\ldots,i_r])^\alpha$. This links the divisor-vector representation to join and gcd tensors \cite{Kaa,CP}. The uniform circle column corresponds directly to $\alpha=1$. For general $\alpha$ choose independent prime exponents $V_p\le v_p(M)$ with $\Pr(V_p\ge j)=p^{-\alpha j}$ for integers $0\le j\le v_p(M)$ and take the distribution of $\prod p^{V_p}$ as squared column weights. The joint hit probability is $[i_1,\ldots,i_r]^{-\alpha}$.
+
+\paragraph{Retaining the middle input}
+Take all matrix units $E^{(\beta)}_{ij}$ within a spectral space as middle inputs and consider the linear map
+\begin{equation}\label{eq:Gamma}
+ C\longmapsto \Gamma_{\mu,\xi}(C)
+ =\Qp_\mu^{f(D)}(A)\,C\,\Qp_\xi^{g(D)}(B).
+\end{equation}
+Work first in a finite spectral space. Write $A_{\alpha\beta}=P_\alpha AP_\beta$ and $B_{\beta\gamma}=P_\beta BP_\gamma$. Expanding the outputs along the two outer axes while retaining the middle matrix unit labels gives an order-three tensor. Summing squared norms over all labels gives
+\begin{equation}\label{eq:mixed}
+ \begin{aligned}
+ \sum_{\beta,i,j}\fro{\Gamma_{\mu,\xi}(E^{(\beta)}_{ij})}^2
+   =\sum_{\alpha,\beta,\gamma}
+   &|\widehat\mu(f(\alpha)-f(\beta))|^2
+    |\widehat\xi(g(\beta)-g(\gamma))|^2\\[-2pt]
+   &{}\cdot\fro{A_{\alpha\beta}}^2\fro{B_{\beta\gamma}}^2 .
+ \end{aligned}
+\end{equation}
+Indeed each matrix unit selects a column of the left block and a row of the right block. Their outer product has squared norm equal to the product of their squared norms, so the sums separate. Distinct outer spectral blocks are orthogonal. Equation \eqref{eq:rectangle} retains these coordinates. In the next example the left and right generators are $D^2,D$ respectively.
+
+\subsection{Spinor blocks on the two-torus}
+Use the flat two-torus of period $2\pi$ with the trivial spin structure and $D=-\ii(\sigma_1\partial_1+\sigma_2\partial_2)$, where $\sigma_1,\sigma_2$ are the first two Pauli matrices. At nonzero momentum $m\in\Z^2$ the matrix $m_1\sigma_1+m_2\sigma_2$ has trace zero and square $|m|^2 I$. Put
+\[
+ h_n=r_2(n)=\#\{m\in\Z^2:|m|^2=n\},\qquad
+ \mathcal S=\{n\ge1:h_n>0\},\quad\mathcal S_X=\mathcal S\cap[1,X].
+\]
+For each $n\in\mathcal S_X$ both signs have multiplicity $h_n$. Fix plane-wave spinor bases, omitting the zero shell. Allow the following prescribed finite-rank tests outside the function multiplication algebra. The left operator takes the positive branch at $m$ to the positive branch at $2m$. The right operator takes the negative branch at $m$ to the positive branch at $m$. Both have amplitude $1/n$. Use only $n\le X$, including all required outer coordinates with $D^2\le4X$.
+
+On the left use congruence averages for $D^2$ with gap $3n$. On the right use Gaussian averages for $D$ with gap $2\sqrt n$, generally nonintegral. Superpose the left labels with finitely supported coefficients $c_q$ and take all middle matrix units in each positive shell. Reindexing both outer output bases gives
+\begin{align}
+ \Gamma_c&=\sum_{n\in\mathcal S_X}
+  n^{-2}\ee^{-4tn}\left(\sum_{q\mid3n}c_q\right)
+  \sum_{i,j=1}^{h_n} e_{ni}\otimes e_{nij}\otimes e_{nj},
+  \label{eq:weighted}\\
+ \fro{\Gamma_c}^{\,2}
+ &=\sum_{n\in\mathcal S_X}h_n^2 n^{-4}\ee^{-8tn}
+        \left|\sum_{q\mid3n}c_q\right|^2.\label{eq:weight}
+\end{align}
+The squared multiplicity in \eqref{eq:weight} comes from $h_n^2$ orthogonal coordinates. Replacing the left generator $D^2$ by $D$ would change the integer hit criterion.
+
+\begin{lemma}[Identifiable divisibility labels]\label{lem:twosq}
+Replace $q$ by $l=q/\gcd(q,3)$. In $l$ raise each odd exponent of a prime $p\equiv3\pmod4$ by one. Call the result $m(q)$. Then for all $n\in\mathcal S$,
+\[
+ \Id_{q\mid3n}=\Id_{m(q)\mid n}.
+\]
+Within the window, $m(q)>X$ gives a zero column and equal $m(q)$ give duplicate columns. The labels $q=3m$ for $m\in\mathcal S_X$ form a complete independent set of representatives.
+
+\end{lemma}
+\begin{proof}
+If $p\equiv3\pmod4$ divides a sum of two squares, it must divide both coordinates, since otherwise there would be an element of order four modulo $p$. Dividing out $p^2$ repeatedly yields the even-exponent condition. Conversely two is a sum of squares. For $p\equiv1\pmod4$ pairing nonzero residues with their inverses gives $(p-1)!\equiv-1$. Pairing the two halves of the factorial shows that $u=((p-1)/2)!$ satisfies $u^2\equiv-1$. Let $x,y$ range independently over $0,\ldots,\lfloor\sqrt p\rfloor$. Two distinct pairs have equal $x+uy$ modulo $p$. The sum of the squares of their coordinate differences is a positive multiple of $p$ less than $2p$, hence exactly $p$. Multiplicativity of squared complex modulus proves sufficiency.
+
+Thus $\mathcal S$ is a free commutative monoid generated by $2$, the primes $p$ satisfying $p\equiv1\pmod4$, and the squares $p^2$ of primes satisfying $p\equiv3\pmod4$. If one element divides another, the quotient is again in the monoid. Now $q\mid3n$ is equivalent to $l\mid n$. Each prime $p\equiv3\pmod4$ occurs in $n$ to an even power, so we may round its exponent up to an even number. For $m(q)\le X$ take $n=m(q)$ to obtain a hit. The representatives $q=3m$ give the unit lower triangular matrix $B_{nm}=\Id_{m\mid n}$, proving that no other dependencies occur.
+\end{proof}
+
+Labels 1 and 3 always coincide, as do 7 and 49 whenever visible. Combine coefficients of equal columns by addition. The Euclidean norm below uses representative coordinates, and this aggregation need not be an isometry.
+
+\begin{theorem}[Least eigenvalue of the heat-weighted Gram matrix]\label{th:Gram}
+Use one column for each distinct nonzero divisibility pattern on the positive sums of two squares up to $X$. In representative coordinates $B_{nm}=\Id_{m\mid n}$, and $h_n$ counts the lattice points on the shell of squared radius $n$.
+Set $w_n=h_n^2n^{-4}\ee^{-8tn}$ and $G_X(t)=B^\top\diag(w_n)B$. For $t\ge0,X\ge1$,
+\begin{equation}\label{eq:gram}
+ \frac{16\ee^{-8tX}}{\zeta(2)^2X^4}
+ \le \lambda_{\min}(G_X(t))\le\frac{256\ee^{-4tX}}{X^4}.
+\end{equation}
+If $0\le tX\le C$ the least eigenvalue is $\asymp_C X^{-4}$ and the least singular value of $\diag(\sqrt w)B$ is $\asymp_C X^{-2}$. The original space with repeated columns still has null directions.
+
+\end{theorem}
+\begin{proof}
+Define the M\"obius function $\mu_{\mathcal S}$ on the generators of Lemma~\ref{lem:twosq}. It vanishes on elements with a repeated generator and otherwise equals $(-1)^{\text{number of generators}}$. Inclusion-exclusion gives
+$(B^{-1})_{mn}=\Id_{n\mid m}\mu_{\mathcal S}(m/n)$, interpreted as zero in the absence of divisibility. Let $V_re_n=e_{rn}$ if $rn\le X$ and zero otherwise. Then $\norm{V_r}\le1$. Thus
+\[
+ B^{-1}\diag(w_n^{-1/2})
+ =\sum_{r\in\mathcal S_X}\mu_{\mathcal S}(r)V_r
+   \diag\!\left(\Id_{n\le X/r}\frac{n^2\ee^{4tn}}{h_n}\right).
+\]
+Each nonzero shell contains at least four lattice points related by rotation. The operator on the right thus has norm at most $X^2\ee^{4tX}\zeta(2)/4$. Taking the reciprocal square gives the lower bound.
+
+For the upper bound let $m$ be the largest power of two at most $X$. Then $m>X/2$ and $m$ is its only positive multiple in the window. We have $h_m=4$ since both coordinates are even whenever their squares sum to a multiple of four. Repeated division by four reduces to one or two. Testing on $e_m$ gives Rayleigh quotient $16m^{-4}\ee^{-8tm}$ and the upper bound.
+\end{proof}
+
+In independent coordinates, if a candidate $c$ satisfies $(c-u)^*G_X(t)(c-u)\le E$ then
+$\norm{c-u}_2\le\zeta(2)X^2\ee^{4tX}\sqrt E/4$. For instance, integral $c$ can be sought in a finite ball. Before merging duplicate columns one may move arbitrarily far along $e_1-e_3$, so energy cannot bound such a radius.
+
+\subsection{From multiplication to the cost of a missing label}\label{sec:missing}
+For positive integers write $v_q(n)=\Id_{q\mid n}$. On the integer gap $n$ these are the multipliers of $\Qp_{\omega_q}^D$. Their product is $v_{[q,r]}$ for labels $q,r$, hence $v_{qr}$ for coprime labels. Ordinary multiplication also enters by contraction. With $M^\times_{qjn}=\Id_{qj=n}$ and finitely supported real $c$,
+\[
+ F_c(n)=\sum_{q,j\ge1}c_q M^\times_{qjn}
+       =\sum_q c_q v_q(n),\qquad
+ \sum_{\ell\ge1} v_{p^\ell}(n)=\nu_p(n)
+\]
+where $\nu_p$ is the exponent of the prime $p$. The last sum is finite for each positive $n$. In particular, the expression $\sum_p(\log p)\sum_{\ell\ge1}v_{p^\ell}(n)$ equals $\log n$. It suffices to test this identity on the positive frequency eigenvectors. The zero mode has no such formula.
+
+Take a positive modulus $M$ and all its divisors as labels. Uniform averaging over $1\le n\le M$ yields
+\begin{equation}\label{eq:local}
+ \E \prod_{j=1}^d v_{q_j}(n)
+ =\frac1{[q_1,\ldots,q_d]}
+ =\prod_{p\mid M}p^{-\max_j \nu_p(q_j)} .
+\end{equation}
+Thus on the full divisor set each axis can be indexed by a box of prime exponents. The tensor is a product of local tensors. Restricting to $q_j\le N$ cuts each box by $\sum_p \nu_p(q_j)\log p\le\log N$. This couples the choices of primes even though the entry formula still factors.
+
+\begin{proposition}[Exact price of the coprime states]\label{pr:coprime}
+Let $n$ be uniform modulo a positive integer $M$ and put $F_c(n)=\sum_{q\mid M,\ q\mid n}c_q$.
+Let $\mathcal T$ be any subset of the divisors of $M$ containing $1$. Require $c_1=1$ and set all coefficients off $\mathcal T$ to zero. For real or integer coefficients,
+\[
+ \min_c \E F_c^2\ \ge\ \frac{\varphi(M)}M .
+\]
+Equality holds exactly when every squarefree divisor of $M$ is available. In that case the unique optimizer is $c_q=\mu_{\rm ar}(q)$ on the divisors of $M$, with $\mu_{\rm ar}$ the arithmetic M\"obius function.
+\end{proposition}
+\begin{proof}
+The values at $n\mid M$ form a triangular transform with diagonal one. This gives coercivity and the existence of both minima. At every coprime residue $F_c=1$. Equality requires $F_c=0$ elsewhere. Inversion of $F_c(d)=\sum_{q\mid d}c_q$ for $d\mid M$ forces the stated coefficients, which indeed give $\Id_{(n,M)=1}$ by inclusion and exclusion.
+\end{proof}
+
+For $M=6$, deleting only label $6$ changes the integer minimum from $1/3$ to $1/2$. Indeed, writing $c_2=u,c_3=v$ gives
+\[
+ 6\E F_c^2=2+2(1+u)^2+(1+v)^2+(1+u+v)^2 .
+\]
+The minimum is strictly above two and is three at $u=-1,v=0$. The real minimum of this display is $12/5$ at $(-4/5,-3/5)$. This separates the cost of excluding a label from the additional cost of integer coefficients.
+
+\section{Two boundaries of the same feasible set}\label{sec:cost}
+\subsection{Fixing coordinates before charging for a representation}
+Let $T$ be a finite real tensor with fixed coordinates on each axis. Take positive integers $Q,K$, usually with $QK\ge2$. Allow
+\begin{equation}\label{eq:feasible}
+ T=Z+KA_0+L_0,\qquad QZ,A_0\ \text{integral entrywise},\qquad
+ e(Z,A_0)=\fro{L_0}.
+\end{equation}
+A representation can have additional parameters, including local factors and edge capacities. Let $\omega$ denote a complete feasible choice, $c(\omega)$ its cost and $e(\omega)$ its error. Slice count, the support functional and triangle network cost give three distinct choices of $c$.
+
+\begin{definition}[Three costs]\label{def:cost}
+A slice is a vector on one axis times an arbitrary tensor on the remaining axes. The chosen axis can vary by term. Write $\sr Z$ for the least number of such terms with complex factors. In order three fix side lengths $d_{ij}>0$ satisfying the strict triangle inequalities. Put $\Delta=\sum_{i<j} d_{ij}/2$ and $\theta_i=(\Delta-d_{jk})/\Delta$ where $j,k$ are the other two vertices. The upper support functional of a fixed output is
+\[
+ \Phi(Z)=\inf_{\mathcal B,p}
+ \max_{\vt a\in\supp_{\mathcal B}Z}\prod_{i=1}^3p_i(a_i)^{-\theta_i},
+ \qquad\Phi(0)=0 .
+\]
+Here $\mathcal B$ ranges over triples of complex bases, with a probability vector on each axis. Zero probability on a support coordinate incurs infinite cost. We may charge $\Phi$ directly or, for nonzero outputs, $\Delta\log_2\Phi$. For a single network with complex local factors, contracted as in \eqref{eq:onetensor} with $R_{12}=a,R_{23}=b,R_{31}=c$ the cost is $\sum_{i<j}d_{ij}\log_2R_{ij}$. For unit edge lengths this reduces to $\log_2(abc)$.
+\end{definition}
+
+The grid constrains only the final output. These costs exclude coefficient heights, storage of corrections, search time and sample count. Here rate--distortion refers to the error boundary at a deterministic representation budget. We place no prior distribution on the unknown target.
+
+\subsection{Generalized inverses and endpoints}
+\begin{proposition}[The two boundaries]\label{prop:inverse}
+On the same feasible set define
+\[
+ \cD(b)=\inf_{c(\omega)\le b}e(\omega),\qquad
+ \cR(\varepsilon)=\inf_{e(\omega)\le\varepsilon}c(\omega).
+\]
+Take the infimum of the empty set to be $+\infty$ and disallow negative errors. Both functions are nonincreasing. For finite $b,\varepsilon$, if the relevant infima are attained whenever feasible, then
+\begin{equation}\label{eq:generalized}
+ \cD(b)\le\varepsilon\quad\Longleftrightarrow\quad\cR(\varepsilon)\le b .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Under attainment each condition is equivalent to the existence of a common $\omega$ satisfying both weak inequalities. Monotonicity follows from nesting of feasible sets. Without attainment we still have $\cD(b)<\varepsilon\Rightarrow\cR(\varepsilon)\le b$ and $\cR(\varepsilon)<b\Rightarrow\cD(b)\le\varepsilon$, since strict slack allows a representation close to the infimum.
+\end{proof}
+
+A bounded error in \eqref{eq:feasible} allows only finitely many total arrays $QZ+QKA_0$. Slice rank is a nonnegative integer and bounded network costs permit only finitely many capacity choices, giving attainment in both directions. For $\Phi$ a fixed shape has only finitely many supports. On each support compactness and lower semicontinuity give a minimizing probability vector. Bases only select which supports are realizable. Thus $\Phi$ also takes values in a finite set. For logarithmic cost we treat the range in which zero is feasible separately.
+
+\subsection{How the budget affects identification}
+In \eqref{eq:rectangle} the middle flattening of $Q T_{h,k}$ has $hk$ orthogonal rows. Exact network cost is $\log_2(hk)$. For slices, expansion on the shorter axis uses just $\min(h,k)$ slices. Conversely choose $\min(h,k)$ pairs with distinct endpoints on either side and restrict the middle axis to those pairs. Every exact integer correction then gives a diagonal congruence. Lemma~\ref{lem:diagonal} of Section~\ref{sec:direction} proves optimality. The two costs therefore give different exact data. For networks alone Corollary~\ref{cor:shape} uses one additional positive-error step to recover the shape in general.
+
+\section{Recovering energy from readings and information from costs}\label{sec:inverse}
+\subsection{Gaussian and two-point probes at the same budget}\label{sec:noise}
+In \eqref{eq:mixed} suppose both generators are $D$ and all absolute gaps of active spectral blocks in either input are integers in $0,\ldots,L$, with $L\ge1$. The unknown is the nonnegative energy table
+\begin{equation}\label{eq:W}
+ W_{ab}=\sum_{\substack{|\alpha-\beta|=a\\|\beta-\gamma|=b}}
+    \fro{A_{\alpha\beta}}^2\fro{B_{\beta\gamma}}^2,\qquad 0\le a,b\le L .
+\end{equation}
+We impose no upper bound on total mass. Use congruence averages on the left, with $C_{qa}=\Id_{q\mid a}$ for $1\le q\le L+1$. In particular $C_{q0}=1$. On the right allow either all Gaussian times $t\ge0$ or all two-point phases $x\in\R$. One calibrated scalar reading has the form
+\begin{equation}\label{eq:sample}
+ Y(q,\lambda)=\sum_{b=0}^L(CW)_{qb}k_b(\lambda)+\xi,\qquad
+ k_b(\lambda)=
+ \begin{cases}
+  \ee^{-2tb^2}&(\lambda=t,\ \text{Gaussian}),\\
+  \cos^2(bx)&(\lambda=x,\ \text{symmetric two-point}).
+ \end{cases}
+\end{equation}
+The error satisfies $|\xi|\le\epsilon_{\rm n}$ per reading with $\epsilon_{\rm n}>0$. It may depend on the chosen parameters and previous readings. For a deterministic algorithm taking at most $(L+1)^2$ observations, divide the maximum entrywise error $\norm{\widehat W-W}_{\max}$ by $\epsilon_{\rm n}$. Take the supremum over admissible spectral models and errors, then the infimum over algorithms. Denote the resulting numbers for the two experiments by $A_H(L),A_C(L)$. We allow adaptive sampling and nonlinear recovery. Each query can change $q$ and still returns just one real number.
+
+\begin{proposition}[The cost of one fewer reading]\label{prop:dimension}
+With arbitrary finite spectral models as above, fewer than $(L+1)^2$ readings give unbounded worst-case absolute loss for either experiment.
+\end{proposition}
+\begin{proof}
+First realize an arbitrary nonnegative table $W$. For each $a=0,\ldots,L$ allocate spectral points $\beta_a,\ldots,\beta_a+L$ with $\beta_a=(2L+1)a$, making the groups disjoint. Give each point multiplicity one. Put one in $A_{\beta_a+a,\beta_a}$ and $\sqrt{W_{ab}}$ in $B_{\beta_a,\beta_a+b}$ and set all other entries to zero. Each center contributes only one row of the table, with active gaps at most $L$.
+
+Given $H>0$ run the algorithm on the table with every entry $H$, returning noiseless readings. Fewer linear functionals are selected along this path than the dimension of the table space, so their common kernel contains a real table $V$ with $\norm V_{\max}=1$. Adding and subtracting $HV$ gives two nonnegative tables with identical signals at all queries on the path. Induction gives identical adaptive paths as well. Thus the worst absolute loss is at least $H$. Now let $H$ grow arbitrarily large.
+\end{proof}
+
+This necessity uses unrestricted finite spectral centers and no mass bound. Constraining the spectral diameter or number of centers may reduce the class of tables. The upper bounds below hold for every nonnegative table and the noise lower bounds require just two centers.
+
+\begin{theorem}[Worst-case noise amplification]\label{th:probes}
+For $L\ge1$, reconstruct the nonnegative gap table $W$ from at most $(L+1)^2$ scalar observations with absolute error at most $\epsilon_{\rm n}>0$ each. Let $A_C(L)$ and $A_H(L)$ be the minimax entrywise errors divided by $\epsilon_{\rm n}$ for two-point and Gaussian probes, respectively. The common left matrix is $C_{qa}=\Id_{q\mid a}$, $1\le q\le L+1$, $0\le a\le L$.
+Put $\Lambda_L=\norm{C^{-1}}_{\infty\to\infty}$. The two experiments satisfy
+\begin{align}
+ \Lambda_L\max\{2,3-4/(L+1)\}
+ &\le A_C(L)\le \Lambda_L\max\{2\sqrt2,3-2/L\},\label{eq:cobounds}\\
+ A_H(L)&=\Lambda_L\exp\{c_* L+O(\log(L+1))\},\label{eq:heatasym}\\
+ c_*&=\max_{0\le y\le1}\int_0^1
+       \log\frac{x^2+y^2}{|x^2-y^2|}\dif x
+       =1.20519757\ldots .\label{eq:cstar}
+\end{align}
+Here $L/4\le \Lambda_L\le2L$. Thus two-point amplification is $(3+o(1))\Lambda_L$. The right probe accounts for the exponential versus linear growth. Divisibility inversion on the left contributes the same factor to both.
+\end{theorem}
+
+\paragraph{The common left inverse}
+Write $\mu_{\rm ar}$ for the arithmetic M\"obius function, equal to $(-1)^{\text{number of distinct prime factors}}$ on squarefree numbers and zero otherwise. If $g=Cw$ then
+\begin{equation}\label{eq:mobius}
+ w_0=g_{L+1},\qquad
+ w_a=\sum_{m\le L/a}\mu_{\rm ar}(m)(g_{am}-g_{L+1})\quad(a>0).
+\end{equation}
+Interchange the sums and use $\sum_{m\mid j}\mu_{\rm ar}(m)=\Id_{j=1}$. The row for $a=0$ has absolute sum one. For $a>0$ the absolute row sum is $\sum|\mu_{\rm ar}|+|\sum\mu_{\rm ar}|$, with both sums cut off at $\lfloor L/a\rfloor$. This expression starts at two and is nondecreasing in the cutoff, since any decrease in the last absolute value is at most the absolute value of the new term. Thus the row for $a=1$ is maximal and
+\begin{equation}\label{eq:ML}
+ \Lambda_L=\sum_{m\le L}|\mu_{\rm ar}(m)|+\left|\sum_{m\le L}\mu_{\rm ar}(m)\right|.
+\end{equation}
+The number of nonsquarefree integers is at most $L\sum_{j\ge2}j^{-2}\le3L/4$, using the first summand and the integral from two to infinity. Consequently $L/4\le \Lambda_L\le2L$.
+
+\begin{lemma}[A lower bound for every sampling strategy]\label{lem:twopoint}
+Take either family in \eqref{eq:sample}. If a real vector $v$ satisfies
+\[
+ \sup_{\lambda}\left|\sum_{b=0}^L k_b(\lambda)v_b\right|\le1 ,
+\]
+then worst-case noise amplification is at least $\Lambda_L\norm v_\infty$. The bound holds even with additional observations.
+\end{lemma}
+\begin{proof}
+Take a row of $C^{-1}$ with largest absolute row sum. Let $s$ be the signs of its entries with arbitrary signs at zero, and put $u=C^{-1}s$. Then $\norm u_\infty=\Lambda_L$ and $\norm{Cu}_\infty=1$. Decompose $u,v$ into positive parts minus negative parts and form
+\[
+ W^+=2\epsilon_{\rm n}(u_+v_+^\top+u_-v_-^\top),\quad
+ W^-=2\epsilon_{\rm n}(u_+v_-^\top+u_-v_+^\top).
+\]
+Both tables can be realized by spectral models in \eqref{eq:W}. Take simple spectral points $0,\ldots,L$. For the first nonnegative outer product $ab^\top$ use the middle point zero with $|A_{i0}|^2=a_i$ and $|B_{0j}|^2=b_j$. For the second use middle point $L$ and outer indices $L-i,L-j$. Absorb the common factor into one side and set other entries to zero. The two centers use separate columns and rows, so summation over middle matrix units produces no cross terms between centers.
+
+The tables differ by $2\epsilon_{\rm n}uv^\top$. Every admissible noiseless reading therefore differs by at most $2\epsilon_{\rm n}$. At each query return the midpoint of the two noiseless signals, which uses admissible errors in both cases. By induction the entire record of a deterministic adaptive algorithm is identical. Its output on at least one table has loss at least half the maximum entrywise distance, namely $\epsilon_{\rm n}\Lambda_L\norm v_\infty$.
+\end{proof}
+
+\paragraph{Explicit two-point inversion}
+Fix $q$ and let $v_b=(CW)_{qb}$. Temporarily write $Y_j$ for noiseless signals. Take $x_j=\pi j/(2L)$ for $0\le j\le L$ and set
+\[
+ \langle f\rangle=\frac1L\sum_{j=0}^{L}{}' f_j,\quad
+ c_{bj}=\cos(\pi bj/L),\qquad
+ 2Y_j=Y_0+\sum_{b=0}^L v_b c_{bj}.
+\]
+A prime on the sum indicates half weights at the endpoints only. Taking real parts in the sum over roots of unity of order $2L$ gives
+$\langle\cos(\pi mj/L)\rangle=\Id_{2L\mid m}$. Product-to-sum identities give $\langle c_a c_b\rangle=0$ for $a\ne b$. The mean squares are one in the two endpoint modes and $1/2$ in the interior. This gives the discrete cosine inversion \cite{Strang}
+\begin{equation}\label{eq:dct}
+ v_0=2\langle Y\rangle-Y_0,\qquad
+ v_b=4\langle Yc_b\rangle\quad(0<b<L),\qquad
+ v_L=2\langle Yc_L\rangle .
+\end{equation}
+The first absolute row sum is $3-2/L$ and the last is two. Interior rows have absolute sums at most $2\sqrt2$ by Cauchy--Schwarz. For $L=1$ there are no interior rows. Applying \eqref{eq:dct} for each $q$ and multiplying on the left by $C^{-1}$ gives the upper bound in \eqref{eq:cobounds} with exactly $(L+1)^2$ readings.
+
+\paragraph{A matching lower bound for two-point probes}
+Write $\theta=2x$. Every even real trigonometric polynomial $P$ of degree at most $L$ can be written uniquely as
+$P(\theta)=\sum_{b=0}^L v_b(1+\cos b\theta)/2$. The zero-gap coefficient is $v_0=2\overline P-P(0)$, with the bar denoting a period mean. Taking $P(\theta)=\cos(L\theta)$ gives $v_L=2$. Next take
+\[
+ P(\theta)=1-\frac{2}{(L+1)^2}\left|\sum_{j=0}^L\ee^{\ii j\theta}\right|^2 .
+\]
+The triangle inequality gives $|P|\le1$. The value at zero is $-1$ and the period mean is $1-2/(L+1)$. Thus $v_0=3-4/(L+1)$. Applying Lemma~\ref{lem:twopoint} to the two polynomials separately gives the lower bound in \eqref{eq:cobounds}.
+
+\subsection{The exponential rate for heat flow}
+\paragraph{Positive nodes suffice for the correct exponent}
+Put $x=\ee^{-2t}$. On the real polynomial space
+$\mathcal P_L=\{\sum_{b=0}^L v_bx^{b^2}\}$ define
+\[
+ B_L=\sup_{0\ne P\in\mathcal P_L}
+      \frac{\norm v_\infty}{\norm P_{\infty,[0,1]}}.
+\]
+Lemma~\ref{lem:twopoint} gives the lower bound. For the upper bound maximize the sampling determinant $|\det(x_j^{b^2})_{j,b=0}^L|$ on $[0,1]^{L+1}$, taking the constant column to be one. The maximum is positive. Otherwise all evaluation vectors would lie in a proper subspace and a nonzero linear combination would vanish identically. By continuity choose strictly positive nodes with determinant at least half the maximum in absolute value. This maximum determinant principle is related to Fekete interpolation \cite{Fekete}.
+
+Replace row $j$ of the sampling matrix by the evaluation row at any $x\in[0,1]$. The ratio of new to old determinant gives the $j$th cardinal function. It is one at node $j$ and zero at the others, with uniform norm at most two. Hence noise at the nodes introduces uniform interpolation error at most $2(L+1)\epsilon_{\rm n}$. All nodes give finite heat times, with $L+1$ scalar readings for each left label. Extracting coefficients and inverting on the left gives
+\begin{equation}\label{eq:Fekete}
+ \Lambda_L B_L\le A_H(L)\le 2(L+1)\Lambda_L B_L.
+\end{equation}
+
+\paragraph{From the uniform norm to a Cauchy matrix}
+Take the Gram matrix in $L^2[0,1]$ and write
+\[
+ \alpha_j=j^2+\tfrac12,\qquad
+ G_{ij}=(\alpha_i+\alpha_j)^{-1},\qquad
+ \mathcal B_j(z)=\prod_{k\ne j}\frac{z-\alpha_k}{z+\alpha_k}.
+\]
+The matrix is positive definite. The squared norm of coefficient functional $j$ is $(G^{-1})_{jj}$, as one sees from the representing vector $G^{-1}e_j$ in the coefficient inner product with quadratic form $v^\top Gv$. Put $D_j=\sqrt{(G^{-1})_{jj}}$. Finite Blaschke products on the right half-plane give the formula
+\begin{equation}\label{eq:Blaschke}
+ D_j=\frac{\sqrt{2\alpha_j}}{|\mathcal B_j(\alpha_j)|}
+ =\sqrt{1+2j^2}\prod_{\substack{0\le k\le L\\k\ne j}}
+              \frac{1+j^2+k^2}{|j^2-k^2|}.
+\end{equation}
+Indeed, the rational function $R_j(z)=\sum_{k=0}^L(G^{-1})_{kj}/(z+\alpha_k)$ takes value $\Id_{i=j}$ at $z=\alpha_i$. Clearing the common denominator gives a polynomial of degree at most $L$. These values therefore determine it uniquely and
+\[
+ R_j(z)=\frac{2\alpha_j}{z+\alpha_j}
+         \frac{\mathcal B_j(z)}{\mathcal B_j(\alpha_j)} .
+\]
+Taking the residue at $z=-\alpha_j$ and using $\mathcal B_j(-\alpha_j)=1/\mathcal B_j(\alpha_j)$ yields \eqref{eq:Blaschke}.
+
+Let $D_*=\max_j D_j$. Since $\norm P_2\le\norm P_\infty$, we have $B_L\le D_*$. For the converse we need a uniform polynomial factor. Put $N=L^2$ and $H(\theta)=P((1+\cos\theta)/2)$. This trigonometric polynomial has degree at most $N$ and Fourier coefficients of modulus at most $\norm P_\infty$. Hence $\norm{H'}_\infty\le N(N+1)\norm P_\infty$. On $[0,\pi]$ there is an interval of length $l=1/(2N(N+1))$ on one side of a maximum-modulus point where $|H|$ is at least half its maximum. Its image in $[0,1]$ has length at least $\sin^2(l/2)\ge l^2/\pi^2$. Thus $\norm P_\infty\ll (N+1)^2\norm P_2$. Testing on an extremizer in the two-norm attaining $D_*$ gives
+\[
+ \log B_L=\log D_*+O(\log(L+1)).
+\]
+
+\paragraph{Uniform treatment of the diagonal singularity}
+For $1\le j\le L$ put $y=j/L$. Removing the summand one in the numerators of \eqref{eq:Blaschke} costs total logarithmic error at most $\sum_{k\ge0}(1+k^2)^{-1}$. After cancellation of the common scale $2\log L$ the function $\log(x^2+y^2)$ is monotone on $[0,1]$. The difference between its grid sum and $L$ times its integral is controlled by the endpoints and total variation. Since $y\ge1/L$ this gives at most $O(\log(L+1))$. Deleting the diagonal term costs the same order. The denominator needs separate treatment at the singularity. Factoring into $|j-k|$ and $j+k$ gives the exact identity
+\begin{equation}\label{eq:factorial}
+ \prod_{\substack{0\le k\le L\\k\ne j}}|j^2-k^2|
+ =\frac{(L-j)!(L+j)!}{2}\qquad(j>0).
+\end{equation}
+Use $\log(m!)=m\log m-m+O(\log(m+1))$, treating $m=0$ separately by $0!=1$. The logarithm of the denominator minus $2L\log L$ is
+\[
+ L\bigl((1-y)\log(1-y)+(1+y)\log(1+y)-2\bigr)+O(\log(L+1)).
+\]
+The leading term equals $L\int_0^1\log|x^2-y^2|\dif x$. At $j=0$ the product $D_0=\prod_{k=1}^L(1+1/k^2)$ is uniformly bounded. Hence uniformly over $j$,
+\begin{equation}\label{eq:Iy}
+ \begin{aligned}
+ \log D_j&=L I(j/L)+O(\log(L+1)),\\
+ I(y)&=\int_0^1\log\frac{x^2+y^2}{|x^2-y^2|}\dif x\\
+ &=\log(1+y^2)+2y\arctan(1/y)
+      -(1-y)\log(1-y)-(1+y)\log(1+y).
+ \end{aligned}
+\end{equation}
+Take continuous limits at the endpoints. The interior derivative is
+\[
+ I'(y)=2\arctan(1/y)-\log\frac{1+y}{1-y}.
+\]
+This derivative decreases strictly from a positive value to negative infinity. The unique maximum $y_*$ lies in the interior. Passing to the nearest grid point loses $O(1)$ in $LI$ at most. Combining \eqref{eq:Fekete}, \eqref{eq:Blaschke} and \eqref{eq:Iy} proves \eqref{eq:heatasym}.
+
+At the maximizer one can eliminate the inverse trigonometric term to obtain the identity
+\begin{equation}\label{eq:cnum}
+  \arctan y_*+\operatorname{artanh}y_*=\pi/2,\qquad
+  c_*=\log\frac{1+y_*^2}{1-y_*^2}.
+\end{equation}
+This proves Theorem~\ref{th:probes}. Appendix~\ref{app:probes} gives rational enclosures for the limiting constant.
+
+The energy in \eqref{eq:W} is grouped by absolute gap, which can erase orientation and coordinate relations inside multiplicity spaces. The theorem compares equal absolute noise per reading. If phase offsets $\Delta x$ are allowed and total mass is bounded by $H_0$, the estimate $|(\cos^2(bx))'|\le b$ lets us replace the noise bound by $\epsilon_{\rm n}+LH_0|\Delta x|$. Without a mass bound there is no uniform guarantee of this form. The right gaps $2\sqrt n$ on the two-torus need not be integral, so \eqref{eq:dct} does not apply directly.
+
+\subsection{The twisted circle and orientation}\label{sec:direction}
+We begin with two lemmas for finite steps. All examples below use \eqref{eq:feasible} with $QK\ge2$.
+\begin{lemma}[Complex slice lower bound from a diagonal congruence]\label{lem:diagonal}
+If an integer tensor $V$ of order three with all side lengths $l$ is the unit diagonal modulo a prime $p$, then $\sr V=l$.
+\end{lemma}
+\begin{proof}
+Let $l>0$ and put $f_j(x)=V(x,x,e_j)$, which reduces modulo $p$ to $x_j^2$. In each monomial of degree $l+1$ replace one square factor $x_j^2$ by $f_j$. The square coefficient matrix is the identity modulo $p$ and hence invertible over $\C$. Thus the ideal $(f_j)$ contains every monomial of degree $l+1$ or higher.
+
+Each slice along either of the first two axes contributes a linear form, and each last-axis slice contributes a quadratic form. The ideal generated by these forms contains every $f_j$. Adjoining a homogeneous generator of degree $b$ reduces the dimension in degree $k$ by at most the previous dimension in degree $k-b$. For $0<z<1$ the Hilbert series of the quotient therefore starts at $(1-z)^{-l}$ and is multiplied at each step by at least $1-z^b$. With $r<l$ slices the final lower bound is at least $(1-z)^{r-l}$. This diverges as $z\uparrow1$, contradicting vanishing in high degrees. Expansion along any axis uses at most $l$ slices. The case $l=0$ is immediate.
+\end{proof}
+
+\begin{lemma}[Sorting by gain]\label{lem:gain}
+In \eqref{eq:feasible} let $Q,K$ be positive integers with $QK\ge2$. Let $X=QT$ be a real $n\times n\times n$ array with $x_i=X_{iii}\in[0,1]$. For each $i$ assume $0\le X_{ijk}\le\min(1/2,1-x_i)$ whenever $(j,k)\ne(i,i)$. Arrange the gains $g_i=(2x_i-1)_+$ in decreasing order $g_{(i)}$. For each nonnegative integer slice budget $r$,
+\begin{equation}\label{eq:gain}
+ F_r:=Q^2\cD(r)^2=\fro X^2-\sum_{j=1}^{\min(r,n)}g_{(j)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $U=QZ+QKA_0$. Relative to setting a row to zero, filling a coordinate of value $z$ with an integer $u$ gives gain $2zu-u^2$. For $0\le z\le1$ positive gain requires $u=1,z>1/2$. If $x_i>1/2$, any nonzero off-diagonal integer loses at least $1-2X_{ijk}\ge2x_i-1$. Thus a positive-gain row has just a one on the diagonal. Restricting all three axes to those row labels gives a unit diagonal for $QZ$ modulo any prime $p\mid QK$. Lemma~\ref{lem:diagonal} bounds the number of such rows by $r$. Placing ones at up to $r$ largest positive gains and taking $Z=U/Q,A_0=0$ attains \eqref{eq:gain}.
+\end{proof}
+
+\begin{proposition}[Reflection degeneracy and separation at positive error]\label{prop:twist}
+On $\ell^2(\Z)$ fix $D_a e_n=(n+a)e_n$ and $Ue_n=e_{n+1}$. Compare $a=1/4$ with $3/4$. Base observations consist of conjugation averages with generator $D_a$, fixed inputs and no directional weights, their contractions, and unlabelled absolutely summable even spectral traces. The base records and compressed shift indices coincide. With odd spectral weights there is a three-channel experiment whose targets have identical total energy and grid error floor, but whose minimum slice counts at $Q^2\varepsilon^2=90/98$ are two and one respectively.
+
+\end{proposition}
+\begin{proof}
+The two operators $D_a$ differ by a scalar, so all the specified conjugation averages agree. The map $n\mapsto-n-1$ pairs their absolute spectra. For $0<a<1$ the positive projection is always onto $n\ge0$. Hence $P_+UP_+$ has zero-dimensional kernel, one-dimensional cokernel and index $-1$ in both cases. The base observations exclude readings of $|D_a|$ tied to individual indices and exclude replacing the generator by $D_a^2$.
+
+Put $F=\operatorname{sgn}D_a$ and take $t=4\log2$. Geometric sums on the positive and negative half-lines give
+\begin{equation}\label{eq:evenodd}
+ E=\Tr\ee^{-t|D_a|}=\frac{\ee^{-ta}+\ee^{-t(1-a)}}{1-\ee^{-t}}=\frac{10}{15},\qquad
+ S=\Tr(F\ee^{-t|D_a|})=\frac{\ee^{-ta}-\ee^{-t(1-a)}}{1-\ee^{-t}}=\pm\frac6{15}.
+\end{equation}
+Multiplying a single fixed tensor by the odd reading alone changes only its sign, which a centrally symmetric representation lattice and norm cannot detect. We instead add it to an even reading with different weights in each channel.
+
+Take $i,j,k\in\{1,2,3\}$, $\beta=(1/6,1/6,-1/3)$ and $V=\sum_{l=1}^3 U^{-4l}$. Let $x_r=2\pi r/25$ and use the real signed measures $\mu_k=(2/25)\sum_{r=0}^{24}\cos(4kx_r)\delta_{x_r}$ to measure
+\begin{equation}\label{eq:odd}
+ T_{ijk}=\frac{15}{14Q}\Tr\!\left(\ee^{-t|D_a|}(I+\beta_i F)
+      U^i U^{3j}\Qp_{\mu_k}^{D_a}(V)\right).
+\end{equation}
+Here $Q\ge2,K\ge1$ are integers. In a sum over the 25th roots of unity, $4(l+k)$ ranges from 8 to 24 and $4(l-k)$ is divisible by 25 only for $l=k$. Thus $\Qp_{\mu_k}^{D_a}(V)=U^{-4k}$. Composing the three shifts gives a nonzero trace only for $i+3j=4k$. Since $i-k=3(k-j)$ and $|i-k|\le2$ we must have $i=j=k$. The heat weight is trace class and all the other factors are bounded. Thus $QT$ has only three diagonal entries, namely $\frac{15}{14}(E+\beta_iS)$.
+
+Setting all $\beta_i$ to zero gives $(10,10,10)/14$ in both cases. With orientation included, sorting by Lemma~\ref{lem:gain} gives the exact steps
+\begin{center}
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+Twist & Diagonal of $QT$ & $98F_0$ & $98F_1$ & $98F_2$ & $98F_3$\\
+\midrule
+$a=1/4$ & $(11,11,8)/14$ &153&97&41&27\\
+$a=3/4$ & $(9,9,12)/14$ &153&83&55&27\\
+\bottomrule
+\end{tabular}
+\end{center}
+At threshold 90 the first row requires two slices and the second just one. The ordering reverses when the budget goes from one to two. The new observation is an odd spectral weight combining $F$ with absolute spectral decay. Both indices remain equal.
+\end{proof}
+
+\subsection{Recovering spectral multiplicities from steps}\label{sec:steps}
+Use the model \eqref{eq:feasible} with positive integers $Q,K$ satisfying $QK\ge2$. Let $n\ge2$ and take integers $q_1,\dots,q_n>1$, no one of which divides another. Write $M=[q_1,\dots,q_n]$. Use one central vector $e_0$ at frequency zero, multiplicities $h_i\ge1$ at the eigenvalues $q_i$ and multiplicity $h_*\ge0$ at $M$. There are no inputs outside these spaces. For a positive integer calibration $H$ use a probe $A$ supported on the central column that sends the central vector to every nonzero spectral basis vector with equal amplitude $1/\sqrt{QH}$. Each $q_i$ hits only its own shell and the common shell, giving
+\begin{equation}\label{eq:center}
+ T^g_{ijk}=\fro{\Qp_{\omega_{q_i}}^D\Qp_{\omega_{q_j}}^D
+                 \Qp_{\omega_{q_k}}^D(A)P_0}^2
+ =\frac{h_*+\Id_{i=j=k}h_i}{QH}.
+\end{equation}
+The reading uses genuine shell multiplicities with equal amplitudes. If shell amplitudes are also unknown the experiment generally determines only weighted masses.
+
+\begin{theorem}[Recoverable multiplicities]\label{th:steps}
+For the equal-amplitude experiment, the entries are $T_{ijk}=(h_*+\Id_{i=j=k}h_i)/(QH)$. Write $F_r=Q^2\cD(r)^2$ for the scaled squared error with at most $r$ slices.
+Consider the tensor \eqref{eq:center} with $n\ge2$ and known positive integers $H,Q,K$ satisfying $QK\ge2$. Use the slice budgets of \eqref{eq:feasible}. Suppose that $c=h_*/H$ and $x_i=(h_i+h_*)/H$ satisfy
+\begin{equation}\label{eq:threshold}
+ 0\le c<1/2,\qquad 1/2<x_i\le1-c .
+\end{equation}
+The entire slice distortion curve determines exactly $h_*$ and the unordered multiset of $h_i$. In decreasing order of $x_i$ we have
+\begin{equation}\label{eq:reconstruct}
+ \begin{aligned}
+ x_{(r)}&=\frac{1+F_{r-1}-F_r}{2}\quad(1\le r\le n),\\
+ h_*&=H\sqrt{\frac{F_0-\sum_i x_i^2}{n^3-n}},
+ \qquad h_{(i)}=H x_{(i)}-h_* .
+ \end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The off-diagonal mass in row $i$ of the first axis is $c\le1-x_i$, so Lemma~\ref{lem:gain} applies and every gain is positive. Consecutive differences give the first formula. The other two follow from $F_0=\sum_i x_i^2+(n^3-n)c^2$ and $c\ge0$. Conversely, equal common multiplicity and equal unordered multisets give identical sorted gains and $F_0$. Assignment to individual labels requires labelled tests, for example a separate energy reading for each single congruence.
+\end{proof}
+
+The modulus hypothesis is essential. At $Q=K=1$, taking $Z=0$ and rounding the target into $A_0$ already attains the grid floor. For example, take $(q_1,q_2)=(2,3)$, $H=12$ and $h_*=0$. Both $(h_1,h_2)=(9,8)$ and $(12,7)$ satisfy \eqref{eq:threshold}. In the two cases the squared rounding errors are $(3^2+4^2)/144$ and $(0^2+5^2)/144$. Thus $F_r=25/144$ at every budget for two different multisets. In particular the prediction $F_0=\fro X^2$ of \eqref{eq:gain} would fail.
+
+\begin{example}[Recovery and error correction]
+Let $(q_1,q_2,q_3)=(2,3,5)$, $H=20$, $(h_1,h_2,h_3)=(10,12,14)$ and $h_*=2$. Then $F_0,F_1,F_2,F_3$ are $1.73,1.13,0.73,0.53$ respectively. This gives the decreasing masses $0.8,0.7,0.6$ and recovers common multiplicity two and multiset $\{10,12,14\}$. If each $F_r$ has absolute error at most $\eta$, the error in estimating $Hx_{(r)}$ is at most $H\eta$. When $H\eta<1/2$ first round to the nearest integer. Subtract the sum of the recovered integer squares from $H^2F_0$. If also $H^2\eta<(n^3-n)/2$, division by $n^3-n$ and rounding to the nearest integer gives $h_*^2$.
+\end{example}
+
+\begin{example}[A counterexample below half a grid step]
+Keep $(2,3,5)$ and take $H=12,h_*=0$. Both multiplicity lists $(1,4,4)$ and $(2,2,5)$ give diagonal values below half a step with the same sum of squares $33/144$. Zero output is optimal entrywise, so $F_r$ equals $33/144$ at every budget and recovery fails.
+\end{example}
+
+\paragraph{Error propagation}
+Fix weights $0\le k_b\le1$ on the gap table \eqref{eq:W}. Form the array $V$ and its estimate $\widehat V$ by the same linear map, using $W$ and $\widehat W$ respectively. If $\norm{\widehat W-W}_{\max}\le\xi$, counting the contributing entries gives
+\[
+ \begin{aligned}
+ V_{ijk}&=\sum_{a,b}\Id_{[q_i,q_j,q_k]\mid a} k_b W_{ab},\\
+ \fro{\widehat V-V}&\le
+ n^{3/2}\xi\max_{i,j,k}\left(1+\left\lfloor\frac L{[q_i,q_j,q_k]}\right\rfloor\right)
+                 \sum_{b=0}^L k_b=:\rho .
+ \end{aligned}
+\]
+The term one accounts for the zero gap. At each fixed budget the distance to the feasible set is 1-Lipschitz, so $|\cD_{\widehat V}(r)-\cD_V(r)|\le\rho$. By the triangle inequality every representation feasible for $V$ at tolerance $\varepsilon-\rho$ is feasible for $\widehat V$ at $\varepsilon$, and each of these is feasible for $V$ at $\varepsilon+\rho$. Taking infima needs no minimizing representation. For $\varepsilon\ge0$, with negative tolerances assigned cost $+\infty$, we obtain
+\[
+ \cR_V(\varepsilon+\rho)\le\cR_{\widehat V}(\varepsilon)\le\cR_V(\varepsilon-\rho).
+\]
+If $k_b=k_b(\lambda)$ is an available probe and only $V$ is needed, the noiseless part of $Y([q_i,q_j,q_k],\lambda)$ gives the corresponding entry. Moduli above $L$ may all be replaced by $L+1$. The lower bound for recovering the whole table $W$ need not apply to one step.
+
+\section{Four applications and their scope}\label{sec:apps}
+\subsection{Varying precision and representation constraints for a fixed target}
+The limit from circle congruence averages is $T_{\vt i}=1/[i_1,\ldots,i_d]$. Let $1\le i_j\le N$ with $d\ge3$ fixed and take integers $Q\ge2,K\ge1,N\ge2Q-1$. Under \eqref{eq:feasible} let $e_0$ be the minimum error over all grid points and put
+\[
+ s=Q(\varepsilon^2-e_0^2),\qquad
+ R_Q(s)=\cR(\sqrt{e_0^2+s/Q})
+\]
+using complex slice count as the initial cost. A single band gives a nearest point \cite[Proposition~2.1]{PI},
+\[
+  QZ^*=\sum_{Q\le m<2Q}\mathbf v_m^{\otimes d},\qquad \mathbf v_m(i)=v_i(m)=\Id_{i\mid m}.
+\]
+Each entry is rounded to a nearest integer, with ties down. For $0\le s<1/[Q(2Q-1)]$ the slice count is exactly $Q$. In order three for a fixed strict triangle the support cost in bits on this interval is $\Delta\log_2 Q$. For sums of at most $m$ triangle networks, charging the largest individual cost gives minimum $w(\lceil Q/m\rceil)$. Here $w(j)$ is the least edge cost of one network satisfying
+\[
+ ab-\lfloor (a+b-c)_+^2/4\rfloor\ge j
+\]
+where $a\le b\le c$ are sorted capacities and the cost still uses the assigned edge positions. See \cite[Theorems~2.3 and~3.5]{PI}. The same criterion applies to the consecutive label window $q_i=Q+n+i-1$ with $Q\ge2n,n\ge2$. On nonzero steps replace $Q$ by the count $r$ obtained by sorting gains.
+
+In fixed order $e_0^2\sim C_d(\log Q)^{2^d-2}/Q$ where $C_d>0$ is the product of a rounding integral and an Euler product. For arbitrary $s_Q\ge0$, the normalized count $R_Q(s_Q)/Q$ tends to one exactly when $s_Q\to0$, and to zero exactly when $s_Q\to\infty$ \cite[Theorems~4.1 and~4.3]{PI}. A logarithmic power thus separates the total squared error from the excess squared error required to change the rank by a fixed fraction.
+
+Substituting the minimum slice count into \cite[Theorem~1.1 and Corollary~5.4]{PI} gives
+\begin{equation}\label{eq:paperI}
+ \begin{aligned}
+ \lim_{s\downarrow0}\liminf_{Q\to\infty}\frac{1-R_Q(s)/Q}{\sqrt{s/\log(1/s)}}
+ &=\lim_{s\downarrow0}\limsup_{Q\to\infty}\frac{1-R_Q(s)/Q}{\sqrt{s/\log(1/s)}}=c_d,\\
+ c_d&=2\sqrt{2\ee^{-\gamma}\sum_{2\nmid b}
+ \frac{1}{b\sum_{g\mid b}\varphi(g)\tau(b/g)^d}} .
+ \end{aligned}
+\end{equation}
+Here $\gamma$ is Euler's constant, $\varphi$ is Euler's totient and $\tau$ counts divisors. In order three $R_Q$ may also denote the optimal $\Phi$. In the general small-excess regime the same leading term gives an upper bound on network capacity savings. A matching single-network construction remains open. Equation \eqref{eq:paperI} retains the order of the limits.
+
+For $d=3$ fix $A_0=0$ in both models and take $\varepsilon=e_0$. Grid outputs require $Q$ slices while the optimum for real outputs is $\asymp Q/(\log Q)^6$. Without the grid, unrestricted integer corrections allow one simple tensor at every positive tolerance. If instead $\norm{A_0}_\infty\le H$ and $N\ge3$, then one slice incurs error at least $1/[36(4(1+KH)+2)]$ \cite[Theorem~6.2 and Proposition~6.3]{PI}.
+
+Finally, suppose a finite band $1,\ldots,X$ gives hit frequencies with additional absolute errors at most $\nu$ per reading. Put $\eta=X^{-1}+\nu$. In order three, for fixed $0\le s\le S$ and with each curve measured from its own grid floor,
+\[
+ R_T(s+\Delta_X)\le R_{\widetilde T}(s)\le R_T(s-\Delta_X).
+\]
+Negative budgets are infeasible. In the absence of noise we may reduce $N$ exactly to $2Q-1$. For measurements confined to this reduced cube the general distance comparison gives $\Delta_X=O_S(Q^2(\log Q)^3\eta+Q^4\eta^2)$. On the full cube, counting near ties also gives the weaker sufficient condition $Q(\log(2Q))^3\eta\to0$ under which $\Delta_X=o(1)$ is possible \cite[Lemma~6.4, Proposition~6.5 and Theorem~6.7]{PI}. This comparison transfers bounds on fixed positive excess intervals and need not recover individual jumps.
+
+A different question is what is lost by the exact reduction. At fixed grid, correction step and slice budget $r$, write $\cD_N$ for the distortion at side length $N$. For $N\ge2Q$ in order three, \cite[Proposition~6.8]{PI} gives
+\[
+ J_N:=N^2(\cD_N(r)^2-\cD_{N-1}(r)^2)
+ =\sum_{\max(i,j,k)=N}\frac{N^2}{[i,j,k]^2}.
+\]
+The value is below $19$ for primes and at least $21$ for composites. The common excess cancels. Consequently this distinction can disappear when only the excess curve is kept. The separate correction $2\pi/(\sqrt P\,\log^2P)$ in \cite[Proposition~C.1]{PI} concerns a periodic divisor average relative to its exact Mertens factor. No corresponding second term for $R_Q$ follows from it.
+
+\subsection{Varying the geometry in a fixed experiment}
+Transporting inputs, tests, coordinate lattices and costs together under a unitary identification gives equal records and cost curves on isospectral objects \cite[Proposition~2.1]{PII}. Vertex projections on graphs and the multiplication algebra, zero modes and characters on tori add geometric data. Both cases give tensors of the form
+\[
+ T_Y=Q^{-1}\sum_{u,v}Y_{uv}\,e_u\otimes e_{(u,v)}\otimes e_v .
+\]
+Suppose $Y$ is the adjacency matrix of a simple graph on $n$ vertices with $m=\sum Y_{uv}$, $n\ge2$, $m/n^2\ge n/[2(n-1)]$ and $QK\ge2$. For one equilateral network \cite[Theorem~3.1]{PII} gives
+\[
+ Q^2\cD_Y(\log_2 B)^2
+   =m-\max_{|S||T|\le B}\sum_{u\in S,v\in T}Y_{uv}.
+\]
+Here $B,Q,K$ are positive integers and $S,T$ may overlap. Slice count instead uses the largest number of edges covered by a given number of endpoints across two copies of the vertices \cite[Theorem~3.3]{PII}.
+
+Take the loopless complements of the $4\times4$ rook and Shrikhande graphs and join each to $K_{n-16}$, with $n\ge35$. The resulting irregular graphs have identical adjacency and Laplacian spectra, degree sequences and entire slice curves. For $D_0=\lfloor Q^2\varepsilon^2\rfloor<12n-110$ the inverse network costs coincide. At equality the required capacity products are $n^2-12n+35$ and $n^2-12n+32$ respectively \cite[Theorem~4.4]{PII}. The first separating relative error is asymptotic to $\sqrt{12/n}$ and the bit gap also tends to zero. A fixed 27-point probability probe applies to the independent blow-ups \cite[Proposition~4.1]{PII}. The join comparison uses the incidence tensor directly.
+
+Consider also Milnor's tori $\R^{16}/(2\pi\Lambda)$ with $\Lambda=E_8\oplus E_8$ or $D_{16}^+$ and the trivial spin structure. The Dirac spectra agree. Using multiplication by first-shell characters and the zero-mode projection, apply a common filter to all ordered pairs to read $Y_{uv}=\Id_{\langle u,v\rangle=0}$. With $480$ roots and $366$ orthogonal neighbors per root, the inner-product distributions, slice curves and exact costs coincide \cite[Propositions~5.1 and~5.2, Theorem~6.1]{PII}. At product $57\,600$ type $E$ has scaled squared distortion $118\,080$ and type $D$ has $126\,740$. Dividing the difference by $175\,680$ gives exactly $433/8784$. The forward extremum for type $D$ uses the coordinate degree argument in \cite[Appendix~D]{PII}. Conversely, at $Q^2\varepsilon^2=118\,080$ type $E$ requires exactly $57\,600$ and type $D$ requires exactly $69\,936$. The lower bound uses the finite integer certificate in Appendix~E of Paper II. The bit cost gap is $\log_2(69\,936/57\,600)$.
+\emph{Equivalent cost in bits.} For $\varepsilon_0=\sqrt{118\,080}/Q$ these inverse minima mean
+\[
+ 2^{\cR_E(\varepsilon_0)}=57\,600,\qquad
+ 2^{\cR_D(\varepsilon_0)}=69\,936 .
+\]
+
+\subsection{The critical integer sieve constant}\label{sec:sieve}
+Set $M_N=[1,\ldots,N]$ and use the same uniform period for two different sets of labels. With all divisors of $M_N$, Proposition~\ref{pr:coprime} gives energy $P_N=\prod_{p\le N}(1-1/p)$. With just $1,\ldots,N$, equation \eqref{eq:local} gives the second moment of the integer linear combination of phase multipliers. Write
+\begin{equation}\label{eq:critical}
+ L_{\pm,\infty}(N)=
+ \min_{\substack{c\in\Z^N\\c_1=1}}
+ \sum_{q,r\le N}\frac{c_qc_r}{[q,r]},\qquad
+ C_{\Z}^*=\lim_{N\to\infty}(\log N)L_{\pm,\infty}(N).
+\end{equation}
+The subscripts indicate that $F_c(n)=\sum_{q\le N,\,q\mid n}c_q$ may change sign and that the integer coefficients have no height bound. At a unit residue $F_c(n)=c_1=1$. In the notation of Paper~III, $C_{\Z}^*=\kappa_{\pm,\infty}$.
+
+\paragraph{Direct bounds from Paper III}
+Theorems~1.1--1.3, Propositions~2.1, 2.2, 7.2 and Corollary~C.1 of \cite{PIII} give existence, a finite variational formula and the comparisons
+\[
+ 1.47037<C_{\Z}^*<3.51902,\qquad
+ C_{\Z}^*\ge\tfrac12+\log 2>2\ee^{-\gamma}.
+\]
+\paragraph{Two equivalent normalizations}
+The second bound uses only the primes above $\sqrt N$ and needs no numerical certificate. With real coefficients and only $c_1=1$, the minimum on the same initial interval is $(\sum_{q\le N}\mu_{\rm ar}(q)^2/\varphi(q))^{-1}\sim1/\log N$. Call it $L_{\R}(N)$. Thus
+\begin{equation}\label{eq:ratios}
+ \frac{L_{\pm,\infty}(N)}{L_{\R}(N)}\longrightarrow C_{\Z}^*,
+ \qquad
+ \frac{L_{\pm,\infty}(N)}{P_N}
+ \longrightarrow \ee^\gamma C_{\Z}^*>2 .
+\end{equation}
+Indeed $(\log N)L_{\R}(N)\to1$ and $(\log N)P_N\to\ee^{-\gamma}$, so the second ratio has limit $C_{\Z}^*/\ee^{-\gamma}$.
+The first changes the coefficient domain. The second holds the integer condition fixed and changes the labels. It uses Mertens' formula for $P_N$. The benchmark $2\ee^{-\gamma}$ comes from excluding prime hits only up to $\sqrt N$. Even that inclusion--exclusion expansion can require labels above $N$.
+
+\paragraph{Why the scale is two}
+Rank the successive pieces $U_i\prod_{j<i}(1-U_j)$ of a unit interval in decreasing order, with $U_i$ independent uniforms on $(0,1)$. Denote the resulting $\mathrm{PD}(1)$ partition by $(V_i)$. Retain the points $x_i=2V_i$ in $(a,1]$, $0<a<1$. A coefficient on a subset $S$ can be nonzero only for $\sum_{i\in S}x_i\le1$. Two such subsets have union of mass at most two. On this region the ordered factorial densities of the scaled partition agree almost everywhere with those of a Poisson process of intensity $\dif x/x$. This is precisely the region sampled in the square.
+
+Use one exchangeable joint law $P$ of independent uniform marks in $(0,1)$ and integer coefficients on all finite subsets. Set $c_\emptyset=1$ and impose the support condition simultaneously. For the retained marks draw the entire table from its conditional distribution under $P$ and let $F_P$ be the sum of its coefficients. Then \cite[Theorems~4.4 and~4.5]{PIII} gives
+Write $\mathcal V_{2,a}=\{2V_i:a<2V_i\le1\}$. The same family of laws is used on both sides of the limit.
+\begin{equation}\label{eq:pd}
+ \begin{aligned}
+ C_{\Z}^*
+ &=\ee^{-\gamma}\min_P\lim_{a\downarrow0}
+      \frac{\E F_P(\mathcal V_{2,a})^2}{a}\\
+ &=\ee^{-\gamma}\lim_{a\downarrow0}\min_P
+      \frac{\E F_P(\mathcal V_{2,a})^2}{a}.
+ \end{aligned}
+\end{equation}
+The first minimum uses a single law for all cutoffs. The second allows the minimizing law to depend on $a$. Consistency under restriction is essential in both. The factor $1/a$ removes the empty-state probability of the comparison Poisson process.
+
+\emph{Open question.}
+The nonnegative model requires $F_c(n)\ge0$ at every residue, while the coefficients may still be negative. Its unrestricted constant $\kappa_{+,\infty}$ lies in $(2.000018,3.896206)$. Whether $\kappa_{+,\infty}>C_{\Z}^*$ remains open. The two models separate at a fixed cutoff, which alone does not decide the limit.
+
+\subsection{Successive rounding of a sieve output}\label{sec:round}
+For an integer input $X$ and decreasing information $\mathcal F_0\supseteq\cdots\supseteq\mathcal F_h$, start with $Z_0=X$ and round each $\E[Z_{i-1}\mid\mathcal F_i]$ to a nearest integer $Z_i$. Compare with a single rounding of $\E[X\mid\mathcal F_h]$. For square-integrable $\mathcal F_0$-measurable $X$, let $R_{\rm seq}$ and $R_*$ denote the two mean squared errors relative to $X$. With all integer decisions allowed, \cite[Theorems~2.1 and~2.2]{PIV} gives the sharp suprema
+\[
+ \sup(R_{\rm seq}-R_*)=\lfloor h^2/4\rfloor,\qquad
+ \sup_{R_*>0} R_{\rm seq}/R_*=2^h-1 .
+\]
+
+\paragraph{Consequence of Papers III and IV}
+Now let $X$ be an optimal nonnegative sieve on $[1,N]$. Start at $M_N$ and descend by strict divisibility to modulus one. At each modulus $M$ observe the full $\gcd(n,M)$ and round half-integers up. Among chains whose last output is nonzero write $h_{\min}$ for the shortest length. Combining \cite[Theorem~1.1]{PIII} with \cite[Theorem~8.1 and Corollary~8.2]{PIV} yields
+\[
+ h_{\min}=\log_2\log N+O(1),\qquad
+ R_{\rm seq}/R_*\asymp\log N
+ \quad\text{on every shortest such chain}.
+\]
+Indeed $\E X^2=L_{+,\infty}(N)\sim\kappa_{+,\infty}/\log N$ when the height is unrestricted. The bound $\E|Z_h|\le 2^h\E X^2$ gives necessity even for signed inputs. The construction ensuring survival uses nonnegativity at every step. It does not transfer to an arbitrary optimizer for $C_{\Z}^*$.
+
+\subsection{Three levels of conclusion}
+Energy recovery inverts linear measurements in a prescribed noise model. Identifying candidates requires an experiment separating their possible records. General geometric reconstruction requires that records determine every admissible object up to a common equivalence relation. Stable energy recovery cannot restore labels erased by summing squares, and strict separation of two candidates does not imply general uniqueness.
+
+Equations \eqref{eq:paperI} and \eqref{eq:ratios} both use the prime product normalization associated with $\ee^{-\gamma}$. The former averages reciprocal deletion costs. The latter minimizes a quadratic form over integer coefficients. These operations establish neither an algebraic relation between the constants nor a decision on the irrationality of Euler's constant.
+
+\appendix
+\section{Finite calculations for the two probes}\label{app:probes}
+\subsection{Rational bounds for the exponential rate}
+To reproduce \eqref{eq:cnum}, put $g(y)=\arctan y+\operatorname{artanh} y$. For $0<y<1$ adding the two series gives a positive expansion
+\[
+ g(y)=2\sum_{k=0}^{m-1}\frac{y^{4k+1}}{4k+1}+r_m(y),
+ \qquad 0<r_m(y)\le\frac{2y^{4m+1}}{(4m+1)(1-y^4)} .
+\]
+Take $m=40$. For $\pi/2=8\arctan(1/5)-2\arctan(1/239)$ bound the two alternating series by the first 28 and 10 terms respectively and by one further term in each case. Substitute
+\[
+ y_-=\frac{734095513758}{10^{12}},\qquad
+ y_+=\frac{734095513759}{10^{12}}
+\]
+to obtain rational bounds giving $g(y_-)<\pi/2<g(y_+)$. Since $g$ is increasing we have $y_-<y_*<y_+$. Using $c_*=2\operatorname{artanh}(y_*^2)$ and
+\[
+ 2\operatorname{artanh}(z)
+ =2\sum_{k=0}^{39}\frac{z^{2k+1}}{2k+1}+r,\qquad
+ 0<r\le\frac{2z^{81}}{81(1-z^2)},
+\]
+at $z=y_\pm^2$ for the lower and upper bounds respectively gives
+\begin{equation}\label{eq:cint}
+ 1.20519757055<c_*<1.20519757057 .
+\end{equation}
+This interval is for the limiting exponent only. At finite $L$ the logarithmic remainder in \eqref{eq:heatasym} is still present.
+
+\subsection{Finite matrix values}
+In the table below $D_j$ is given by \eqref{eq:Blaschke}, and $j_{\max}$ maximizes $D_j$. Comparing the $D_j^2$ requires only rationals and no explicit matrix inversion. The last column gives $\lfloor\log_{10}D_*^2\rfloor$ by comparisons with integer powers. The preceding column uses natural logarithms rounded to six decimal places.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$ & $\Lambda_L$ & $j_{\max}$ & $(\log D_*)/L$ & $\lfloor\log_{10}D_*^2\rfloor$\\
+\midrule
+4 & 4 & 3 & 1.059460 & 3\\
+8 & 8 & 6 & 1.113953 & 7\\
+16 & 12 & 12 & 1.154983 & 16\\
+32 & 24 & 24 & 1.178725 & 32\\
+64 & 40 & 47 & 1.191573 & 66\\
+128 & 80 & 94 & 1.198322 & 133\\
+256 & 158 & 188 & 1.201744 & 267\\
+\bottomrule
+\end{tabular}
+\end{center}
+This matrix quantity controls the exponent. The minimax amplification for a finite sampling budget need not equal $D_*$ itself. For a concrete design we give another set of explicit finite heat times.
+
+\begin{proposition}[Bounds using equally spaced heat times]\label{prop:explicit}
+For $L\ge1$ and $m=\lfloor L/8\rfloor$,
+\[
+ \Lambda_L(9/4)^{2m}\le A_H(L)\le 2\Lambda_L(2\ee^3)^L .
+\]
+\end{proposition}
+\begin{proof}
+Take $t_j=j/(2L^2)$ for $j=0,\dots,L$ and put $z_b=\ee^{-b^2/L^2}$. The measurement matrix is $(z_b^j)_{j,b}$. Row $b$ of the inverse consists of the coefficients of $\prod_{k\ne b}(z-z_k)/(z_b-z_k)$. The absolute coefficients of the numerator sum to at most $2^L$ and the mean value theorem gives $|z_b-z_k|\ge\ee^{-1}|b^2-k^2|/L^2$. By \eqref{eq:factorial} and the product $(L!)^2$ at $b=0$ each absolute row sum is at most
+$2(2\ee L^2)^L/(L!)^2\le2(2\ee^3)^L$. Multiplying by $\Lambda_L$ gives the upper bound.
+
+When $m=0$ use a constant polynomial for the lower bound. Otherwise set $n=2m$ and $a=L-n$ and take coefficients
+\[
+ v_j=\frac{a^{2n}}{\prod_{a\le k\le L,\ k\ne j}(j^2-k^2)}
+ \quad(a\le j\le L),\qquad v_j=0\quad(j<a).
+\]
+For $f(x)=\ee^{-sx}$ with $s\ge0$ interpolate at $j^2$ by a polynomial of degree at most $n$. Its leading coefficient is $\sum_j v_j f(j^2)/a^{2n}$. Repeated applications of Rolle's theorem to the interpolation error show that this coefficient is $f^{(n)}$ at an intermediate point divided by $n!$. Consequently
+$|\sum_jv_j\ee^{-sj^2}|\le(a^2s)^n\ee^{-a^2s}/n!\le1$. At the middle index $j=a+m$ the denominator is at most $(2L)^{2m}(m!)^2$ in absolute value. Since $a\ge3L/4$ and $m\le L/8$ we have $|v_{a+m}|\ge(a^2/(2Lm))^{2m}\ge(9/4)^{2m}$. Apply Lemma~\ref{lem:twopoint} for the lower bound.
+\end{proof}
+
+\clearpage
+\begin{thebibliography}{Str91x}
+
+\bibitem[ATG]{ATG} OpenAI.
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}}.
+Manuscript dated 9 December 2026, OpenAI/math, 11 December 2026 release. See the results on three-point layouts and the two distortion models.
+\bibitem[Str91]{Str91} V. Strassen.
+\href{https://doi.org/10.1515/crll.1991.413.127}{Degeneration and complexity of bilinear maps: some asymptotic spectra}.
+\emph{J. Reine Angew. Math.} \textbf{413} (1991), 127--180.
+\bibitem[CVZ]{CVZ} M. Christandl, P. Vrana and J. Zuiddam.
+Universal points in the asymptotic spectrum of tensors. \arxiv{1709.07851}.
+\bibitem[Tao]{Tao} T. Tao.
+\href{https://terrytao.wordpress.com/2016/05/18/a-symmetric-formulation-of-the-croot-lev-pach-ellenberg-gijswijt-capset-bound/}{A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound}.
+\emph{What's New}, 18 May 2016.
+\bibitem[Kaa]{Kaa} V. Kaarnioja.
+On the structure of join tensors with applications to tensor eigenvalue problems. \arxiv{1705.06313}.
+\bibitem[CP]{CP} P. N. Choudhury and K. Panigrahy.
+\href{https://doi.org/10.1016/j.laa.2025.11.007}{Positivity of GCD tensors and their determinants}.
+\emph{Linear Algebra Appl.} \textbf{731} (2026), 22--40.
+
+\bibitem[Con]{Connes} A. Connes. On the spectral characterization of manifolds. \arxiv{0810.2088}.
+\bibitem[Str99]{Strang} G. Strang.
+\href{https://doi.org/10.1137/S0036144598336745}{The discrete cosine transform}.
+\emph{SIAM Rev.} \textbf{41} (1999), 135--147.
+\bibitem[BEZ]{BEZ} P. Borwein, T. Erd{\'e}lyi and J. Zhang.
+\href{https://doi.org/10.2307/2154639}{M{\"u}ntz systems and orthogonal M{\"u}ntz--Legendre polynomials}.
+\emph{Trans. Amer. Math. Soc.} \textbf{342} (1994), 523--542.
+\bibitem[BCL]{Fekete} L. Bos, J.-P. Calvi, N. Levenberg, A. Sommariva and M. Vianello.
+Geometric weakly admissible meshes, discrete least squares approximations and approximate Fekete points. \arxiv{0902.0215}.
+\bibitem[PI]{PI} ICARUS. \emph{Arithmetic Rate--Distortion and Critical Scaling of Least Common Multiple Tensors}.
+Companion paper I, manuscript, 17 December 2026.
+\bibitem[PII]{PII} ICARUS. \emph{Lossy Spectral Geometry and Arithmetic Distinguishability of Isospectral Spaces}.
+Companion paper II, manuscript, 17 December 2026.
+\bibitem[PIII]{PIII} ICARUS. \emph{Limiting Constants and Poisson--Dirichlet Representations for Critical Integer Sieves}.
+Companion paper III, manuscript, 17 December 2026.
+\bibitem[PIV]{PIV} ICARUS. \emph{The Cost of Successive Rounding. Conditional Expectations and Arithmetic Realizations}.
+Companion paper IV, manuscript, 17 December 2026.
+\bibitem[DLM]{DLM} F. D'Andrea, F. Lizzi and P. Martinetti.
+\emph{Spectral geometry with a cut-off: topological and metric aspects}. \arxiv{1305.2605}.
+\bibitem[ILV]{ILV} B. Iochum, C. Levy and D. Vassilevich.
+\emph{Global and local aspects of spectral actions}. \arxiv{1201.6637}.
+\bibitem[Lat]{Lat} F. Latr\'emoli\`ere.
+\emph{Continuity of the spectrum of Dirac operators of spectral triples for the spectral propinquity}. \arxiv{2112.11000}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,42 @@
+{
+  "elementary": {
+    "log2_bounds": [
+      "56/81",
+      "1123/1620"
+    ],
+    "harmonic_15": "1195757/360360",
+    "gamma_lower": "53/100",
+    "exp_gamma_lower": "10171577/6000000"
+  },
+  "split": {
+    "rows_by_N": {
+      "2": 3,
+      "3": 9,
+      "4": 27,
+      "5": 81,
+      "6": 243,
+      "7": 729,
+      "8": 2187
+    },
+    "total": 3279
+  },
+  "finite_analogue": {
+    "model": "cycle counts of lengths 2,3,4 versus independent Poisson(1/j)",
+    "moments": {
+      "2": {
+        "rows": 81,
+        "permutation_size": 8,
+        "changed_if_unscaled": 78
+      },
+      "4": {
+        "rows": 81,
+        "permutation_size": 16,
+        "changed_if_unscaled": 80
+      }
+    },
+    "one_minus_count_4": {
+      "unscaled": "3/4",
+      "doubled": "13/16"
+    }
+  }
+}

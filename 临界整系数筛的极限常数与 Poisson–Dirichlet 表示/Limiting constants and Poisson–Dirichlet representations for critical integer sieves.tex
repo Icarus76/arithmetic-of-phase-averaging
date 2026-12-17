@@ -1,0 +1,1163 @@
+% !TeX program = xelatex
+% Arithmetic of Phase Averaging, Paper III. Self-contained manuscript.
+% Compile three times with XeLaTeX. All references are embedded below.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\XeTeXversion\AtBeginDocument{\special{pdf:mapfile lm.map}}\fi
+
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsthm,mathrsfs,bm,booktabs,color,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[depth=3]{bookmark}
+\hypersetup{pdftitle={Limiting constants and Poisson--Dirichlet representations for critical integer sieves},pdfauthor={ICARUS},pdfsubject={Arithmetic of Phase Averaging, Paper III}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\newcommand{\N}{\mathbf N}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\E}{\mathbf E}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\makeatletter
+\newcommand{\frontmatterpaper}{\begingroup\let\uppercasenonmath\@gobble\maketitle\markboth{\shorttitle}{\shorttitle}\endgroup}
+\makeatother
+\setcounter{tocdepth}{2}
+\setlength{\footskip}{25pt}
+\allowdisplaybreaks[1]
+
+\title[Critical integer sieves]{\large Limiting constants and Poisson--Dirichlet representations\\ for critical integer sieves}
+\author{ICARUS}
+\date{December 17, 2026}
+\makeatletter
+\let\paperdate\@date
+\let\@date\@empty
+\let\titleblock\@settitle
+\renewcommand{\@settitle}{\global\topskip=18pt\relax\titleblock
+  \ifx\authors\@empty\begingroup\centering\normalfont\normalsize\paperdate\par\endgroup\fi}
+\renewcommand{\@setauthors}{\begingroup\centering
+  \large\authors\par\vskip4pt\normalfont\normalsize\paperdate\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}
+  {.5\baselineskip \@plus .25\baselineskip \@minus .15\baselineskip}
+  {-.5em}{\normalfont\bfseries\boldmath}}
+\makeatother
+
+\begin{document}
+
+\begin{abstract}
+We minimize the mean square of $F_c(n)=\sum_{q\mid n,\,q\le N}c_q$ over a complete period, with $c_1=1$ and integer coefficients. With unrestricted signs and heights the minimum is asymptotic to $C_{\Z}^*/\log N$, where $1.47037<C_{\Z}^*<3.51902$. A separate one-interval argument gives $C_{\Z}^*\ge1/2+\log 2>2e^{-\gamma}$. We express $e^\gamma C_{\Z}^*$ as a minimum over a single exchangeable integer table law and control the cost of truncation. At cutoff $a$, the variational problem uses the points of twice a Poisson--Dirichlet partition in $(a,1]$. The scale two comes from the union of two coefficient supports. We also treat bounded heights and nonnegative divisor sums. In the latter model the leading constant lies strictly between $2.000018$ and $3.896206$. Squarefree support and a zero coefficient sum preserve each leading constant.
+\end{abstract}
+\frontmatterpaper
+
+\section{Three labels and a limiting question}\label{s:intro}
+\subsection{The first gap}
+Take a uniform residue $n$ modulo six and form
+\[
+ F(n)=1+u\Id_{2\mid n}+v\Id_{3\mid n}.
+\]
+The values $1,1+u,1+v,1+u+v$ occur with multiplicities $2,2,1,1$. Thus
+\[
+ \E F^2=1+u+\tfrac23v+\tfrac12u^2+\tfrac13v^2+\tfrac13uv .
+\]
+The minimum over $\R^2$ is $2/5$, attained at $(-4/5,-3/5)$. For integer $u,v$ the number $6\E F^2$ is an integer, hence at least three. The choice $(-1,0)$ gives $1/2$, even with $F\ge0$. With just the first two labels the real minimizer already has $u=-1$. Does the penalty first seen at three labels survive in the leading term as the support grows?
+
+This third paper accompanying the overview \cite{P0} keeps the full set of phase readings on an initial interval. We vary their integer amplitudes. The complete-period average makes the surviving cost sensitive to the simultaneous divisibility of a single spectral difference by several labels.
+
+\subsection{Admissible coefficients}
+Write $[q,r]$ for the least common multiple and put $M_N=[1,\ldots,N]$. For $N\ge2$ let $c_1=1$, $c_q\in\Z$ and $c_q=0$ for $q>N$. With uniform $n\bmod M_N$ define
+\begin{equation}\label{eq:energy}
+ F_c(n)=\sum_{q\mid n}c_q,\qquad
+ \cE_N(c)=\E F_c(n)^2=\sum_{q,r\le N}\frac{c_qc_r}{[q,r]}.
+\end{equation}
+All labels divide the zero residue. Fix a height $H\in\{1,2,\ldots\}\cup\{\infty\}$ and a sign condition $\sigma\in\{\pm,+\}$. The symbol $\pm$ allows $F_c$ to take either sign. The symbol $+$ requires $F_c(n)\ge0$ at every residue. Negative coefficients are allowed in both models. We use natural logarithms. For these two minima we write
+\[
+ L_{\sigma,H}(N)=
+ \min_{\substack{c\in\Z^N,\ c_1=1,\ |c_q|\le H\\
+                  F_c\ge0\ \mathrm{if}\ \sigma=+}}
+ \sum_{q,r\le N}\frac{c_qc_r}{[q,r]} .
+\]
+We set $L_{\sigma,H}(1)=1$ for the recursion without cancellation. In formulas about tables, $\A=(\sigma,H)$ records these same two constraints.
+
+\begin{theorem}[The critical integer sieve constant]\label{th:exists}
+For integer coefficients on $1,\ldots,N$ with $c_1=1$, allow arbitrary height and either sign of the divisor sum $F_c(n)=\sum_{q\mid n}c_q$. The following limit exists and lies in $(0,\infty)$.
+\[
+ \boxed{\displaystyle C_{\Z}^*=\lim_{N\to\infty}(\log N)
+ \min_{\substack{c\in\Z^N\\c_1=1}}
+ \sum_{q,r\le N}\frac{c_qc_r}{[q,r]}}
+\]
+More generally, for each fixed $H\in\N\cup\{\infty\}$ and with or without the constraint $F_c\ge0$, the mean square over a complete period satisfies
+\begin{equation}\label{eq:limit}
+ L_{\sigma,H}(N)=\frac{\kappa_{\sigma,H}+o(1)}{\log N},
+ \quad 0<\kappa_{\sigma,H}<\infty,\qquad
+ \kappa_{\pm,\infty}=C_{\Z}^*.
+\end{equation}
+One may require squarefree support, the cancellation $\sum_{q\le N} c_q=0$, or both, without changing $\kappa_{\sigma,H}$.
+\end{theorem}
+\emph{Equivalent notation.} The earlier critical notation $L_{1/2}^{\infty}(N)$ means $L_{\pm,\infty}(N)$. In particular,
+\[
+ C_{\Z}^*=\lim_{N\to\infty}(\log N)L_{\pm,\infty}(N).
+\]
+
+For a finite set of points with positive marks $x_j$ and masses $w_j$, put $w_S=\prod_{j\in S}w_j$. Use an integer table $c_U$ indexed by subsets, with $c_\emptyset=1$, $|c_U|\le H$, and $c_U=0$ if $\sum_{j\in U}x_j>1$. Set $F(S)=\sum_{U\subseteq S}c_U$. In the positive model require $F(S)\ge0$ for every $S$, even when its own mark sum exceeds one. For a partition $\Pi$ given by $0<a=x_0<x_1<\cdots<x_s=1$, give group $i$ exactly $m$ distinct points, all of mark $x_i$ and mass $b_i/m$, where $b_i=\log(x_{i+1}/x_i)$ and $0\le i<s$. Define
+\begin{equation}\label{eq:D}
+ D_{\sigma,H}(\Pi,m)=\min_c\sum_S w_S F(S)^2.
+\end{equation}
+
+\begin{theorem}[Finite representation]\label{th:finite}
+Let $\gamma$ be Euler's constant. For the signed sieve without a height bound,
+\[
+ C_{\Z}^*=e^{-\gamma}\sup_{0<a<1,\,\Pi,\,m\ge1}
+ D_{\pm,\infty}(\Pi,m).
+\]
+Here $D_{\sigma,H}(\Pi,m)$ minimizes the weighted sum of squared subset sums in \eqref{eq:D} on $m$ copies of each left endpoint of a partition of $[a,1]$. Coefficients vanish on subsets of mark sum greater than one. For either sign condition and every fixed height,
+\begin{equation}\label{eq:sup}
+ \kappa_{\sigma,H}=e^{-\gamma}\sup_{0<a<1,\,\Pi,\,m\ge1}D_{\sigma,H}(\Pi,m).
+\end{equation}
+Rational partition endpoints suffice. Every minimum in \eqref{eq:D} is a finite search, including when $H=\infty$.
+\end{theorem}
+
+\begin{theorem}[Explicit bounds]\label{th:bounds}
+The unrestricted critical integer sieve constant satisfies
+\[
+  \boxed{1.47037<C_{\Z}^*<3.51902}.
+\]
+For integer coefficients with $c_1=1$ and $|c_q|\le H$, let $\kappa_{\pm,H}$ and $\kappa_{+,H}$ denote the limits of $\log N$ times the minimum mean square with signed and nonnegative divisor sums, respectively. For every $H\in\N\cup\{\infty\}$,
+\begin{equation}\label{eq:range}
+ \begin{aligned}
+ 1.47037&<\kappa_{\pm,H}<3.51902,\\
+ 2.000018&<\kappa_{+,H}<3.896206 .
+ \end{aligned}
+\end{equation}
+\end{theorem}
+Proposition~\ref{pr:gap} proves the weaker bound $C_{\Z}^*>2e^{-\gamma}$ without numerical certificates. Theorems~\ref{th:pd} and~\ref{th:global} give two equivalent variational formulas. Corollary~\ref{cor:heightlimit} treats the successive limits in $N$ and $H$.
+
+The real minimum with only $c_1=1$ imposed has leading constant one. Thus the integer penalty persists. The intervals in \eqref{eq:range} overlap. Inclusion gives $\kappa_{\pm,H}\le\kappa_{+,H}$, and subtracting the two lower bounds cannot establish a positive gap.
+
+\subsection{Strategy}
+Large primes supply a finite table whose logarithmic marks control support. An injection transfers all entries at once, so it preserves positivity without a uniform bound on coefficients. Small primes can then be restored at negligible relative cost. The signed lower bound uses orthogonality to pass a linear penalty along each strict inclusion of large-prime sets. The positive lower bound uses a different constraint. A sieve taking only the values zero and one would pay no excess over its mean. A degree-three restriction on a short prime interval prevents this concentration near the parity threshold.
+
+\section{From phase averages to the real minimum}\label{s:real}
+\subsection{The order of the operations}
+Let $De_m=me_m$ on the Fourier basis of the circle. For $E=|e_{m+n}\rangle\langle e_m|$ the average of conjugations by $e^{2\pi\ii jD/q}$ is
+\[
+ \mathcal Q_q^D(E)=\left(q^{-1}\sum_{j=0}^{q-1}e^{2\pi\ii jn/q}\right)E
+ =\Id_{q\mid n}E .
+\]
+The geometric sum is zero unless its ratio is one. The amplitude of $\sum_q c_q\mathcal Q_q^D(E)$ is therefore $F_c(n)$. We square this sum after combining the readings. The cross term for $q,r$ survives precisely on multiples of $[q,r]$, proving \eqref{eq:energy}. The label one acts as the identity. Fixing its coefficient excludes the zero table.
+
+\subsection{A diagonal form}
+Let $\mu$ and $\varphi$ denote the M\"obius and Euler functions. A set of labels is divisor closed if it contains all divisors of each member. On any nonempty finite such set $\mathcal T$ write
+\begin{equation}\label{eq:y}
+ y_j=\sum_{\substack{q\in\mathcal T\\ j\mid q}}\frac{c_q}{q},
+ \qquad \frac{c_q}{q}=\sum_{\substack{j\in\mathcal T\\q\mid j}}\mu(j/q)y_j .
+\end{equation}
+The second equality is inversion over multiples. Since $(q,r)=\sum_{j\mid q,\,j\mid r}\varphi(j)$ and $[q,r]=qr/(q,r)$, we have
+\begin{equation}\label{eq:diag}
+ \cE(c)=\sum_{j\in\mathcal T}\varphi(j)y_j^2,\qquad
+ c_1=\sum_{j\in\mathcal T}\mu(j)y_j .
+\end{equation}
+In particular the quadratic form is positive definite. Bounded sublevel sets contain only finitely many integer vectors. Feasibility for the extra constraints in Theorem~\ref{th:exists} follows already from $c_1=1,c_2=-1$ and zeros elsewhere.
+
+\begin{proposition}[Real benchmark]\label{pr:real}
+With only $c_1=1$ imposed, the real minimum on $[1,N]$ is
+\[
+ L_{\R}(N)=\left(\sum_{j\le N}\frac{\mu(j)^2}{\varphi(j)}\right)^{-1}
+ =\frac1{\log N+O(1)} .
+\]
+\end{proposition}
+\begin{proof}
+Cauchy's inequality in \eqref{eq:diag} is sharp for $y_j$ proportional to $\mu(j)/\varphi(j)$. For the sum write $\mu^2/\varphi=g*h$ with $g(n)=1/n$ and $h$ multiplicative. The local coefficients are
+\[
+ h(p)=-h(p^2)=\frac1{p(p-1)},\qquad h(p^j)=0\quad(j\ge3).
+\]
+The Euler products give $\sum h(n)=1$ and $\sum |h(n)|(1+\log n)<\infty$, the latter by summing $O((1+\log p)/p^2)$ over primes. Convolution with the harmonic sum gives $\log N+O(1)$, including the tail since $\log N\sum_{n>N}|h(n)|\le\sum_{n>N}|h(n)|\log n$.
+\end{proof}
+
+\subsection{Which weights are optimized?}
+The diagonalization is the real Selberg quadratic minimization. Carneiro, Chirre, Helfgott and Mejia-Cordero \cite{CCHM} study a two-parameter quadratic sieve and optimize a test function to second order. Granville, Koukoulopoulos and Maynard \cite{GKM} evaluate even moments for partially smoothed M\"obius divisor sums. Here the entire vector $c$ ranges over a lattice, including coefficients with no prescribed M\"obius factor. In \eqref{eq:y} the inverse map couples the coordinates. For example, rounding the optimal real $y$ independently to nearby integers need not preserve $c_1=1$, and the lattice in $y$ allows nonintegral coordinates. Positivity is a condition on all sums of the resulting coefficients over divisor sets.
+
+\subsection{The integer penalty from primes above the square root}
+Let $c^\circ$ denote the optimal real vector of Proposition~\ref{pr:real}. For every $c$ with first coefficient one, the difference $c-c^\circ$ has first coefficient zero. In \eqref{eq:diag} this makes the cross term vanish, giving
+\[
+ \cE_N(c)=L_{\R}(N)+\cE_N(c-c^\circ).
+\]
+The next estimate detects a positive penalty using just one interval of primes. It does not require the numerical bounds of Section~\ref{s:signed}.
+
+\begin{proposition}[One interval]\label{pr:gap}
+With $c_1=1$, integer coefficients and no restriction on height or on the sign of $F_c$, the primes in $(\sqrt N,N]$ alone give
+\begin{equation}\label{eq:gap}
+ C_{\Z}^*=\liminf_{N\to\infty}(\log N)L_{\pm,\infty}(N)
+ \ \ge\ \tfrac12+\log 2\ >\ 2e^{-\gamma}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $T(X)=\sum_{j\le X}\mu(j)^2/\varphi(j)$ for $X\ge1$, and let $T_0(N)$ retain just the terms of $T(N)$ with no prime factor above $\sqrt N$. In this proof $p$ ranges over $\sqrt N<p\le N$. Each omitted squarefree label has exactly one such factor. Thus
+\[
+ T_0(N)=T(N)-\sum_p\frac{T(N/p)}{p-1},\qquad
+ \frac{T_0(N)}{\log N}\ \longrightarrow\
+ s=1-\int_{1/2}^1\frac{1-t}{t}\dif t=\tfrac32-\log2 .
+\]
+Indeed $T(X)=\log X+O(1)$ uniformly for $X\ge1$ by Proposition~\ref{pr:real}. Apply the prime measure limit \eqref{eq:mertens} to $1-t$.
+
+Decompose $F_c=A+\sum_p \xi_p B_p$, where $\xi_p=\Id_{p\mid n}$, $A$ uses only labels with small prime factors, and $B_p=\sum_{j\mid n,\, j\le N/p}c_{pj}$. By the Chinese remainder theorem the $\xi_p$ are mutually independent, with means $1/p$, and independent of the whole small-prime vector $(A,(B_p)_p)$. Centering the $\xi_p$ gives
+\[
+ \cE_N(c)=\E\left(A+\sum_p B_p/p\right)^2+
+ \sum_p\frac{1-1/p}{p}\E B_p^2 .
+\]
+The first sum inside the square has first coefficient $1+z$, where $z=\sum_p c_p/p$. Its labels belong to the divisor-closed set used for $T_0(N)$. Each $B_p$ has first coefficient $c_p$. Apply \eqref{eq:diag} on those two types of support and use $c_p^2\ge |c_p|$. With $s_N=T_0(N)/\log N$ and $\beta_N=(1-N^{-1/2})\log N/T(\sqrt N)$,
+\[
+ (\log N)\cE_N(c)
+ \ge \frac{(1+z)^2}{s_N}+\beta_N\sum_p\frac{c_p^2}p
+ \ge \frac{(1+z)^2}{s_N}+\beta_N|z| .
+\]
+Here $\beta_N\to2$ and $0<s<1$. For large $N$ the right side is minimized over real $z$ at $z=\beta_N s_N/2-1$, with value $\beta_N-\beta_N^2s_N/4\to2-s$. This order of minimization is uniform in the height.
+
+For the strict comparison, $0.69<\log2<0.695$ follows from the first two terms of $2\sum_{j\ge0}3^{-2j-1}/(2j+1)$ and a geometric tail. Since $\sum_{j=1}^{15}1/j>3.31$, comparison with the integral gives $\gamma>\sum_{j=1}^{15}1/j-\log16>0.53$. The cubic Taylor lower bound gives $e^\gamma>1.69$, and $2/1.69<1.19<1/2+\log 2$.
+\end{proof}
+The comparison value $2e^{-\gamma}$ is the limiting scaled probability of no prime hit up to $\sqrt N$, by \eqref{eq:mertens}. The full inclusion--exclusion product for that event can use labels above $N$.
+
+\section{Large primes and existence of the limit}\label{s:limit}
+\subsection{A subcollection of states}
+Use independent random variables $V_p$, one per prime $p\le N$, with $\PP(V_p\ge j)=p^{-j}$ for integers $j\ge0$. The events $q\mid n$ have the required joint law by the Chinese remainder theorem, since only the exponents present in $M_N$ matter. We use the untruncated variables even for primes occurring to the first power only. We shall use the classical estimates \cite{Dusart}
+\begin{equation}\label{eq:mertens}
+ \sum_{N^u<p\le N^v}\frac1p\longrightarrow\log(v/u),\qquad
+ \prod_{p\le X}(1-1/p)\sim\frac{e^{-\gamma}}{\log X}
+ \quad (0<u<v\ \text{fixed}).
+\end{equation}
+Replacing $1/p$ by $1/(p-1)$ or $1/(p+1)$ in the first limit costs $O(\sum_{n>N^u}n^{-2})$.
+
+In fact, grouping configurations by $m=\prod_{p\le N}p^{V_p}$ gives the exact identity
+\[
+ \cE_N(c)=\prod_{p\le N}(1-1/p)
+   \sum_{\substack{m\ge1\\P^+(m)\le N}}\frac{F_c(m)^2}{m},
+\]
+where $P^+(m)$ is the largest prime factor and $P^+(1)=1$. The product supplies $e^{-\gamma}$ in the leading constant. We next identify the contribution of the minimized sum.
+
+For $0<a<1$, let $\cP_a(N)=\{p:N^a<p\le N\}$. Give $p$ mark $\log_Np=(\log p)/\log N$ and mass $1/p$. With the table constraints of Section~\ref{s:intro}, put
+\begin{equation}\label{eq:J}
+ J_{\sigma,H}(a;N)=\min_c\sum_{S\subseteq\cP_a(N)}F(S)^2\prod_{p\in S}\frac1p .
+\end{equation}
+This sum is unnormalized. It lies between $1$ and $\prod_{p\in\cP_a(N)}(1+1/p)$ by the empty state and the constant table. In the original problem retain $V_p=0$ for all $p\le N^a$, and $V_p\le1$ for the other primes. A given hit set $S$ then has unconditional probability $\prod_{p\le N}(1-1/p)\prod_{p\in S}p^{-1}$. The coefficient at $U$ is $c_{\prod_{p\in U}p}$. Every such state has positive probability. Therefore
+\begin{equation}\label{eq:basiclower}
+ L_{\sigma,H}(N)\ge J_{\sigma,H}(a;N)\prod_{p\le N}(1-1/p).
+\end{equation}
+
+\subsection{A comparison of scales}
+\begin{lemma}[Transfer by injection]\label{lem:inj}
+Partition source and target points into corresponding groups. Let $w_i,v_j$ be their respective masses, with target total at most source total $W_b$ in group $b$. Sample a source for each target independently in its group, proportionally to mass. If the event $\cD$ that all images are distinct has positive probability, then for any $C(S)\ge0$ some group-preserving injection $\pi$ satisfies
+\begin{equation}\label{eq:inject}
+ \sum_B v_B C(\pi(B))\le\PP(\cD)^{-1}\sum_S w_S C(S).
+\end{equation}
+\end{lemma}
+The proof in Appendix~\ref{app:inj} also bounds the collision probability. Use $C(S)=F(S)^2$ and $c'_U=c_{\pi(U)}$. Then $F'(B)=F(\pi(B))$ on the entire cube. This is where the injection matters. It preserves the sign restriction and the height bound, irrespective of the sizes of the entries. It remains to control marks.
+
+\begin{proposition}[Limit at a fixed cutoff]\label{pr:J}
+Fix the sign and height constraints $(\sigma,H)$. For primes $N^a<p\le N$ with weights $1/p$, the unnormalized minimum \eqref{eq:J} has a limit
+\[
+ J_{\sigma,H}(a)=\lim_{N\to\infty}J_{\sigma,H}(a;N),\qquad 0<a<1.
+\]
+It is nondecreasing as $a$ decreases.
+\end{proposition}
+\begin{proof}
+Choose a partition as in \eqref{eq:D} with $x_{i+1}/x_i\le1+\delta$, and set $\lambda=(1+\delta)^{-1}$. Use source primes at scale $Y$ with $\log_Y p\in(x_i,x_{i+1}]$. For $0<\eta<1$, take as targets those $q\in\cP_a(N)$ for which
+\begin{equation}\label{eq:bins}
+ \lambda x_i e^{\eta b_i}<\log_N q\le\lambda x_{i+1}.
+\end{equation}
+The limiting mass of each group of targets is at most $(1-\eta)b_i<b_i$, the limiting source mass. Each target mark is at most $x_i$, hence at most its source mark. In particular a nonzero coefficient respects the support bound at the target.
+
+Fix a sufficiently large $N$ and all its targets. Let $Y$ tend to infinity along a sequence realizing $\liminf_Y J_{\sigma,H}(a;Y)$. The largest point probability in every source group tends to zero, so $\PP(\cD)\to1$. By Lemma~\ref{lem:inj}, the minimum cost on the targets is at most this lower limit. Ignore every omitted prime by setting all coefficients involving it to zero. Its two possible states multiply the unnormalized cost by $1+1/q$. The missing logarithmic mass is at most $\log(1/\lambda)+\eta\log(1/a)$, from the top gap and the deleted lower ends. Consequently
+\[
+ \limsup_N J_{\sigma,H}(a;N)\le \lambda^{-1}a^{-\eta}\liminf_Y J_{\sigma,H}(a;Y).
+\]
+Let $\delta,\eta$ tend to zero. Finally, shrinking the set of available primes and retaining only states with no other hits can only lower the minimum.
+\end{proof}
+
+\subsection{Restoring small primes}
+For integers $r\ge1$ define
+\begin{equation}\label{eq:BH}
+ B_r(x)=\sum_{k=0}^{r}(-1)^k\binom{x}{k},\qquad
+ \cH_r(t)=1+\sum_{k>r}\binom{k-1}{r}^2\frac{t^k}{k!}.
+\end{equation}
+Pascal's identity gives $B_r(0)=1$ and $B_r(x)=(-1)^r\binom{x-1}r$ for positive integers $x$. If $X$ counts distinct prime hits in a block, the ratio $\E B_r(X)^2/\PP(X=0)$ is given by the series in \eqref{eq:BH} with $t^k/k!$ replaced by the $k$th elementary symmetric function of the odds $1/(p-1)$. For total odds tending to $t$ and maximum odds tending to zero, this ratio tends to $\cH_r(t)$. Indeed the repeated indices in the $k$th power vanish for fixed $k$, and if the total is at most $C$ the excess over one is bounded by $\sum_{k>r}(4C)^k/k!$.
+
+\begin{proof}[Proof of Theorem~\ref{th:exists}]
+Fix $R\in\N$, $R\ge1$, and change the parameters in \eqref{eq:bins} to
+\[
+ \lambda=(1+\delta+4(R+1)a)^{-1},\qquad u=\lambda a .
+\]
+Use all target primes of those intervals, now above $N^u$, with masses $1/(q-1)$. The same comparison applies. Each mark is at most $\lambda(1+\delta)$ times the corresponding source mark. Denote the transferred function by $G$, ignoring gaps. Its support uses at most $\lambda(1+\delta)$ of the logarithmic budget. Since actual hits have probability $1/q$, their odds are $1/(q-1)$. The normalized cost is the transferred sum times the probability of no hit in the chosen intervals. By \eqref{eq:mertens} this probability tends to $\exp(-(1-\eta)\sum b_i)=a^{1-\eta}$. Taking the source limit first gives
+\[
+ \limsup_N\E G^2\le a^{1-\eta}J_{\sigma,H}(a).
+\]
+
+For $j\ge0$ count hits $X_j$ in $(N^{u2^{-j-1}},N^{u2^{-j}}]$ and put
+\begin{equation}\label{eq:PR}
+ G_0=\prod_{j\ge0} B_{2(R+j)}(X_j),\qquad
+ \mathcal B_R=\prod_{j\ge0}\cH_{2(R+j)}(\log 2).
+\end{equation}
+Only finitely many factors of $G_0$ can differ from one. Expanding $\binom{X_j}k$ selects $k$ distinct primes. The coefficients are $0,\pm1$, the labels squarefree, and $G_0\ge0$. Its budget is at most $u\sum_{j\ge0}2(R+j)2^{-j}=4(R+1)u$. This and the budget for $G$ sum to one. The product $G_0G$ preserves the height bound because each label factors uniquely across the disjoint blocks. For large $N$ the interval containing two has upper endpoint less than four and contains at most two primes. When all primes hit, its factor vanishes. This is precisely the condition $\sum c_q=0$.
+
+For fixed $j$ the total odds tend to $\log2$. For all $j,N$ they are bounded by one absolute constant, since the intervals have the form $(z,z^2]$ and \eqref{eq:mertens} bounds the sums for large $z$. The factorial majorants after \eqref{eq:BH} are summable over $j$, and their sum tends to zero with $R\to\infty$. Multiplying by the probability of no small-prime hit proves
+\[
+ (\log N)\E G_0^2\longrightarrow e^{-\gamma}\mathcal B_R/u,\qquad \mathcal B_R\longrightarrow1.
+\]
+Let $\widetilde L$ denote the minimum with both extra restrictions. Independence, \eqref{eq:basiclower} and then $\delta,\eta\downarrow0$ give
+\begin{equation}\label{eq:sandwich}
+ \begin{aligned}
+ e^{-\gamma}J_{\sigma,H}(a)&\le\liminf_N(\log N)L_{\sigma,H}(N)\\
+ &\le\limsup_N(\log N)\widetilde L(N)
+ \le e^{-\gamma}J_{\sigma,H}(a)(1+4(R+1)a)\mathcal B_R.
+ \end{aligned}
+\end{equation}
+One fixed pair $a,R$ bounds the middle quantities from above, hence bounds all $J_{\sigma,H}(a)$ by the left inequality. Now let $a\downarrow0$ and $R\to\infty$ with $aR\to0$. Monotonicity proves \eqref{eq:limit} for all four choices of extra restrictions, with
+\begin{equation}\label{eq:kJ}
+ \kappa_{\sigma,H}=e^{-\gamma}\lim_{a\downarrow0}J_{\sigma,H}(a).\qedhere
+\end{equation}
+\end{proof}
+
+\section{Finite tables and a continuous representation}\label{s:finite}
+\subsection{Two comparisons on a partition}
+For a fixed partition write $D_\Pi=\sup_{m\ge1}D_{\sigma,H}(\Pi,m)$ and $\rho_\Pi=\max_i x_{i+1}/x_i$.
+\begin{proposition}[Comparison with finite tables]\label{pr:squeeze}
+The sequence $D_{\sigma,H}(\Pi,m)$ is nondecreasing in $m$, and
+\begin{equation}\label{eq:squeeze}
+ D_{\sigma,H}(\Pi,m)\le D_\Pi\le J_{\sigma,H}(a)\le \rho_\Pi D_\Pi .
+\end{equation}
+\end{proposition}
+\begin{proof}
+From $n\ge m$ points in each group select $m$ uniformly without replacement and restrict an optimal table. A given subset of size $k$ in one group survives with probability $(m)_k/(n)_k$, with falling factorials. Its mass changes by $(n/m)^k$. Their product is at most one since each factor $(1-j/m)/(1-j/n)$ is at most one for $0\le j<k\le m$. Larger subsets do not survive. Multiply over groups and take expectations.
+
+For $D_\Pi\le J_{\sigma,H}(a)$ fix $m$ and take primes at scale $Y$ as sources. Reduce all target masses $b_i/m$ by a factor $1-\eta$ so that the totals compare strictly in the limit. The left endpoints of the groups only relax support. Lemma~\ref{lem:inj} applies as $Y\to\infty$. Restoring the target masses costs at most $(1-\eta)^{-sm}$, which tends to one for this fixed table size.
+
+For the other direction use the $m$ equal points in each group as sources. Take targets \eqref{eq:bins} with $\lambda=\rho_\Pi^{-1}$ and $q>N^a$. Their marks do not exceed the source marks. Fix large $N$, let $m\to\infty$, then let $N\to\infty$. The omitted factors cost at most $\rho_\Pi a^{-\eta}$ in the limit. Letting $\eta\downarrow0$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+For fixed rational $a$ refine rational partitions until $\rho_\Pi\to1$. Apply \eqref{eq:squeeze}, then \eqref{eq:kJ} along rational $a\downarrow0$. For finiteness, the constant table has cost $C=\prod_j(1+w_j)$. At any minimizer, square roots and Boolean inversion give
+\[
+ |F(S)|\le\sqrt{C/w_S},\qquad
+ |c_U|\le\sum_{S\subseteq U}\sqrt{C/w_S}.
+\]
+These bounds give a finite box. With rational endpoints, support comparisons are exact and logarithms can be enclosed to arbitrary precision. The minimum value can thus be enclosed without deciding equality of two transcendental expressions.
+\end{proof}
+
+\subsection{A cutoff with a closed form}
+\begin{proposition}[Only singleton terms survive]\label{pr:half}
+For $1/2\le a<1$, set $b=\log(1/a)$ and $r=\min(b,1/2)$. At every height,
+\[
+ J_{\pm,H}(a)=a^{-1}\big((1-r)^2+r\big),\qquad
+ J_{+,H}(a)=a^{-1}.
+\]
+\end{proposition}
+\begin{proof}
+No pair is allowed in a nonzero coefficient. Dividing \eqref{eq:J} by $\prod(1+1/p)\to a^{-1}$ gives a probability law with independent hits of means $s_p=1/(p+1)$. Put $b_N=\sum s_p\to b$ and $z=\sum s_p c_p$. The normalized objective is
+\[
+ (1+z)^2+\sum_p s_p(1-s_p)c_p^2
+ \ \ge\ (1+z)^2+(1-\max s_p)|z|.
+\]
+This gives a limiting lower bound $3/4$. For $b\ge1/2$, setting $c_p=-1$ on a set of mass tending to $1/2$ and zero elsewhere achieves it. For $0<b<1/2$, minorize the first square by its tangent at $-b_N$. The remaining independent integer problems minimize $(1-s_p)k^2+2(1-b_N)k$. For all large $N$ their real vertices lie strictly between $-3/2$ and $-1/2$. Thus $k=-1$ is optimal throughout and the tangent is exact.
+
+For nonnegative $F$, each negative coefficient must be $-1$ and there can be at most one, by testing one and two hits. Dropping positive coefficients preserves nonnegativity and can only decrease the cost. A single negative coefficient changes the normalized limit by zero.
+\end{proof}
+At $a=1/2$ the two values are $3/2$ and $2$. Their separation at this cutoff does not decide their limits as $a\downarrow0$. Appendix~\ref{app:upper} gives an effective finite approximation factor for the signed model.
+
+\subsection{Continuous marks}
+Let $X_1,X_2,\ldots$ be independent with law $dx/(bx)$ on $(a,1]$, $b=\log(1/a)$. Assign random integer coefficients $c_U$ to all finite subsets of $\N=\{1,2,\ldots\}$. Require the joint law of marks and coefficients to be invariant under finite permutations. Almost surely the table constraints of Section~\ref{s:intro} must hold simultaneously on all finite subsets with marks $X_i$. Denote the class of laws by $\mathscr P_{\A}(a)$ and let $[k]=\{1,\ldots,k\}$, $[0]=\emptyset$.
+\begin{proposition}[Attained representation]\label{pr:continuous}
+Fix $(\sigma,H)$ and $0<a<1$. Among exchangeable integer tables with independent marks of density $1/(bx)$ on $(a,1]$, where $b=\log(1/a)$, the cutoff minimum is attained. With $F([k])=\sum_{U\subseteq[k]}c_U$ one has
+\begin{equation}\label{eq:continuous}
+ J_{\sigma,H}(a)=\min_{P\in\mathscr P_{\A}(a)}
+ \sum_{k=0}^{\infty}\frac{b^k}{k!}\E_P F([k])^2.
+\end{equation}
+\end{proposition}
+There is no factor $e^{-b}$ in this formula. For the constant table the sum is $e^b$. The proof in Appendix~\ref{app:marks} takes a limit of optimal prime tables, keeping all subset coordinates together. Theorems~\ref{th:exists}--\ref{th:bounds} do not require this representation.
+
+\subsection{Why doubling the scale gives the second moment}
+Fix $a$ and put $E_a=(a,1]$, $\nu(\dif x)=\dif x/x$ there. Let $\Xi_a$ be a Poisson process of intensity $\nu$ on $E_a$. Its size is Poisson with mean $b$, and given the size its points are independent with law $\nu/b$. Let $(V_i)$ have the one-parameter Poisson--Dirichlet law $\mathrm{PD}(1)$, also written $\mathrm{PD}(0,1)$. That is, rank the lengths $U_i\prod_{j<i}(1-U_j)$ in decreasing order for independent uniforms $U_j$ on $(0,1)$. For $s>0$ write
+\[
+ \mathcal V_s=\{sV_i:i\ge1\},\qquad
+ \mathcal V_{s,a}=\mathcal V_s\cap E_a .
+\]
+Arratia, Barbour and Tavar\'e \cite{ABT} obtain the Poisson--Dirichlet law by conditioning a scale-invariant Poisson process on its total mass. Here the relevant property is the factorial density on a simplex \cite[Theorem 2.1]{Handa}. We give a direct proof in Appendix~\ref{app:pd}.
+
+There are two reasons to distinguish this representation from a prime factor limit theorem. Arratia, Kochman and Miller \cite{AKM} study the normalized logarithms of the prime factors of a uniformly chosen integer. Haddad and Koukoulopoulos \cite{HK} analyze a coupling for these factors. Here the randomness also includes an integer coefficient table subject to simultaneous constraints. The comparison uses factorial moment measures, a method related to the multi-intensity approach of Arratia and Kochman \cite{AK} and the scale invariant process discussed in \cite{Arr}. It identifies the moments needed to evaluate a prescribed cost.
+
+Fix $P\in\mathscr P_{\A}(a)$. Given a list of $k$ points $x$, sample the whole table on $[k]$ from its conditional law $K_k(x)$ under $P$ given $(X_1,\ldots,X_k)=x$. Set $F_P$ of the configuration equal to the resulting $F([k])$, with value one on the empty configuration. The expectation below includes this sampling. By the independence proved in Appendix~\ref{app:marks}, restricting $K_k$ to a subset gives its own kernel evaluated at the retained marks, up to relabeling, almost everywhere. These exceptional sets are null for both processes by the factorial densities. Permutation invariance makes the ordering immaterial. One law $P$ governs all sizes and all subsets.
+
+\begin{theorem}[Poisson--Dirichlet representation]\label{th:pd}
+Fix $0<a<1$ and $(\sigma,H)$. On $(a,1]$, take $\Xi_a$ Poisson with intensity $dx/x$ and $\mathcal V_{s,a}=\{sV_i:a<sV_i\le1\}$ for $(V_i)\sim\mathrm{PD}(1)$. In both cases sum the subset coefficients sampled from one consistent table law $P$. The second moment gives the cutoff minimum
+\begin{equation}\label{eq:pd}
+ aJ_{\sigma,H}(a)=\min_{P\in\mathscr P_{\A}(a)}\E F_P(\Xi_a)^2
+      =\min_{P\in\mathscr P_{\A}(a)}\E F_P(\mathcal V_{2,a})^2 .
+\end{equation}
+The two minima have the same optimizers. More generally, for \emph{every} admissible $P\in\mathscr P_{\A}(a)$ and every even integer $r\ge2$,
+\begin{equation}\label{eq:pdmoment}
+ \E F_P(\Xi_a)^r=\E F_P(\mathcal V_{r,a})^r .
+\end{equation}
+Both moments are finite exactly when $\E_P|c_{[j]}|^r<\infty$ for $1\le j\le\lfloor1/a\rfloor$. Otherwise both equal $+\infty$.
+\end{theorem}
+\begin{proof}
+For a Poisson count the series in \eqref{eq:continuous} acquires the factor $e^{-b}=a$. In the expansion of an $r$th power each product uses $r$ subsets, each of mark sum at most one. Their union therefore has mark sum at most $r$. On this region the two ordered factorial densities agree. Appendix~\ref{app:pd} justifies the expansion for unbounded height and proves the finiteness criterion. Apply \eqref{eq:pdmoment} at $r=2$ and Proposition~\ref{pr:continuous}.
+\end{proof}
+
+\paragraph{Equivalent formula for the critical constant}
+For the unrestricted signed model, $e^{-b}=a$ converts the unnormalized series to an expectation. Thus \eqref{eq:kJ} and \eqref{eq:pd} give
+\begin{equation}\label{eq:czpd}
+ \begin{aligned}
+ C_{\Z}^*&=e^{-\gamma}\lim_{a\downarrow0}J_{\pm,\infty}(a)\\
+ &=e^{-\gamma}\lim_{a\downarrow0}\frac1a
+ \min_{P\in\mathscr P_{\pm,\infty}(a)}
+       \E F_P(\mathcal V_{2,a})^2 .
+ \end{aligned}
+\end{equation}
+\emph{Consequence.} Proposition~\ref{pr:gap} implies $e^\gamma C_{\Z}^*>2$. The law in \eqref{eq:czpd} may vary with $a$. Higher moments in \eqref{eq:pdmoment} concern fixed cutoffs only.
+
+For a check on the scale, take $a=1/2$, all singleton coefficients $-1$ and all larger coefficients zero. In this signed example $F=1-K$ with $K$ the number of retained points. Under $\mathcal V_{1,a}$ at most one point survives, giving $\E F^2=1-b$. Under both $\Xi_a$ and $\mathcal V_{2,a}$ the second factorial moment of $K$ is $b^2$, giving $\E F^2=1-b+b^2$. The point counts still have different laws, since only the Poisson count is unbounded.
+
+\subsection{One law for all cutoffs}
+The preceding minimum permits a different table law at every cutoff. We now choose the coefficients once. This also specifies what an untruncated variational formula means when the intensity $dx/x$ has infinite mass at zero.
+
+Let $\mathscr U_{\A}$ have the same permutation symmetry and simultaneous table constraints as $\mathscr P_{\A}(a)$, now with independent uniform marks $X_i$ on $(0,1)$. For $P\in\mathscr U_{\A}$ and $0\le a<1$, put
+\begin{equation}\label{eq:globalcost}
+ \mathcal I_a(P)=\sum_{k=0}^\infty\frac1{k!}
+ \E_P\!\left[F([k])^2\prod_{j=1}^k
+             \frac{\Id_{\{X_j>a\}}}{X_j}\right].
+\end{equation}
+The empty term is one. We allow infinite cost. The factors $1/X_j$ restore the logarithmic intensity.
+
+\begin{theorem}[A single optimizing law]\label{th:global}
+In the signed integer sieve without a height restriction, a single exchangeable law of integer tables with independent uniform marks on $(0,1)$ attains the limiting cost in \eqref{eq:globalcost}. In particular,
+\[
+ \boxed{C_{\Z}^*=e^{-\gamma}\min_{P\in\mathscr U_{\pm,\infty}}\mathcal I_0(P)}.
+\]
+For a fixed sign and height pair $(\sigma,H)$, $J_{\sigma,H}(a)=\min_{P\in\mathscr U_{\A}}\mathcal I_a(P)$ for $0<a<1$. At the limit one has
+\begin{equation}\label{eq:global}
+ e^\gamma\kappa_{\sigma,H}
+ =\lim_{a\downarrow0}\min_{P\in\mathscr U_{\A}}\mathcal I_a(P)
+ =\min_{P\in\mathscr U_{\A}}\mathcal I_0(P)
+ =\min_{P\in\mathscr U_{\A}}\lim_{a\downarrow0}\mathcal I_a(P).
+\end{equation}
+For any minimizing law $P_*$ at zero and any $0<a<1$,
+\begin{equation}\label{eq:globalerr}
+ \begin{aligned}
+ 1&\le \frac{\mathcal I_a(P_*)}{J_{\sigma,H}(a)}
+ \le\frac{\mathcal I_0(P_*)}{J_{\sigma,H}(a)}\\
+ &=1+O\!\left(\frac{a\log(1/a)}{\log\log(1/a)}\right)
+ \qquad (a\downarrow0).
+ \end{aligned}
+\end{equation}
+The same law is thus asymptotically optimal. It need not be chosen anew at each cutoff.
+\end{theorem}
+
+For fixed $0<a<1$ and a law $P$, use the conditional table given the marks of the retained points of twice a $\mathrm{PD}(1)$ partition. Reweighting the marks as in Appendix~\ref{app:global} leaves that conditional table unchanged. The quantity $\mathcal I_a(P)$ is therefore exactly $1/a$ times the second moment in the preceding point process formula. In particular the signed, unrestricted constant is obtained with one law $P_*$ throughout the limit. Nothing requires that law to minimize every truncated problem exactly.
+
+\section{A three-level lower bound for signed sums}\label{s:signed}
+We bound $C_{\Z}^*$ through the finite signed minimum $L_{\pm,\infty}(N)$. Proposition~\ref{pr:real} starts the argument at $C_{\Z}^*\ge1$. Each step improves an input lower bound $C$ by charging higher coefficients for the lower terms they can change.
+
+\subsection{Orthogonality after conditioning}
+Fix $\theta=13/50$ and call $N^\theta<p\le N$ large. On the event $V_p\le1$ for all large primes, the hits $\xi_p$ are independent with means $s_p=1/(p+1)$. The event has probability $1-o(1)$, by $\sum_{p>N^\theta}p^{-2}=o(1)$. For sets $T$ of large primes write
+\[
+ d_T=\prod_{p\in T}p,\qquad t_T=\log_Nd_T,\qquad
+ \omega_T=\prod_{p\in T}s_p .
+\]
+Only $t_T\le1$ is needed. Such a set has at most three members since $4\theta>1$. Let $X_T$ be the small-prime divisor sum with coefficients $c_{jd_T}$ at $j\le N/d_T$ all of whose prime factors are small. On the retained event
+\[
+ F_c=\sum_T X_T\prod_{p\in T}\xi_p
+     =\sum_T G_T\prod_{p\in T}(\xi_p-s_p),\qquad
+ G_T=\sum_{U\supseteq T}\omega_{U\setminus T}X_U.
+\]
+Different centered monomials are orthogonal. Their squared norms are $\omega_T\prod_{p\in T}(1-s_p)=(1-o(1))\omega_T$ uniformly. Taking the remaining norms over small primes only gives
+\begin{equation}\label{eq:ortho}
+ (\log N)\cE_N(c)\ge(1-o(1))\sum_T\omega_T(\log N)\norm{G_T}_2^2 .
+\end{equation}
+The first coefficient of $G_T$ is $x_T+D_T$, where
+\[
+ x_T=c_{d_T}\in\Z,\qquad
+ D_T=\sum_{U\supsetneq T}\omega_{U\setminus T}x_U,\qquad x_\emptyset=1 .
+\]
+Call $T$ terminal when $t_T\ge1-\theta$. Then no strict extension is possible, so $G_T=X_T$ still has integer coefficients. All triples are terminal.
+
+\subsection{Two local bounds}
+For $v=1-t_T$ let
+\[
+ S_N(v)=\frac1{\log N}\sum_{\substack{j\le N^v\\P^+(j)\le N^\theta}}
+             \frac{\mu(j)^2}{\varphi(j)},\qquad P^+(1)=1,
+\]
+where $P^+$ denotes the largest prime factor. The divisor-closed calculation in \eqref{eq:diag} gives $(\log N)\norm{G_T}_2^2\ge(x_T+D_T)^2/S_N(v)$. For the empty set use $S_N(1)\le S_0+o(1)$, $S_0=(891/500)\theta$, from the full small-prime Euler product and $e^\gamma<1.782$. For other nonterminal sets we use, uniformly for $\theta\le v\le1-\theta$,
+\begin{equation}\label{eq:Us}
+ S_N(v)\le U(v)+o(1),\qquad
+ U(v)=\min\left\{S_0,\,2v-\theta-v\log(v/\theta)
+                   +\frac{(v-2\theta)_+^3}{12\theta^2}\right\}.
+\end{equation}
+Here $y_+=\max(y,0)$ and $y_-=(-y)_+$. Appendix~\ref{app:three} proves \eqref{eq:Us} by removing one large prime and restoring pairs.
+
+Suppose $C_{\Z}^*=\liminf_n(\log n)L_{\pm,\infty}(n)\ge C$. At a terminal set the limiting charge for $x=x_T$ may be taken to be
+\begin{equation}\label{eq:terminal}
+ b_{C,v}(x)=
+ \begin{cases}
+ 0& x=0,\\
+ C/v& |x|=1,\\
+ x^2/v& |x|\ge2.
+ \end{cases}
+\end{equation}
+At $v=0$ we interpret the nonzero cases as $+\infty$. Indeed, for $Y=\lfloor N/d_T\rfloor$ and $|x|=1$ one of $\pm X_T$ is feasible for $L_{\pm,\infty}(Y)$. For larger $|x|$ use the unrestricted real minimum times $x^2$. Precisely, for any fixed small $\epsilon>0$ the bound holds for all large $N$ with numerator $C-\epsilon$ in the middle case and denominator $v+\epsilon$ throughout. For large $Y$ this follows from the lower limit and Proposition~\ref{pr:real}. For bounded $Y$ the positive minimum times $\log N$ diverges, with the factor $x^2$ retained in the real bound. We remove $\epsilon$ only after passing to bounded penalties.
+
+\subsection{A single charge for each strict inclusion}
+\begin{lemma}\label{lem:charge}
+For integer $x$, real $D$, $S>0$, $P\ge L_+$ and $Q\ge R_+$, put
+\[
+ \cB(S,L,R,P,Q)=\max\{0,L-P+P^2S/4,R-Q+Q^2S/4\}.
+\]
+Then
+\begin{equation}\label{eq:charge}
+ (x+D)^2/S-Lx_--Rx_+\ge-\cB(S,L,R,P,Q)-PD_+-QD_- .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $x\le-1$ use the tangent $-P(x+D)-P^2S/4$ and $(P-L)(-x)\ge P-L$. For $x\ge1$ use $Q(x+D)-Q^2S/4$ and $(Q-R)x\ge Q-R$. At zero the right side is nonpositive.
+\end{proof}
+
+Use the rational parameters
+\[
+ h=\tfrac{28}{25},\quad b=\tfrac{23}{10},\quad d=\tfrac{13}2,\quad
+ e=\tfrac{18}5,\quad f=\tfrac{91}{20},\quad g=\tfrac{15}2 .
+\]
+The empty-set tangent is $2h-h^2S_N(1)+2h\sum_{U\ne\emptyset}\omega_U x_U$. This starts each nonempty set at negative and positive part costs $2h,-2h$. Process the remaining sets by increasing size. In \eqref{eq:charge} use
+\begin{equation}\label{eq:pass}
+ \omega_T(PD_{T,+}+QD_{T,-})\le
+ \sum_{U\supsetneq T}\omega_U(Px_{U,+}+Qx_{U,-}).
+\end{equation}
+Thus $P$ enters the positive part cost $R$ and $Q$ the negative part cost $L$ of each strict superset. Write $t=t_T$ and $v_j=t-j\theta$. The resulting coefficients and our choices of slopes are
+\begin{center}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$k$ & $L_k$ & $R_k$ & $P_k$ & $Q_k$\\
+\midrule
+1 & $2h$ & $-2h$ & $b+dv_1$ & $0$\\
+2 & $2h$ & $2b+dv_2-2h$ & $e$ & $f+gv_2$\\
+3 & $2h+3f+2gv_3$ & $3b+dv_3+3e-2h$ & -- & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+Slopes are used only on nonterminal sets. They satisfy the lemma since $b,e\ge2h$ and $f+gv_2\ge2b+dv_2-2h$. For a triple, the three singletons contribute $3b+dv_3$ directly to $R_3$, in addition to $3e$ from the pairs. The sum of the three pair offsets is $2v_3$. This accounts for all strict inclusions, including those skipping a size.
+
+\subsection{The iteration}
+For $t<1-\theta$ put $D_k(t)=\cB(U(1-t),L_k,R_k,P_k,Q_k)$. For $t\ge1-\theta$ let $v=1-t$, $z=\max(L_k,R_k)$ and set
+\begin{equation}\label{eq:loss}
+ D_k(t)=\max\{0,z-C/v,2z-4/v,3z-9/v\},\qquad D_k(1)=0.
+\end{equation}
+This maximizes the reduction after \eqref{eq:terminal}. Indeed $zv<6$ uniformly, so $jz-j^2/v$ decreases from $j=3$ onwards. The same check works with sufficiently small $\epsilon$. By \eqref{eq:ortho}--\eqref{eq:pass} and the integral reduction in Appendix~\ref{app:three}, a valid new lower bound is
+\begin{equation}\label{eq:iteration}
+ \begin{aligned}
+ \mathcal L(C)={}&2h-h^2S_0-\int_\theta^1\frac{D_1(t)}t\dif t
+ -\int_{2\theta}^1 D_2(t)\frac{\log((t-\theta)/\theta)}t\dif t\\
+ &-\int_{3\theta}^1D_3(t)\frac{(t-3\theta)^2}{12\theta^2(t-2\theta)}\dif t .
+ \end{aligned}
+\end{equation}
+With inputs $1,1.43,1.45,1.456$, each justified by the preceding result, the final rational lower bound is
+\[
+ C_{\Z}^*=\liminf_N(\log N)L_{\pm,\infty}(N)\ge
+ \frac{29125495822565163}{20000000000000000}>1.45627 .
+\]
+All interval comparisons in this calculation are recorded in Appendix~\ref{app:three}.
+
+\section{Why nonnegative sums cost strictly more than two}\label{s:positive}
+For a nonnegative integer $F$, the identity $F^2=F+F(F-1)$ separates the mean from a nonnegative term which vanishes exactly at zero and one. We estimate these two parts using different samples of integers.
+
+\subsection{The first moment}
+We may drop all labels having a prime factor greater than $\sqrt N$, at relative cost tending to one. Indeed, fix all smaller prime states. The remaining function is $B+\sum_{p>\sqrt N}A_p\Id_{\{V_p\ge1\}}$, since no label contains two such factors, counted with multiplicity. The state hitting precisely the negative terms shows $\sum_{A_p<0}|A_p|\le B$. The conditional mean is at least $(1-N^{-1/2})B$. Jensen's inequality gives a conditional second moment at least $(1-N^{-1/2})^2B^2$. The restricted function $B$ is again a nonnegative integer sieve with first coefficient one. We rename it $F$.
+
+\begin{lemma}[Parity bound]\label{lem:parity}
+Along any sequence of such sieves with $(\log N)\E F^2=O(1)$,
+\begin{equation}\label{eq:mean}
+ \liminf_N(\log N)\E F\ge2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\omega(j)$ count distinct prime factors. By \eqref{eq:y}--\eqref{eq:diag},
+\begin{equation}\label{eq:abs}
+ \sum_{q\le N}\frac{|c_q|}{q}
+ \le\sum_{j\le N}2^{\omega(j)}|y_j|
+ \le(\E F^2)^{1/2}\left(\sum_{j\le N}\frac{4^{\omega(j)}}{\varphi(j)}\right)^{1/2}
+ \ll(\log N)^{3/2}.
+\end{equation}
+Indeed the last sum is at most $\prod_{p\le N}(1+4p/(p-1)^2)\ll(\log N)^4$ by Mertens' theorem. This step permits unbounded height.
+
+Use Selberg's parity construction in the form given by Ford \cite[Section 1.7.4]{Ford}. The Liouville function $\lambda(n)=(-1)^{\Omega(n)}$, counting multiplicities, is completely multiplicative and satisfies $\sum_{m\le z}\lambda(m)\ll z\exp(-c\sqrt{\log z})$ for some $c>0$. This estimate follows from the classical zero-free region bound for $\sum_{n\le z}\mu(n)$ of the same form. In $\lambda(n)=\sum_{d^2\mid n}\mu(n/d^2)$ use that bound for $d\le z^{1/4}$, and sum $z/d^2$ for larger $d$. Put $X=N\exp(\sqrt{\log N})$. Expanding the divisor sum, the difference between $X^{-1}\sum_{n\le X}(1-\lambda(n))F(n)$ and the complete-period mean $\sum c_q/q$ is bounded in absolute value by
+\[
+ \left(\frac NX+O\left(e^{-c\sqrt{\log(X/N)}}\right)\right)
+       \sum_{q\le N}\frac{|c_q|}q=o(1/\log N).
+\]
+The first term bounds the floor errors. The second uses $\lambda(qm)=\lambda(q)\lambda(m)$ and $X/q\ge X/N$. All summands are nonnegative. At primes in $(N,X]$ they are two, since $F(p)=1$. The prime number theorem gives $2(\pi(X)-\pi(N))/X\sim2/\log N$.
+\end{proof}
+
+\subsection{A cubic on a prime interval}
+Suppose that $\limsup_N(\log N)\E F^2\le K=2.000018$ along a subsequence. Set $\cP=\{p:N^{1/4}<p\le N^{1/2}\}$, $w_p=1/p$ and $F_S=F(\prod_{p\in S}p)$. Retain no hit at primes up to $N^{1/4}$ and exponents at most one on $\cP$. The probability for $S$ is $w_S\prod_{p\le\sqrt N}(1-1/p)$. Define
+\[
+ H_N(C)=\sum_{S\subseteq C}w_S F_S(F_S-1)\qquad(C\subseteq\cP).
+\]
+We have $\sum_{S\subseteq\cP} w_S F_S^2=O(1)$. On a further subsequence take the limit $D_{\rm def}$ of $H_N(\cP)$. Lemma~\ref{lem:parity} and \eqref{eq:mertens} give
+\begin{equation}\label{eq:defupper}
+ D_{\rm def}\le (K-2)e^\gamma/2<0.00001602972 .
+\end{equation}
+On this cube $F_S=\sum_{T\subseteq S}c_T$ has degree at most three, since four primes exceeding $N^{1/4}$ have product greater than $N$. We write $c_T$ for the coefficient at the product of the primes of $T$.
+
+\begin{lemma}[Sampling a fixed number of times]\label{lem:cubic}
+Take any specified finite list of subsets $C=C_N\subseteq\cP$. Give the actual labels their masses $w_p$ and add an inert symbol of mass $t_N-\sum_{p\in C}w_p\ge0$, where $t_N\to t>0$. Make $k$ independent draws using the normalized masses. Condition on distinctness of the actual labels only. Along a common subsequence, for every fixed integer $k\ge0$ the expected value of $F$ on the selected real set tends to
+\begin{equation}\label{eq:cubic}
+ f(k)=1+\sum_{i=1}^3\binom ki a_i,\qquad
+ a_i=\lim_N\frac{i!}{t_N^i}\sum_{\substack{T\subseteq C\\ |T|=i}}w_Tc_T .
+\end{equation}
+In particular $f(k)\ge0$ for all such $k$, so $a_3\ge0$.
+\end{lemma}
+\begin{proof}
+For $i\le3$, inversion and the triangle inequality bound $\sum_{|T|=i}w_T|c_T|$ by
+\[
+ \sum_{j=0}^i \frac{(\sum_{p\in\cP}w_p)^{i-j}}{(i-j)!}
+ \sum_{\substack{S\subseteq\cP\\ |S|=j}}w_S|F_S|=O(1),
+\]
+by Cauchy's inequality. Take a subsequence for the finitely many signed sums. The chance of a repeated real label is $O_k(\max_p w_p/t_N)$. This bound also holds for a collision in the remaining draws, or with the prescribed labels, after fixing $i$ distinct real labels in specified positions. On the collision-free event a given $T$ occurs in $(k)_i$ disjoint placements with total probability $(k)_i w_T t_N^{-i}(1+o(1))$, uniformly in $T$. Summing is valid by the absolute bound, and conditioning changes the normalization by $1+o(1)$. The subsequence depended only on coefficients through degree three, so the same cubic works for every fixed $k$. Its leading cubic coefficient cannot be negative.
+\end{proof}
+
+\subsection{Zeros on singletons}
+Split $\cP$ into $A=\{p:F_{\{p\}}=0\}$ and $B=\cP\setminus A$. Pass to a common subsequence on which all bounded quantities used below converge. Write
+\[
+ u=\lim\sum_{p\in A}w_p,\qquad \tau=\log2=\lim\sum_{p\in\cP}w_p,
+ \qquad y^2=\lim H_N(B),\quad y\ge0 .
+\]
+If $u>0$, use Lemma~\ref{lem:cubic} on $A$ with no inert symbols. Since $c_p=-1$ and $c_{pq}\ge1$ for every pair, $f(k)\ge1-k+\binom k2$. For $k=4,5,6$ the lower bounds are $3,6,10$. The mass of unordered distinct $k$-sets tends to $u^k/k!$. Apply Jensen's inequality to $z(z-1)$ and use its monotonicity above one. The two families of subsets intersect only at the empty set, of zero defect. Hence, also for $u=0$,
+\begin{equation}\label{eq:P}
+ D_{\rm def}\ge y^2+P(u),\qquad P(u)=u^4/4+u^5/4+u^6/8 .
+\end{equation}
+
+\subsection{The complementary mean}
+On $B$ all singleton values are at least one. Put $m=\log(3/2)$ and $B_0=\{p\in B:p\le N^{3/8}\}$. The estimate proved in Appendix~\ref{app:defect} is
+\begin{equation}\label{eq:meanB}
+ \lim\sum_{S\subseteq B}w_S F_S
+ \ge e^{\tau-u}\big(1-m^2/6-12y^2/m^4-\tau y\big).
+\end{equation}
+Two observations lead to this inequality. On $B_0$ we eliminate the cubic term by comparing four and six draws. For pairs involving a larger prime, two zero pairs sharing a vertex force the opposite pair to take a value at least two. These large values are charged to $H_N(B)$. Keeping just $B$-states and using $F_S^2\ge F_S$ gives
+\begin{equation}\label{eq:gate}
+ K\ge 4e^{-\gamma-u}\big(1-m^2/6-12y^2/m^4-\tau y\big).
+\end{equation}
+Combining \eqref{eq:gate} and \eqref{eq:P} yields $D_{\rm def}>0.000016293830$, as shown by rational inequalities in Appendix~\ref{app:defect}. This contradicts \eqref{eq:defupper}. The contradiction excludes $\kappa_{+,\infty}\le K$. Its numerical margin belongs to $D_{\rm def}$ and does not increase the claimed constant by that amount.
+
+\section{Explicit sieves and the remaining questions}\label{s:construction}
+\subsection{One construction for each sign convention}
+Choose positive widths $\lambda_i$ and positive integer orders $r_i$, $i\ge0$. Write
+\begin{equation}\label{eq:blocks}
+ s_i=\sum_{j<i}\lambda_j,\qquad B=\sum_{i\ge0}r_i e^{-s_i},
+ \qquad u_i=e^{-s_i}/B .
+\end{equation}
+Let $X_i$ count distinct hits among primes in $(N^{u_{i+1}},N^{u_i}]$. Consider $F=\prod_i B_{r_i}(X_i)$. The two choices in the table are read left to right, starting at $i=0$. After the entry $i=14$ take $\lambda_{15+j}=\log2$, and $r_{15+j}=8+j$ in the signed case or $10+2j$ in the nonnegative case.
+\begin{center}
+\small\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
+\toprule
+$i$&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14\\
+\midrule
+$r_i$ \ $(\pm)$&1&1&1&2&2&3&3&4&4&5&5&6&6&7&7\\
+$100\lambda_i$&41&35&31&47&42&56&51&63&58&69&64&74&69&80&76\\
+\midrule
+$r_i$ \ $(+)$&2&2&2&2&2&4&4&4&6&6&6&8&8&8&10\\
+$100\lambda_i$&58&50&45&40&36&68&62&57&84&77&71&96&90&84&110\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proposition}[Two block constructions]\label{pr:up}
+Both choices give squarefree support, coefficients in $\{0,\pm1\}$, and zero coefficient sum for all sufficiently large $N$. The second gives $F\ge0$. In each case
+\begin{equation}\label{eq:constant}
+ \lim_{N\to\infty}(\log N)\E F^2
+   =e^{-\gamma}B\prod_{i\ge0}\cH_{r_i}(\lambda_i).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The budget $\sum r_i u_i=1$ bounds every product of selected primes by $N$. Each subset occurs once on expansion. The second row of orders is even. For large $N$ the block containing two lies in the dyadic tail, so the all-hit value is zero. By independence the no-hit probability for the entire construction is $\prod_{p\le N^{u_0}}(1-1/p)\sim e^{-\gamma}B/\log N$. Divide each block moment by its own no-hit probability. The ratios converge as in \eqref{eq:BH}. The finite initial segment has bounded total odds in each block. The dyadic tail has the same summable factorial domination as in \eqref{eq:PR}. This proves \eqref{eq:constant}.
+\end{proof}
+
+\subsection{Using prime pairs across the first two blocks}\label{s:paired}
+The first two signed factors count a pair only when its primes belong to different blocks. A more flexible choice reduces both the second moment and the support budget. We keep the signed tail of Proposition~\ref{pr:up} fixed up to a common change of scale.
+
+\begin{proposition}[A paired sieve]\label{pr:paired}
+For the critical signed sieve,
+\[
+ C_{\Z}^*\le\kappa_{\pm,H}<3.51902\qquad(H\in\N\cup\{\infty\}).
+\]
+The construction has $c_1=1$, squarefree support, $c_q\in\{0,\pm1\}$ and $\sum_{q\le N}c_q=0$.
+\end{proposition}
+\begin{proof}
+Measure all endpoints in units of the old upper endpoint of block $2$. Set
+\[
+ L=0.76,\quad w=L/100,\quad b_0=3.312,\qquad
+ D=\sum_{i\ge2}r_i e^{L-s_i},\qquad U=(D+b_0)^{-1}.
+\]
+For $i\ge2$ replace $u_i$ in \eqref{eq:blocks} by $Ue^{L-s_i}$. The budget used by the tail is $UD$. Above it, take the one hundred intervals
+\[
+ I_j=(N^{Ue^{jw}},N^{Ue^{(j+1)w}}],\qquad 0\le j\le99 .
+\]
+The symmetric zero-one matrix $A$ allows a pair of bins precisely when
+\[
+ A_{ij}=\Id_{\{i+j\ge47,\ e^{(i+1)w}+e^{(j+1)w}\le b_0\}} .
+\]
+Let $K$ count distinct prime hits in the union and $Y$ count unordered pairs of distinct hits allowed by $A$. Thus an allowed diagonal bin with $k$ hits contributes $\binom{k}{2}$. Use the new factor $1-K+Y$. All singletons and allowed pairs have log-mark sum at most $Ub_0$. Hence the total budget is at most one. Products of distinct primes have unique factorizations across the bins. The coefficients have the claimed heights, and the unchanged tail enforces cancellation when every prime hits.
+
+Write $d_i=\sum_j A_{ij}$, $T=w^2\sum_i d_i/2$ and $V=w^3\sum_i d_i^2$. In each bin the sum of hit probabilities tends to $w$ and the largest probability tends to zero by \eqref{eq:mertens}. All fixed factorial moments converge to those of independent Poisson counts of mean $w$, by expanding over distinct primes. In this limiting calculation
+\[
+ \E Y=T,\qquad \E KY=(2+L)T,\qquad
+ \E Y^2=T+V+T^2 .
+\]
+For the mixed moment the extra hit can be either member of the pair or a new point. In the square the two pairs coincide, meet at exactly one point, or are disjoint. In the middle case fix the common bin $i$ and choose the other bins in order, giving $d_i^2$ choices. The falling factorials enforce distinct points even when bins coincide. Since $K$ has mean and variance $L$, the limiting second moment is
+\[
+ W=1-L+L^2-(1+2L)T+T^2+V=0.57810610800704 .
+\]
+Here $\sum_i d_i=6290$ and $\sum_i d_i^2=422070$. The old first two factors had limiting second moment
+\[
+ W_0=(1-0.41+0.41^2)(1-0.35+0.35^2)=0.58563225 .
+\]
+The old upper endpoint of block $2$ was $(D+e^{0.76}+e^{0.35})^{-1}$. For the unchanged tail the limit of its mean square times $\log N$ is inversely proportional to that endpoint by the proof of Proposition~\ref{pr:up}. Independence and Appendix~\ref{app:upper} now bound the new leading constant by
+\begin{equation}\label{eq:pairbound}
+ 3.676565\,\frac{D+b_0}{D+e^{0.76}+e^{0.35}}\,\frac{W}{W_0}
+ <3.53384 .
+\end{equation}
+For reproducibility, the budget ratio is increasing in $D<5.768$. The tail from $i=15$ in $D$ is $18e^{L-s_{15}}$. For $0\le z<9$ bound $e^z$ from below by its degree-$40$ Taylor sum and add $z^{41}/(41!(1-z/42))$ for the upper bound. These rational bounds decide all $10^4$ comparisons of endpoint sums, bound $D$ by reciprocation and give an upper bound $3.533831353567$ after substituting $5.768$ in the ratio. The calculation is in \texttt{check\_pair\_sieve.py}.
+
+\paragraph{Balancing the numbers of available partners}
+The term $w^3\sum d_i^2$ suggests avoiding bins with too many partners. We give a second choice, keeping $D$ and $W_0$ fixed. Keep the tail offsets $0.76-s_i$, but set
+\[
+ m=150,\quad L'=0.77,\quad w'=L'/m,\quad b'=3.372,\quad U'=1/(D+b').
+\]
+Use $U'$ in the tail and form $m$ bins with $U',w'$ in place of $U,w$. Start with all pairs satisfying $e^{(i+1)w'}+e^{(j+1)w'}\le b'$. Drop the earlier condition on $i+j$. For the initial row sums $d_i^0$ set $r_i'=(d_i^0-105)_+$. While some demand is positive, sort the bins by decreasing demand, breaking ties by increasing index. From the first bin of demand $r$, delete its pairs with the next $r$ bins, symmetrically, subtracting one unit of demand at both ends of each deleted pair.
+
+There are $97$ positive initial demands with sum $3132$. The same rational check verifies that every deletion uses an available pair and positive demands, and that all demands vanish after $1566$ deletions. The final row sums are $\min(d_i^0,105)$. They sum to $14129$ and their squares sum to $1383831$. Substituting $L',w'$ and these row sums in the moment formula gives
+\[
+ W'=\frac{115810603614227281}{202500000000000000}.
+\]
+The same exponential bounds give $D<5.767433$. Since $b'<e^{0.76}+e^{0.35}$, the budget ratio is again increasing in $D$. Keeping the old denominator, we obtain
+\[
+ 3.676565\,\frac{D+b'}{D+e^{0.76}+e^{0.35}}\,\frac{W'}{W_0}
+ \le 3.519017050126 <3.51902 .
+\]
+The power and support checks for this choice are identical to those above. Each deleted edge joins two different bins, so the diagonal rule for distinct primes in one bin is unchanged.
+\end{proof}
+Both constructions apply to the signed problem. With only two hits in bin zero the first factor takes the value $-1$. In the second construction two hits confined to the last bin likewise give $-1$ since its diagonal is forbidden.
+
+\begin{proof}[Proof of Theorem~\ref{th:bounds}]
+Proposition~\ref{pr:paired} gives the signed upper bound. For nonnegative sums Appendix~\ref{app:upper} bounds the second limit in \eqref{eq:constant} strictly below $3.896206$. Both constructions work at every height. Corollary~\ref{cor:sharper} strengthens the lower bound of Section~\ref{s:signed} to more than $1.47037$. Section~\ref{s:positive} treats the nonnegative case. Both lower bounds hold without a height restriction. Theorem~\ref{th:exists} transfers the result to the extra restrictions.
+\end{proof}
+
+\subsection{Removing the height bound in the signed problem}
+\begin{corollary}[Removing the height bound]\label{cor:heightlimit}
+Allow $F_c$ to change sign. Taking the arithmetic limit at each fixed integer height $H$ and then removing the height bound recovers the critical constant.
+\[
+ \begin{aligned}
+ C_{\Z}^*
+ &=\lim_{H\to\infty}\lim_{N\to\infty}(\log N)L_{\pm,H}(N)\\
+ &=\lim_{H\to\infty}\kappa_{\pm,H}
+ =\inf_{H\in\N}\kappa_{\pm,H}.
+ \end{aligned}
+\]
+\end{corollary}
+\begin{proof}
+Fix $\epsilon>0$ and choose the parameters in \eqref{eq:replicate} so that the upper factor is below $1+\epsilon$. They are independent of height. At this finite size, an optimal unrestricted table has a finite maximum absolute coefficient $H_0$. For every $H\ge H_0$ the same table realizes the same minimum $D$. By \eqref{eq:replicate} and \eqref{eq:sup},
+\[
+ C_{\Z}^*\le \kappa_{\pm,H}
+ \le(1+\epsilon)e^{-\gamma}D\le(1+\epsilon)C_{\Z}^* .
+\]
+Monotonicity finishes the proof. The replication used here requires the signed model, as illustrated in Appendix~\ref{app:upper}.
+\end{proof}
+
+\subsection{What the energy determines}
+The real optimum and the signed lower bound already separate two asymptotic regimes at the same logarithmic scale. The finite representation isolates the remaining questions. What are the exact constants? Can a larger fixed height lower either of them strictly? Is there a strict inequality between the two sign conventions for a common height? A constructive upper bound for one model below a lower bound for the other would decide the last question. The cutoff calculation in Proposition~\ref{pr:half} alone cannot do so.
+
+\appendix
+\section{The finite injection argument}\label{app:inj}
+\begin{proof}[Proof of Lemma~\ref{lem:inj}]
+Discard groups with no targets, restricting the source cost to subsets avoiding them. For each target $j$ in group $b$ let $I_j$ have probabilities $w_i/W_b$. Write $I(B)=\{I_j:j\in B\}$. In
+\[
+ \E\left[\Id_{\cD}\sum_B v_B C(I(B))\right]
+\]
+replace the indicator for each summand by the larger indicator that only the images of $B$ are distinct. Fix a source subset $S$ with $k_b$ points in group $b$. For each possible $B$ the number of bijections between these two selections in group $b$ is $k_b!$. Thus the coefficient of $w_SC(S)$ is at most
+\[
+ \prod_b\left(\frac{k_b!}{W_b^{k_b}}
+       \sum_{\substack{B_b\subseteq T_b\\ |B_b|=k_b}}v_{B_b}\right)
+ \ \le\ \prod_b\left(\frac{\sum_{j\in T_b}v_j}{W_b}\right)^{k_b}\le1,
+\]
+where $T_b$ denotes the targets in group $b$. Dividing by $\PP(\cD)$ bounds the conditional expectation, hence at least one injection. For a pair of targets in the same group the collision probability is $\sum_{i\in b}(w_i/W_b)^2$. The union bound gives
+\[
+ \PP(\cD^c)\le \sum_b\binom{|T_b|}{2}\max_{i\in b}w_i/W_b.
+ \qedhere
+\]
+\end{proof}
+The order of limits is essential. A small maximum mass alone gives no small collision probability if the number of targets grows too quickly. The proof never multiplies a large table entry by a pointwise estimate of the probability of a bad draw.
+
+\section{Finite approximation and construction bounds}\label{app:upper}
+\subsection{Replicating a signed table}
+For the signed model only, let $K_0=\lfloor1/a\rfloor$, $w_i=b_i/m$, $w_*=\max_i w_i$ and $\rho_\Pi=1+\delta$. For each integer $R\ge1$,
+\begin{equation}\label{eq:replicate}
+ \begin{aligned}
+ 1\le\frac{\kappa_{\sigma,H}}{e^{-\gamma}D_{\sigma,H}(\Pi,m)}
+ &\le (1+\delta+4(R+1)a)\mathcal B_R(1+w_*)^{K_0}\\
+ &\quad{}\times\exp\left(\sum_i[b_i-m\log(1+b_i/m)]\right).
+ \end{aligned}
+\end{equation}
+To prove this, view an optimal table as the multilinear polynomial $F(Z)=\sum_U c_U\prod_{j\in U}Z_j$. Its degree is at most $K_0$. For independent Bernoulli coordinates of means $s_i=w_i/(1+w_i)$ in group $i$, the second moment is $D_{\sigma,H}(\Pi,m)/\prod_i(1+w_i)^m$. Replace these coordinates by independent Poisson variables of the same means. In the expansion in centered variables each monomial is orthogonal to every other. Each variance increases by $1/(1-s_i)=1+w_i$, so the total second moment increases by at most $(1+w_*)^{K_0}$.
+
+Use $\lambda=(1+\delta+4(R+1)a)^{-1}$. Split off $m$ disjoint subintervals of logarithmic mass $s_i$ in $(\lambda x_i,\lambda x_{i+1}]$, possible since $ms_i<b_i$. Replace each variable by the count of distinct prime hits with marks in its own subinterval. The counts are independent and their first two moments converge to those of the Poisson variables. This suffices because the square has degree at most two in each coordinate. Each selected coordinate contributes one prime to each expanded label, so the height is unchanged and the budget is at most $\lambda(1+\delta)$. Multiply by $G_0$ from \eqref{eq:PR} with $u=\lambda a$. Using $1/a=e^{\sum b_i}$ gives the upper bound. The lower bound follows from \eqref{eq:sup}. The factor tends to one by taking $\delta,a$ small, $R$ large with $aR$ small, and finally $m$ large at fixed partition.
+
+The polynomial $1-Z$ is nonnegative at zero and one and negative at two. The replication step therefore has no automatic positivity guarantee. As a finite check, take marks $(1,1,2,2)/3$, masses $(1/4,1/4,1/5,1/5)$ and height one. There are nine nonempty allowed coefficients, hence $3^9$ tables. Direct enumeration gives signed and nonnegative minima $43/40$ and $243/200$. This is an example with prescribed masses, independent of the logarithmic choice in \eqref{eq:D}.
+
+\subsection{Outward bounds for the two products}
+The following intervals enclose the two values in \eqref{eq:constant}. All endpoints are rational decimals.
+\[
+ \begin{array}{c@{\quad}c}
+ \pm&[3.6765641038001059,\ 3.6765641038764936]\\
+ +&[3.8962057458554861,\ 3.8962057459364223]
+ \end{array}
+\]
+Here are the bounds used by \texttt{check\_sieve\_limits.py}. With $n=24$ and $H_n^{(1)}=\sum_{j=1}^n1/j$, put $x=H_n^{(1)}-1/(2n)+1/(12n^2)-1/(120n^4)$. The alternating digamma expansion on the positive axis with its first omitted term bound \cite{DLMF} gives
+\[
+ x\le\gamma+\log n\le x+1/(252n^6).
+\]
+For $0\le z\le14$ truncate $e^z$ at degree 99 and bound the remainder by $z^{100}/(100!(1-z/101))$. For $\log t$, $t=2,3/2$, use $v=(t-1)/(t+1)$ and
+\begin{equation}\label{eq:atanh}
+ 0<\log t-2\sum_{j=0}^{23}\frac{v^{2j+1}}{2j+1}
+ \le\frac{2v^{49}}{49(1-v^2)} .
+\end{equation}
+The budget tail with orders $r_*+dj$ is exactly $2(r_*+d)e^{-s_{15}}$. For orders through 70 sum \eqref{eq:BH} through $k=80$, bounding the remaining sum by $(4t)^{81}/(81!(1-4t/82))$ at width $t$. In the product of the remaining factors a given $k\ge72$ occurs at most $k$ times in the sum of their excesses above one. That sum is bounded by
+\[
+ T=\frac{72(4\log 2)^{72}}{72!\,(1-4\log 2/72)} .
+\]
+The remaining product is between one and $(1-T)^{-1}$ since $e^T\le(1-T)^{-1}$. Rounding intermediate bounds outwards in units of $10^{-16}$ gives the displayed enclosures.
+
+\section{Three integrals with rational error bounds}\label{app:three}
+\subsection{Excluding large prime factors}
+For the empty set, the sum defining $S_N(1)$ times $\log N$ is at most $\prod_{p\le N^\theta}(1-1/p)^{-1}$, giving the stated $S_0$. On $[\theta,1-\theta]$ start with the unrestricted sum $v+O(1/\log N)$ after normalization. Subtract the sum over each large prime dividing the index, and add back the pair intersections. For one prime $p$ of mark $t$, the sum over the remaining factor has the coprimality restriction $p\nmid j$. Its removal costs at most $O((1+\log N)/(p-1))$ before multiplication by $1/(p-1)$, by factoring out $p$ once and invoking Proposition~\ref{pr:real}. The normalized total error is $o(1)$. The single-prime contribution therefore tends uniformly to
+\[
+ \int_{\theta}^v(v-t)\frac{\dif t}{t}=v\log(v/\theta)-v+\theta .
+\]
+Dropping coprimality gives the following upper bound for the limiting pair term.
+\[
+ \frac12\int_{s,t\ge\theta}\frac{(v-s-t)_+}{st}\dif s\dif t
+ \le\frac{(v-2\theta)_+^3}{12\theta^2}.
+\]
+These passages use weak convergence of the prime measures in \eqref{eq:mertens}. The integrands before division by $s,t$ are uniformly Lipschitz in $v$, so a fixed finite mesh followed by refinement gives uniformity. This proves \eqref{eq:Us}.
+
+\subsection{Bounded penalties and the densities}
+After applying the empty-set tangent, process each nonterminal term of \eqref{eq:ortho} by \eqref{eq:charge}. Bound its new linear terms by \eqref{eq:pass} before processing any larger set. Only bounded slopes multiply the errors in $S_N(v)$, and $\sum_T\omega_T\le\prod_p(1+s_p)=O(1)$ over large primes. The terminal maximization \eqref{eq:loss} is bounded independently of the integer coefficients, even with the small $\epsilon$ regularization. Thus the expression inside the common factor $1-o(1)$ in \eqref{eq:ortho} has a uniform bounded lower estimate. No error is multiplied by an uncontrolled coefficient.
+
+For size $k$ the limiting subtraction is the integral of $D_k(\sum t_i)$ against $\prod_i(\dif t_i/t_i)/k!$ on $t_i\ge\theta$, $\sum t_i\le1$. Repetitions have mass $o(1)$ and the discontinuity planes have limiting measure zero. First take $N\to\infty$ and then $\epsilon\downarrow0$ by bounded convergence. With $t=\sum t_i$, the first two densities are
+\[
+ \frac1t,\qquad
+ \frac12\int_\theta^{t-\theta}\frac{\dif s}{s(t-s)}
+   =\frac1t\log\frac{t-\theta}{\theta}.
+\]
+For three variables, expanding $t_i=\theta+u_i$ shows $t_1t_2t_3\ge\theta^2(t-2\theta)$. The area in the first two coordinates is $(t-3\theta)^2/2$. Divide by $3!$ to obtain the last density bound in \eqref{eq:iteration}.
+
+\subsection{The certificate}
+Let $n=20000$, $A=n\theta=5200$, $Q=10^{12}$. For $i\ge A$ bound $\log(i/A)$ by $\ell_i/Q$ and $u_i/Q$, starting at $\ell_A=u_A=0$ and adding respectively $\lfloor Q/i\rfloor$ and $\lceil Q/(i-1)\rceil$ for each $i>A$. These are outward rectangle sums for $1/x$. On a cell $[x,y)=[i/n,(i+1)/n)$ write $v=1-x$ and $w=1-y$. Use
+\[
+ U^*=\min\left\{S_0,2v-\theta-w\ell_{n-i-1}/Q+
+                  (v-2\theta)_+^3/(12\theta^2)\right\}
+\]
+on nonterminal cells. In $\cB$ evaluate positive increasing terms at $y$, the subtractions $-P,-Q_k$ at $x$, and use $U^*$ in the squared terms. In \eqref{eq:loss} use $z(y)$ and $v=1-x$ for the denominator. Bound the three densities above by
+\[
+ 1/x,\qquad u_{i+1-A}/(Qx),\qquad
+ (y-3\theta)^2/(12\theta^2(x-2\theta)).
+\]
+The endpoints $k\theta$, $1-\theta$ and $1$ lie on the mesh. The maxima and minima are bounded branch by branch, with no need to locate branch crossings. Round every product of penalty and density up to a multiple of $1/Q$ before summing and dividing by $n$. With initial term $3239866/1953125$, the table lists the upper bounds for the subtractions and the resulting lower bounds, in units of $10^{-12}$. Each column is rounded separately for display.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$C$ & $I_1$ & $I_2$ & $I_3$ & $\mathcal L(C)$\\
+\midrule
+1 &167284677531&21091798092&31663420150&1438771496228\\
+1.43 &167284677531&21091798092&14816078756&1455618837623\\
+1.45 &167284677531&21091798092&14308337459&1456126578919\\
+1.456 &167284677531&21091798092&14160125251&1456274791128\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{check\_critical\_sieve.py} retains the fractions before the last display rounding. In particular the fourth input is below the third certified output.
+
+\subsection{A sharper bound at the quarter cutoff}
+\begin{corollary}[A sharper signed bound]\label{cor:sharper}
+For every allowed height $H$,
+\[
+ \kappa_{\pm,H}\ge C_{\Z}^*\ge
+ \frac{117629802012108673}{80000000000000000}>1.47037 .
+\]
+\end{corollary}
+\begin{proof}
+Use the preceding certificate as a starting bound and repeat the argument of Section~\ref{s:signed} with
+\[
+ \theta=\tfrac14,\quad S_0=1.78108\,\theta,\quad
+ (h,b,d,e,f,g)=(1.118,\,2.236,\,6.47,\,2.73,\,2.47,\,21.25).
+\]
+All decimals here are exact. The bound $e^\gamma<1.78108$ used in Appendix~\ref{app:defect} gives the new cap $S_0$ in \eqref{eq:Us}. The strict lower endpoint $p>N^\theta$ excludes four large primes even at $4\theta=1$. Every triple has $t>3\theta=1-\theta$ and is terminal. If an admissible set has a strict extension, the extra mark exceeds $\theta$, so that set is nonterminal. Thus every inclusion used in \eqref{eq:pass} still contributes exactly once.
+
+For the singleton slopes $P_1\ge b=2h$ and $Q_1=0$ suffice. For pairs $P_2=e\ge2h$ and $Q_2-R_2=(f-2b+2h)+(g-d)(t-2\theta)\ge0$. The largest incoming charge is bounded by
+\[
+ \max\{2h,R_2(1),L_3(1),R_3(1)\}=20.271 .
+\]
+Consequently $zv\le20.271/4<6$ on the terminal range, still strictly below six for sufficiently small regularization in \eqref{eq:terminal}. This verifies the truncation at three in \eqref{eq:loss}. The measure estimates above apply unchanged.
+
+Take $n=400000$, $A=n\theta$, $Q=10^{12}$. Use the same logarithm bounds $\ell_i,u_i$ and density bounds as above. Use cells $[x,y)=[i/n,(i+1)/n)$ starting at $i=kA$ for the $k$th integral. Cells with $i\ge n-A$ are terminal. Set $D_k(1)=0$ separately. Write $\lfloor\cdot\rfloor_Q,\lceil\cdot\rceil_Q$ for rounding down and up to multiples of $1/Q$. On nonterminal cells, with $v=1-x$, $w=1-y$, use
+\[
+ \overline U=\min\left\{S_0,\ 2v-\theta-
+ \left\lfloor w\ell_{n-i-1}/Q\right\rfloor_Q+
+ \left\lceil\frac{(v-2\theta)_+^3}{12\theta^2}\right\rceil_Q\right\}.
+\]
+In $\cB$ take $L_k,R_k$ at $y$, subtract slopes at $x$, and round each squared slope at $y$ times $\overline U/4$ upwards. On terminal cells take $z=\max(L_k(y),R_k(y))$ and subtract $\lfloor C/v\rfloor_Q$, $\lfloor4/v\rfloor_Q$, $\lfloor9/v\rfloor_Q$ in the respective branches of \eqref{eq:loss}. Monotonicity of each slope and charge justifies these bounds. Round each product with its density bound upwards before summing.
+
+The starting term $2h-h^2 S_0$ is $1.679446340520$. In units of $10^{-12}$, the three deductions are rounded up and the resulting lower bound rounded down independently.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$C$ & $I_1$ & $I_2$ & $I_3$ & $\mathcal L(C)$\\
+\midrule
+1.45627 &170424889622&23185530551&16016352925&1469819567423\\
+1.4698  &170424889622&23185530551&15482829577&1470353090771\\
+1.4703  &170424889622&23185530551&15463395197&1470372525151\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each lower bound exceeds the next input when present. The final fraction before display rounding is the one in the statement. See \texttt{check\_signed\_refinement.py} for the integer calculation. Restricting the height can only raise the minimum.
+\end{proof}
+
+
+\section{The complementary mean and its strict margin}\label{app:defect}
+\subsection{Pairs of small marks}
+Continue with $A,B,B_0,u,y,m,\tau$ from Section~\ref{s:positive}. Write $F_p=F_{\{p\}}$ and similarly for pairs. Let
+\[
+ U=\lim\sum_{p\in B}(F_p-1)w_p,\qquad
+ U_0=\lim\sum_{p\in B_0}(F_p-1)w_p,\qquad 0\le U_0\le U.
+\]
+Apply Lemma~\ref{lem:cubic} to $B_0$, taking total mass that of the full interval $(N^{1/4},N^{3/8}]$, which tends to $m$. Denote the limiting inert mass by $\delta\in[0,m]$. Write
+\[
+ f(k)=1+kU_0/m-\binom k2 w+\binom k3 z,\qquad
+ -m^2w/2=\lim\sum_{\{p,q\}\subseteq B_0}c_{pq}w_p w_q .
+\]
+The inequality $v\le1+v(v-1)/2$ for nonnegative integers and the placements of $j$ real labels in six draws give
+\[
+ f(6)\le 1+\frac{6!}{2m^6}\sum_{j=0}^6\frac{\delta^{6-j}}{(6-j)!}
+  \lim\sum_{\substack{S\subseteq B_0\\ |S|=j}} w_S F_S(F_S-1)
+ \le1+360y^2/m^6.
+\]
+Indeed the assignment count is $6!/(6-j)!$ for each unordered set. Conditioning divides by a probability tending to one. Since $\delta\le m<1$, every extra factor is at most one. This also treats a vanishing real mass. Using $f(4)\ge0$ and
+\[
+ f(4)-f(6)/5=4/5+14U_0/(5m)-3w
+\]
+gives
+\begin{equation}\label{eq:smallpairs}
+ \lim\sum_{\{p,q\}\subseteq B_0}c_{pq}w_p w_q
+ \ge -m^2/6-7mU_0/15-12y^2/m^4.
+\end{equation}
+
+\subsection{A forced value on the opposite pair}
+For a fixed $p\in B$ let $C_p$ be the $q\in B\setminus\{p\}$ with $q>N^{3/8}$ and $F_{pq}=0$. If $q,r\in C_p$ are distinct then $pqr>N$, so $c_{pqr}=0$. The three-variable inversion identity reduces to
+\[
+ 0\le F_{pqr}=1-F_p-F_q-F_r+F_{qr}.
+\]
+Thus $F_{qr}\ge2$. The off-diagonal part of $(\sum_{q\in C_p}w_q)^2$ is bounded by $H_N(B)$, because a pair of value at least two contributes at least twice its mass. The diagonal is bounded by $\sum_{\cP} w_q^2=o(1)$, uniformly in $p$. Every zero pair outside $B_0$ with both endpoints in $B$ is counted at least once in $\sum_{p\in B}w_p\sum_{q\in C_p}w_q$. Its total mass has upper limit at most $\tau y$. For the other terms use
+\[
+ c_{pq}=F_{pq}-F_p-F_q+1
+ \ge-\Id_{\{F_{pq}=0\}}-(F_p-1)-(F_q-1).
+\]
+For unordered pairs the last two terms together cost at most $\tau U$ in the limit. The entire contribution of these pairs is therefore at least $-\tau y-\tau U$.
+
+Apply Lemma~\ref{lem:cubic} once more to $B$, filling to the total mass of $\cP$ if needed. The limiting cubic sum is nonnegative. In the expansion
+\[
+ \sum_{S\subseteq B}w_S F_S
+ =\sum_{\substack{T\subseteq B\\ |T|\le3}}w_T c_T
+    \prod_{p\in B\setminus T}(1+w_p)
+\]
+the product is $e^{\tau-u}+o(1)$ uniformly, since $\max w_p\to0$ and $\sum w_p^2\to0$. The absolute coefficient estimate in Lemma~\ref{lem:cubic} permits this replacement inside the sum. Combine \eqref{eq:smallpairs} and the large-pair bound, retaining $U-\tau U-7mU_0/15\ge0$. This proves \eqref{eq:meanB}. The extra factor in \eqref{eq:gate} is $2e^{-\gamma}$ from the primes up to $\sqrt N$, together with $e^\tau=2$.
+
+\subsection{Completing the square}
+The bounds of Appendix~\ref{app:upper} give $e^\gamma<1.78108$, $\tau<0.694$ and $0.40546<m<0.40547$. Then $0\le y<0.0041$ by \eqref{eq:defupper}. Set
+\[
+ v=0.89055,\qquad u_0=0.97259,\qquad W(y)=u_0-0.694y-445y^2 .
+\]
+Here $Ke^\gamma/4<v$, $1-m^2/6>u_0$, $12/m^4<445$, and $W(y)\ge W(0.0041)=0.96226415>v$. From \eqref{eq:gate} and $\log t\ge2(t-1)/(t+1)$ for $t\ge1$,
+\[
+ u\ge\log(W(y)/v)\ge\frac{2(W(y)-v)}{W(y)+v}
+ \ge \frac{2(u_0-v)}{u_0+v}-1.06(0.694y+445y^2)=:\ell(y).
+\]
+The last inequality uses $4v/(W(0.0041)+v)^2<1.06$. The polynomial $P$ in \eqref{eq:P} is convex and increasing on $[0,\infty)$. With $a_0=0.087$, $d=P'(a_0)$,
+\[
+ \begin{aligned}
+ D_{\rm def}&\ge y^2+P(a_0)+d(\ell(y)-a_0)=A_2y^2-A_1y+A_0,\\
+ A_2&=1-1.06\cdot445d>0.653,\qquad A_1=1.06\cdot0.694d,\\
+ A_0&=P(a_0)+d\left(\frac{2(u_0-v)}{u_0+v}-a_0\right).
+ \end{aligned}
+\]
+Exact division, also checked by \texttt{check\_positive\_sieve.py}, gives
+\[
+ 0.000016293830470<A_0-\frac{A_1^2}{4A_2}<0.000016293830471.
+\]
+The lower endpoint exceeds the upper bound in \eqref{eq:defupper} by more than $2.64\cdot10^{-7}$.
+
+\section{A minimizing law for continuous marks}\label{app:marks}
+\begin{proof}[Proof of Proposition~\ref{pr:continuous}]
+\emph{From a law to a finite table.} Fix a finite set $I$. Its marks together with the coefficients of all its subsets are independent of any finite list of marks outside $I$. To see this, let $Z$ be a bounded function of the information on $I$ and $Y$ a bounded function of the outside marks. Replicate the latter function on disjoint lists of outside indices. The replicas $Y_j$ are independent and identically distributed. Permutation invariance gives $\E ZY_j=\E ZY$. Since their average converges in $L^2$ to $\E Y$, we get $\E ZY=\E Z\,\E Y$. Truncation extends this identity to nonnegative functions. No independence of outside coefficients is asserted.
+
+Condition the first $sm$ marks to fall in prescribed groups, $m$ in each. This event has positive probability. Lower their marks to the group left endpoints. Each realization is feasible for \eqref{eq:D}. By the independence just proved, the conditional expected square for any selected subset depends on its own group assignments alone. For group counts $k_i$ the multiplier in the expected finite cost is
+\[
+ \prod_i\binom m{k_i}(b_i/m)^{k_i}\le \prod_i b_i^{k_i}/k_i!.
+\]
+The right side is the corresponding multiplier in \eqref{eq:continuous}, by the multinomial formula with cell probabilities $b_i/b$. Thus every law costs at least $D_\Pi$ and hence, by refinement and \eqref{eq:squeeze}, at least $J_{\sigma,H}(a)$.
+
+\emph{From prime tables to one law.} For all sufficiently large $N$ choose a minimizer in \eqref{eq:J}. Write $b_N=\sum_{p\in\cP_a(N)}1/p\to b$. Draw an infinite independent sequence of primes $P_i$ with probabilities $1/(p b_N)$. Mark position $i$ by $\log_N P_i$. For every subset $U$ of positions copy the coefficient of its image if the primes on $U$ are distinct, and put zero otherwise. This provisional array is exchangeable. Positivity on a subset with a repeated prime may fail, so below we use the event $D_k$ of no repetition in the first $k$ positions. For fixed $k$, $\PP(D_k^c)\le\binom{k}{2}/(N^a b_N)\to0$.
+
+Writing $F_N$ for the provisional sum, we have the exact identity
+\begin{equation}\label{eq:nocollision}
+ \frac{b_N^k}{k!}\E\!\left[\Id_{D_k}F_N([k])^2\right]
+ =\sum_{\substack{S\subseteq\cP_a(N)\\ |S|=k}} w_S F(S)^2 .
+\end{equation}
+Here $w_p=1/p$, and the identity counts the $k!$ orders of each set. For any fixed $k$ this bounds the second moment on $D_k$. Together with $\PP(D_k^c)\to0$ it gives tightness of $F_N([k])$. By symmetry and finite inversion it gives tightness of each coefficient.
+
+The coordinates form a countable product of compact mark intervals $[a,1]$ and discrete copies of $\Z$. For any $\epsilon>0$ choose a compact set for the $j$th coordinate with exceptional probability at most $\epsilon 2^{-j}$. The product is compact and carries mass at least $1-\epsilon$. Pass to a weakly convergent subsequence. The finite mark distributions converge to the required independent laws by \eqref{eq:mertens}. Each fixed support constraint is closed, being the union of $\{c_U=0\}$ and $\{\sum_{i\in U}X_i\le1\}$. Height, normalization and positivity on a fixed finite set likewise hold with probability tending to one and are closed. Countable intersection gives all constraints almost surely, and finite permutation invariance passes to the limit.
+
+For $k\le K$ replace the square by its minimum with $T$. Removing $\Id_{D_k}$ from the truncated expectation costs at most $T\PP(D_k^c)$. The truncated function is bounded and continuous on these discrete coordinates. Sum \eqref{eq:nocollision} up to $K$ and pass to the limit. Then let $T,K$ increase to infinity. The limiting law costs at most $J_{\sigma,H}(a)$ by monotone convergence. It attains the minimum.
+\end{proof}
+
+\section{A factorial identity with the residual configuration}\label{app:pd}
+\subsection{The ordered points}
+Write $|x|_1=\sum_i x_i$ for a list of positive numbers. Let $g$ be nonnegative and measurable in a list of $k$ points and a residual configuration. Require $g=0$ unless each listed point is in $E_a$. For $s>0$,
+\begin{equation}\label{eq:residual}
+ \E\sum_{x\in\mathcal V_s^{\ne k}}
+  g(x,\mathcal V_s\setminus x)
+ =
+ \int_{\substack{x\in E_a^k\\ |x|_1<s}}
+  \E g(x,\mathcal V_{s-|x|_1})\,\nu^k(\dif x).
+\end{equation}
+The sum is over ordered distinct points and the second argument omits all listed points. The process on the right is freshly sampled. In particular the factorial measure has density $\Id_{\{|x|_1<s\}}$ relative to $\nu^k$. For $\Xi_a$ the density is one, by conditioning on the count and using the $k$th factorial moment $b^k$ of a Poisson variable.
+
+We prove \eqref{eq:residual} first for bounded $g$ by induction from $k=0$. Expose the first piece $t$, uniform on $(0,s)$. The remaining pieces form an independent copy scaled to mass $s-t$, conditionally on $t$. If the first piece is selected in position $i$, the formula at $k-1$ gives the right-hand integrand with multiplier $x_i/s$, since $\dif t/s=(t/s)\nu(\dif t)$ on $E_a$. If it is unselected, recurse at order $k$ with $t$ adjoined to the residual configuration. The proposed integral satisfies this recursion. Indeed, fixing $x$ in the latter term, the remaining integral over $t$ is
+\[
+ \frac1s\int_0^{s-|x|_1}
+ \E g\big(x,\{t\}\cup\mathcal V_{s-|x|_1-t}\big)\dif t
+ =\frac{s-|x|_1}{s}\E g(x,\mathcal V_{s-|x|_1}).
+\]
+The multipliers add to one. To see uniqueness, iterate the unselected term through $n$ pieces. For $k\ge1$ both the sum and the proposed integral then vanish if the remaining mass is at most $a$. Their absolute values are bounded by $\sup g$ times $(s/a)^k$ and $b^k$ respectively. The expected remaining mass is $s2^{-n}$, so the difference tends to zero. Truncation proves the identity for general nonnegative $g$.
+
+\subsection{Integrability}
+All finite configurations used in Section~\ref{s:finite} admit the stated conditional sampling. Indeed, for either process the list of all retained points on the event of size $k$, in any measurable ordering, has law on that event dominated by the ordered factorial measure. On the mark side the law of $(X_1,\ldots,X_k)$ is $\nu^k/b^k$. The kernels exist since the tables on $[k]$ form a countable set. Their restriction and permutation identities follow almost everywhere by conditioning the independence and symmetry in Appendix~\ref{app:marks}.
+
+Suppose first that either moment in \eqref{eq:pdmoment} is finite. For $\Xi_a$, every count has positive probability, so $\E_P|F([j])|^r<\infty$ for every $j$. For $\mathcal V_{r,a}$ restrict to exactly $j$ retained marks with sum at most one. For $0<s\le r$ the probability that $\mathcal V_s$ has no point in $E_a$ is bounded below by a constant $q>0$ depending only on $a,r$. Indeed, require the first $m$ uniforms to belong to $[a/(3r),a/(2r)]$, with $r(1-a/(3r))^m<a$. Every such piece is below $a$, and so is the remaining mass. Thus \eqref{eq:residual}, applied to the conditional $r$th moment with no further retained points, gives
+\[
+ \E |F_P(\mathcal V_{r,a})|^r
+ \ge \frac{q b^j}{j!}
+  \E_P\!\left[\Id_{\{\sum_{i=1}^j X_i\le1\}} |F([j])|^r\right].
+\]
+The factor $j!$ removes orderings. On the indicated event subtract all proper subset coefficients from $F([j])$ to obtain $c_{[j]}$. Off that event the coefficient is zero. Induction on $j$, using symmetry, gives the required coefficient moments for either process. For $j>d=\lfloor1/a\rfloor$ the coefficient vanishes identically.
+
+\subsection{Expansion by the union of the subsets}
+Conversely assume the coefficient moments finite through $d$. For $x\in E_a^k$ define
+\[
+ G_{r,k}(x)=
+ \sum_{\substack{U_1,\ldots,U_r\subseteq[k]\\
+                  U_1\cup\cdots\cup U_r=[k]}}
+ \int \prod_{j=1}^r c_{U_j}\, K_k(x,\dif c).
+\]
+Here $G_{r,0}=1$. The terms are absolutely integrable against $\nu^k$ by H\"older's inequality under $P$, since $\nu^k/b^k$ is the law of the marks. A nonzero term requires $k\le rd$ and $|x|_1\le r$. Expand on each finite configuration and group the products according to their union. Kernel restriction removes every mark outside that union. Applying the factorial formula first to absolute products justifies taking expectations term by term. For both processes the answer is
+\[
+ \sum_{k=0}^{rd}\frac1{k!}
+   \int_{E_a^k}G_{r,k}(x)\,\nu^k(\dif x).
+\]
+The boundary $|x|_1=r$ has measure zero. This proves \eqref{eq:pdmoment}, including the case in which neither moment is finite. The expansion uses a joint conditional table throughout. Sampling the coefficients separately could change the cross terms.
+
+\section{Passing to all scales at once}\label{app:global}
+\begin{proof}[Proof of Theorem~\ref{th:global}]
+\emph{Changing the mark distribution.} For a finite set of indices, its marks and internal coefficients are independent of any finite list of outside marks by the disjoint-copy argument of Appendix~\ref{app:marks}. Thus tilting the law on the first $k$ indices by $\prod_{i=1}^k f(X_i)$, with $f\ge0$ and $\int f\dif\mu=1$ for the current common mark law $\mu$, gives consistent restrictions. Indeed the factors on deleted indices integrate to one independently of the retained data. Truncation justifies this also for unbounded $f$. Permutation invariance is preserved. By the countable extension theorem we obtain an infinite array with the tilted mark law. All finite constraints hold simultaneously by absolute continuity on each finite restriction.
+
+Take $f(x)=\Id_{\{x>a\}}/(bx)$ with $b=\log(1/a)$. In \eqref{eq:continuous} the factors $b^k$ cancel the normalizations and give exactly \eqref{eq:globalcost}. Conversely, start with an optimizer in \eqref{eq:continuous} and tilt its logarithmic marks by $bx/(1-a)$ to make them uniform on $(a,1)$. Independently designate each index active with probability $1-a$. Assign the tilted array to active positions in order and independent uniform marks on $(0,a)$ to the other positions. Set every coefficient meeting an inactive position to zero. The new marks are independent uniforms. A permutation permutes the activation pattern and relabels the active array. Both laws are invariant. The value on $S$ is the former value on its active part, so positivity is preserved. In \eqref{eq:globalcost} the probability $(1-a)^k$ that all first $k$ indices are active cancels the tilt denominators. This proves the assertion for fixed $a$.
+
+\emph{Compactness without a height bound.} Let $a_n\downarrow0$ and choose the extensions $P_n$ just constructed. Put $B=\lim_n J_{\sigma,H}(a_n)<\infty$. For each fixed $k\ge1$ and $T>0$,
+\[
+ \PP_{P_n}\bigl(|F([k])|>T\bigr)
+ \le k a_n+k!B/T^2 .
+\]
+Indeed a small mark costs at most $k a_n$ in probability. On the remaining event the weight in \eqref{eq:globalcost} is at least one. First discard finitely many $n$, then enlarge $T$ to cover those laws as well. Exchangeability and Boolean inversion now give tightness of each coefficient. As in Appendix~\ref{app:marks} the laws are tight on the countable product with mark space $[0,1]$. A subsequential limit $P_*$ has the required independent uniform marks and satisfies all closed table constraints.
+
+Fix $t>0$ with $t<1$. Each term of $\mathcal I_t$ has a nonnegative lower semicontinuous integrand, taking the weight to be zero at $x=0$. Apply the weak limit inequality to finite sums and then increase the number of terms. Eventually $a_n<t$, so along this subsequence
+\[
+ \mathcal I_t(P_*)\le\liminf_n\mathcal I_t(P_n)
+ \le\lim_n J_{\sigma,H}(a_n)=B.
+\]
+Monotone convergence gives $\mathcal I_0(P_*)\le B$. Every admissible $P$ satisfies $\mathcal I_0(P)\ge J_{\sigma,H}(t)$ for all $t$, proving the reverse inequality. Equation \eqref{eq:kJ} identifies $B$.
+
+\emph{Truncation error.} For an integer $R\ge1$ use the product $\mathcal B_R$ from \eqref{eq:PR}. By \eqref{eq:sandwich},
+\[
+ 1\le\frac{\mathcal I_a(P_*)}{J_{\sigma,H}(a)}
+ \le\frac{\mathcal I_0(P_*)}{J_{\sigma,H}(a)}
+ \le(1+4(R+1)a)\mathcal B_R .
+\]
+With $D=4\log2$, the estimate after \eqref{eq:BH} yields
+\[
+ 0\le\log \mathcal B_R\le\sum_{k>2R} k D^k/k!
+ \le 2D^{2R+1}/(2R)!\quad (R\ \text{large}).
+\]
+The first inequality for the sum counts at most $k$ contributing blocks, and the last bound sums a geometric majorant. For $b=\log(1/a)$ large choose $R=\lceil b/\log b\rceil$. The inequality $(2R)!\ge(2R/e)^{2R}$ makes the last bound $\exp(-(2+o(1))b)=o(a)$. Substitution proves the rate.
+\end{proof}
+
+\begin{thebibliography}{CCHM}
+\raggedright
+\bibitem[ABT]{ABT} R. Arratia, A. D. Barbour and S. Tavar\'e.
+\href{https://doi.org/10.1017/S0963548399003910}{The Poisson--Dirichlet distribution and the scale-invariant Poisson process}.
+\emph{Combin. Probab. Comput.} \textbf{8} (1999), 407--416.
+\bibitem[Ha]{Handa} K. Handa.
+\href{https://doi.org/10.3150/08-BEJ180}{The two-parameter Poisson--Dirichlet point process}.
+\emph{Bernoulli} \textbf{15} (2009), 1082--1116. \arxiv{0705.3496}.
+\bibitem[CCHM]{CCHM} E. Carneiro, A. Chirre, H. A. Helfgott and J. Mejia-Cordero.
+Optimality for the two-parameter quadratic sieve. \arxiv{2005.03162}.
+\bibitem[GKM]{GKM} A. Granville, D. Koukoulopoulos and J. Maynard.
+Sieve weights and their smoothings. \arxiv{1606.06781}.
+\bibitem[Du]{Dusart} P. Dusart. Estimates of some functions over primes without R.H.
+\arxiv{1002.0442}.
+\bibitem[Fo]{Ford} K. Ford.
+\href{https://ford126.web.illinois.edu/sieve2023.pdf}{\emph{Sieve methods}}.
+Lecture notes, University of Illinois, Spring 2023, Section 1.7.4.
+\bibitem[DLMF]{DLMF} NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/5.11}{Section 5.11, Asymptotic expansions},
+equation (5.11.2) and the error bounds in Section 5.11(ii).
+\bibitem[P0]{P0} ICARUS. \emph{Arithmetic of Phase Averaging. Spectral Triples, Arithmetic Rate--Distortion and Inverse Geometry}. Companion overview, manuscript, 17 December 2026.
+\bibitem[AKM]{AKM} R. Arratia, F. Kochman and V. S. Miller.
+\emph{Extensions of Billingsley's theorem via multi-intensities}. \arxiv{1401.1555}.
+\bibitem[HK]{HK} T. Haddad and D. Koukoulopoulos.
+\emph{On Arratia's coupling and the Dirichlet law for the factors of a random integer}. \arxiv{2406.09360}.
+\bibitem[AK]{AK} R. Arratia and F. Kochman.
+\emph{Poisson--Dirichlet limit theorems in combinatorial applications via multi-intensities}. \arxiv{1401.1556}.
+\bibitem[Arr]{Arr} R. Arratia.
+\emph{On the central role of the scale invariant Poisson processes on $(0,\infty)$}. \arxiv{1611.05572}.
+\end{thebibliography}
+\end{document}

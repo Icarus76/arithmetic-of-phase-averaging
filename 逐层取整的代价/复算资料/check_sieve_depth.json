@@ -1,0 +1,250 @@
+{
+  "sieves": [
+    {
+      "N": 2,
+      "moduli": [
+        2,
+        1
+      ],
+      "no_hit": "1/2",
+      "tested": 3,
+      "nonnegative": 3,
+      "least_depth": {
+        "1": 3
+      },
+      "greedy_longer": 0
+    },
+    {
+      "N": 3,
+      "moduli": [
+        6,
+        3,
+        1
+      ],
+      "no_hit": "1/3",
+      "tested": 9,
+      "nonnegative": 8,
+      "least_depth": {
+        "1": 8
+      },
+      "greedy_longer": 8
+    },
+    {
+      "N": 4,
+      "moduli": [
+        12,
+        3,
+        1
+      ],
+      "no_hit": "1/3",
+      "tested": 27,
+      "nonnegative": 21,
+      "least_depth": {
+        "1": 21
+      },
+      "greedy_longer": 21
+    },
+    {
+      "N": 5,
+      "moduli": [
+        60,
+        15,
+        1
+      ],
+      "no_hit": "4/15",
+      "tested": 81,
+      "nonnegative": 52,
+      "least_depth": {
+        "1": 52
+      },
+      "greedy_longer": 52
+    },
+    {
+      "N": 6,
+      "moduli": [
+        60,
+        15,
+        1
+      ],
+      "no_hit": "4/15",
+      "tested": 243,
+      "nonnegative": 147,
+      "least_depth": {
+        "2": 1,
+        "1": 146
+      },
+      "greedy_longer": 146
+    },
+    {
+      "N": 7,
+      "moduli": [
+        420,
+        105,
+        7,
+        1
+      ],
+      "no_hit": "8/35",
+      "tested": 729,
+      "nonnegative": 348,
+      "least_depth": {
+        "2": 2,
+        "1": 346
+      },
+      "greedy_longer": 348
+    },
+    {
+      "N": 8,
+      "moduli": [
+        840,
+        105,
+        7,
+        1
+      ],
+      "no_hit": "8/35",
+      "tested": 2187,
+      "nonnegative": 932,
+      "least_depth": {
+        "2": 4,
+        "1": 928
+      },
+      "greedy_longer": 932
+    }
+  ],
+  "inputs": 3279,
+  "nonnegative_inputs": 1511,
+  "examples": {
+    "modulus": 420,
+    "depth_coprime_to_six": 2,
+    "greedy_steps": 3,
+    "odd_half_up": 1,
+    "odd_half_down": 0,
+    "signed_final": 0
+  },
+  "greedy_prefixes": {
+    "cutoff": 10000,
+    "primes": 1229,
+    "first_primes": [
+      2,
+      3,
+      7,
+      61,
+      4349
+    ],
+    "lower": 5
+  },
+  "terminal": {
+    "lines": {
+      "r": {
+        "slope": "76/15",
+        "intercept": "65/24",
+        "gaps": [
+          "65/24",
+          "291/160",
+          "0",
+          "77/240",
+          "0",
+          "161/160",
+          "157/120"
+        ]
+      },
+      "e": {
+        "slope": "22/17",
+        "intercept": "1419/272",
+        "gaps": [
+          "1419/272",
+          "1161/272",
+          "261/136",
+          "0",
+          "0",
+          "927/272",
+          "2667/272"
+        ]
+      }
+    },
+    "moduli_tested": 512,
+    "admitting_one_tenth": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      190,
+      200,
+      210,
+      220,
+      230,
+      240,
+      250,
+      260,
+      270,
+      280,
+      290,
+      300,
+      310,
+      320,
+      330,
+      340,
+      350,
+      360,
+      370,
+      380,
+      390,
+      400,
+      410,
+      420,
+      430,
+      440,
+      450,
+      460,
+      470,
+      480,
+      490,
+      500,
+      510
+    ],
+    "allocations": {
+      "single_budgets": 41,
+      "terminal_cases": 78,
+      "examples": [
+        [
+          1,
+          "123/16",
+          "99/16"
+        ],
+        [
+          10,
+          "311/40",
+          "1023/160"
+        ],
+        [
+          16,
+          "31/4",
+          "825/128"
+        ],
+        [
+          51,
+          "2105/272",
+          "1723/272"
+        ],
+        [
+          77,
+          "1367/176",
+          "363/56"
+        ]
+      ]
+    }
+  }
+}

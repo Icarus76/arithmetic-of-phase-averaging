@@ -1,0 +1,10 @@
+{
+  "moduli": 120,
+  "triples": 33800,
+  "subfamilies": 3477,
+  "modulus_six": [
+    "1/3",
+    "2/5",
+    "1/2"
+  ]
+}

@@ -1,0 +1,1100 @@
+% !TeX program = xelatex
+% Arithmetic of Phase Averaging, Paper IV. Self-contained manuscript.
+% Compile three times with XeLaTeX. All references are embedded below.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\XeTeXversion\AtBeginDocument{\special{pdf:mapfile lm.map}}\fi
+
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsthm,mathrsfs,bm,booktabs,color,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[depth=3]{bookmark}
+\hypersetup{pdftitle={The cost of successive rounding: conditional expectations and arithmetic realizations},pdfauthor={ICARUS},pdfsubject={Arithmetic of Phase Averaging, Paper IV}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{plain}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\newcommand{\N}{\mathbf N}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\E}{\mathbf E}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\nint}{\operatorname{nint}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\makeatletter
+\newcommand{\frontmatterpaper}{\begingroup\let\uppercasenonmath\@gobble\maketitle\markboth{\shorttitle}{\shorttitle}\endgroup}
+\makeatother
+\setcounter{tocdepth}{2}
+\setlength{\footskip}{25pt}
+\allowdisplaybreaks[1]
+
+\title[The cost of successive rounding]{\large The cost of successive rounding\\ Conditional expectations and arithmetic realizations}
+\author{ICARUS}
+\date{December 17, 2026}
+\makeatletter
+\let\paperdate\@date
+\let\@date\@empty
+\let\titleblock\@settitle
+\renewcommand{\@settitle}{\global\topskip=18pt\relax\titleblock
+  \ifx\authors\@empty\begingroup\centering\normalfont\normalsize\paperdate\par\endgroup\fi}
+\renewcommand{\@setauthors}{\begingroup\centering
+  \large\authors\par\vskip4pt\normalfont\normalsize\paperdate\par\endgroup}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}
+  {.5\baselineskip \@plus .25\baselineskip \@minus .15\baselineskip}
+  {-.5em}{\normalfont\bfseries\boldmath}}
+\makeatother
+
+\begin{document}
+
+\begin{abstract}
+Given a square-integrable integer input, we round successive conditional means along decreasing $\sigma$-algebras. Relative to rounding once at the end, the excess mean square after $h$ steps has supremum $\lfloor h^2/4\rfloor$. For positive direct risk the risk ratio has supremum $2^h-1$. Both suprema can be approached on divisor chains with unique decisions. We determine the optimal allocation of intermediate precision and give exact budget curves as upper concave envelopes of truncated binomial moments. The curves for direct risk and nonnegative input energy coincide throughout the unit budget interval for every $h\ge52$, but differ at $h=51$. Under unit energy we determine the growth of the least initial modulus for a fixed fraction of quadratic loss. For nonnegative integer divisor sums on $[1,N]$ with first coefficient one and energy $O(1/\log N)$, the shortest chains ending at modulus one with nonzero output have $\log_2\log N+O(1)$ steps when halves round up.
+\end{abstract}
+\frontmatterpaper
+
+\section{A loss of seven fifteenths}\label{s:intro}
+\subsection{Two rounds of averaging}
+Choose $n$ uniformly modulo 15. The input and the successive moduli are
+\[
+ X=\Id_{3\mid n}+2\Id_{5\mid n},\qquad 15\longrightarrow3\longrightarrow1.
+\]
+At modulus $M$ observe only $\gcd(n,M)$. Dropping the prime five leaves a mean of $2/5$ or $7/5$, according as three misses or hits. The unique nearest integers are zero and one. The last average is now $1/3$, so the final answer is zero. With no intermediate rounding the final mean would have been $11/15$, whose nearest integer is one.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Decision & At modulus 3 & Last mean and output & Mean square error\\
+\midrule
+Successive & $0,1$ & $1/3\mapsto0$ & $7/5$\\
+Direct & $2/5,7/5$ & $11/15\mapsto1$ & $14/15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two indicators are independent. Hence $\E X^2=1/3+4/5+4/15=7/5$, and the excess is $2\E X-1=7/15$. Each local decision was uniquely optimal for the values it received. In Section~\ref{s:fixed} we show that no tie-free input on this particular chain has a larger excess.
+
+This fourth paper accompanying the overview \cite{P0} asks how much a set of divisibility readings loses when both the visible information and the precision of the stored values decrease. The probability inequalities will be proved before the arithmetic constructions.
+
+\subsection{Three choices of what to fix}
+On a given sequence of observations the conditional probabilities constrain how close the rounding errors can get to a half. If the chain is free, the worst additive loss grows quadratically in its length, whereas the risk ratio can grow exponentially. Fixing an input budget changes the question again. With six steps and unit nonnegative input energy, allowing several terminal states raises the supremum from $99/16$ to $1771/272$. We will derive both values and show how the terminal state serves as a mixing variable.
+
+One can also fix the desired loss. For $0<x<1/2$, the minimum period producing excess at least $x^2h^2$ has $\log M\sim 2xh\log h$ without an input bound. With unit input energy the relevant scale becomes $\log\log\log M$, and the coefficient of $\log h$ depends nonlinearly on $x$. These statements use full divisor labels and unbounded integer height. Throughout, a period means the initial modulus supporting the chain. The input function can have a smaller fundamental period. Section~\ref{s:conclusion} fixes the input instead and asks how many steps are needed to keep the last output nonzero.
+
+\subsection{Related questions}
+For binary inputs and equal odd branching, successive rounding is hierarchical majority voting. B\"ottcher and Kernell \cite{BK} analyze hierarchical and direct decisions, including the number of votes needed to win. Our loss is measured against the original numerical input on each state. With general integer values the result need not be binary. Connolly, Higham and Mary \cite{CHM} analyze stochastic rounding, where the rounding direction is randomized. Boldo and Melquiond \cite{BM} study double rounding of one number at successive precisions. Here a new conditional mean precedes every deterministic decision.
+
+Quadratic quantization usually optimizes the approximation of an input by a finite set of values \cite{Lev}. In recursive schemes, a local approximation can also affect later conditional estimates \cite{PS,BBP}. A different choice is to randomize the rounding direction \cite{DI}. We keep the integer grid fixed in the basic experiment and compare the two orders of conditioning and rounding against the same original input.
+
+\section{Mean square loss under decreasing information}\label{s:risk}
+\subsection{A common reference decision}
+Let $\cF_0\supseteq\cdots\supseteq\cF_h$ be decreasing $\sigma$-algebras on one probability space, with $h\ge1$ counting the last step. Write $P_iY=\E[Y\mid\cF_i]$, and choose a measurable nearest-integer rule $\nint$. For $X\in L^2(\cF_0;\Z)$ define
+\begin{equation}\label{eq:process}
+ Z_0=X,\qquad Z_i=\nint(P_i Z_{i-1}),\qquad u=P_hX,\qquad m=\nint(u).
+\end{equation}
+The rounding error is bounded by $1/2$, so each iterate is square integrable. We allow either nearest integer at a tie in the inequalities. A tie-free successive rule means that every $P_iZ_{i-1}$ avoids half-integers almost surely. Unless specified separately, this requirement concerns the successive steps only. Set
+\begin{equation}\label{eq:risks}
+ R_{\rm seq}=\E(X-Z_h)^2,\qquad R_*=\E(X-m)^2,\qquad
+ \Delta=R_{\rm seq}-R_* .
+\end{equation}
+For any square integrable $\cF_h$-measurable decision $Y$ the error decomposes as $\E(X-u)^2+\E(u-Y)^2$. Pointwise minimization of the second term proves that $m$ minimizes risk over all terminal integer decisions. The same argument with $Z_{i-1}$ in place of $X$ proves the local optimality of $Z_i$. These local problems have different inputs.
+
+\subsection{Absolute loss}
+For $t\ge0$ introduce
+\begin{equation}\label{eq:Phi}
+ \Phi(t)=t^2-\dist(t,\Z)^2
+ =\max_{k\in\Z_{\ge0}}(2kt-k^2).
+\end{equation}
+The last expression shows that $\Phi$ is convex, continuous and nondecreasing. It vanishes through $1/2$, and equals $2kt-k^2$ for $|t-k|\le1/2$.
+\begin{theorem}[Additive loss]\label{th:add}
+Let $X$ be a square-integrable integer input measurable at level zero of a decreasing chain of information. Starting at $Z_0=X$, round each conditional mean $\E[Z_{i-1}\mid\cF_i]$ to a nearest integer $Z_i$. Let $R_{\rm seq}=\E(X-Z_h)^2$ and let $R_*$ be the least risk among all integer decisions at the last level. For every $h\ge1$,
+\begin{equation}\label{eq:add}
+ 0\le \Delta=R_{\rm seq}-R_*\le\lfloor h^2/4\rfloor .
+\end{equation}
+The last value is a supremum even on tie-free divisor chains.
+\end{theorem}
+\begin{proof}
+Set $u=\E[X\mid\cF_h]$. Since $Z_h$ is integral, $\dist(Z_h-u,\Z)=\dist(u,\Z)$. Orthogonal projection gives the exact identity
+\[
+ R_{\rm seq}-R_*=\E\big[(Z_h-u)^2-\dist(u,\Z)^2\big]
+                 =\E\Phi(|Z_h-u|).
+\]
+Put $\varepsilon_i=Z_i-P_i Z_{i-1}$. Since $P_hP_i=P_h$, summing the projected errors gives
+\begin{equation}\label{eq:tower}
+ Z_h-u=\sum_{i=1}^h P_h\varepsilon_i,\qquad |Z_h-u|\le h/2 .
+\end{equation}
+Subtract the two orthogonal decompositions above and use $\dist(u,\Z)=\dist(Z_h-u,\Z)$. The nearest integer to $h/2$ is at distance zero for even $h$ and $1/2$ for odd $h$. This proves the inequality. Section~\ref{s:sharp} proves sharpness.
+\end{proof}
+
+\subsection{Relative loss}
+\begin{theorem}[Risk ratio]\label{th:ratio}
+For a square-integrable integer input and $h\ge1$ successive nearest-integer decisions on decreasing information, compare the final mean square risk $R_{\rm seq}$ with the best direct terminal integer risk $R_*$. If all integer actions are available,
+\begin{equation}\label{eq:ratio}
+ R_{\rm seq}\le(2^h-1)R_*,\qquad
+ \Delta\le\min\{\lfloor h^2/4\rfloor,(2^h-2)R_*\}.
+\end{equation}
+For $R_*>0$ the supremum of the ratio is $2^h-1$, even on tie-free divisor chains. If $R_*=0$, every step preserves $X$.
+\end{theorem}
+\begin{proof}
+Zero direct risk means that $X=m$ is already terminally measurable. One step has no excess, so assume $h\ge2$. Choose an $\cF_h$-measurable sign $\sigma\in\{-1,1\}$ so that $V_i=\sigma(Z_i-m)$ ends at $V_h=k=|Z_h-m|$. Since $\sigma$ and $m$ are visible at every step, $V_i$ is a nearest integer to $P_i V_{i-1}$, even if the direction at a tie changes. Put $V=V_0$ and $a=P_hV$, so $|a|\le1/2$. By \eqref{eq:tower}, $k\le\lfloor(h+1)/2\rfloor$. Put $C=2^h-2$, so $2k\le C$. On the integers let
+\[
+ W(j)=Cj^2+2kj,\qquad g(j)=W(j)\Id_{\{j\ge0\}}.
+\]
+We have $W\ge g\ge0$ on $\Z$, and the piecewise linear interpolation of $g$ is convex and nondecreasing. On $\{V_i=z\ge1\}$ we have $P_iV_{i-1}\ge z-1/2$. Conditional Jensen gives
+\[
+ P_i g(V_{i-1})\ge(g(z-1)+g(z))/2\ge g(z)/2 .
+\]
+For $z\le0$ the last bound is zero. The random parameter $k$ causes no difficulty since it takes finitely many values on events in $\cF_h\subseteq\cF_i$. Applying $P_h$ to the resulting inequalities and iterating gives
+\[
+ C P_h(V^2)+2ka\ge P_h g(V)\ge 2^{-h}g(k)=k^2 .
+\]
+The conditional excess $k^2-2ka$ is therefore at most $C P_h(V^2)$, and $P_h(V^2)=P_h((X-m)^2)$. Take expectations and use Theorem~\ref{th:add}. The binary construction in Section~\ref{s:sharp} gives the ratio.
+\end{proof}
+The truncation on the negative half-line uses integrality. In particular the inequality $Cj^2+2kj\ge0$ for negative integers need not hold between $-1$ and zero.
+
+\section{Exact cost on a fixed divisor chain}\label{s:fixed}
+\subsection{The arithmetic experiment}
+On the Fourier basis of the circle take $De_m=me_m$ and $E_{m+n,m}=|e_{m+n}\rangle\langle e_m|$. The average of conjugations by $e^{2\pi\ii jD/q}$ multiplies this matrix unit by
+\[
+ \frac1q\sum_{j=0}^{q-1}e^{2\pi\ii jn/q}=\Id_{q\mid n},
+\]
+by the finite geometric series. Observing the full set of labels $q\mid M$ is equivalent to observing $\gcd(n,M)$, since the hit labels are its divisors. Take a strict chain $M_i\mid M_{i-1}$, $M_i<M_{i-1}$, and put $L=M_h$. For uniform $n\bmod M_0$ take
+\begin{equation}\label{eq:states}
+ R_i=\gcd(n,M_i),\qquad \cF_i=\sigma(R_i),\qquad
+ X=F_c(R_0),\quad F_c(d)=\sum_{q\mid d}c_q .
+\end{equation}
+The symbol $R_i$ denotes a state, while $R_*,R_{\rm seq}$ denote risks. Every integer function $F$ on these divisors has a unique integer coefficient vector, since
+\begin{equation}\label{eq:inverse}
+ c_q=\sum_{d\mid q}\mu(q/d)F(d)
+\end{equation}
+with the M\"obius function $\mu$. We round the conditional means of state values. Formula \eqref{eq:inverse} can then recover the coefficients at each level. No height bound, leading coefficient or endpoint constraint is imposed unless explicitly stated.
+
+The fixed-chain result also permits a parameter $\alpha>0$. Choose the prime valuations of $R_0$ independently, with tails $\PP(v_p(R_0)\ge j)=p^{-\alpha j}$ for $0\le j\le v_p(M_0)$, capped at $v_p(M_0)$. Set $R_i=\gcd(R_0,M_i)$. Thus for $d\mid M_i$,
+\[
+ \PP(R_i=d)=d^{-\alpha}\prod_{p\mid M_i/d}(1-p^{-\alpha}) .
+\]
+At $\alpha=1$ this is \eqref{eq:states} by the Chinese remainder theorem.
+
+\subsection{Conditional denominators}
+At a parent $R_i=d$ list its positive child probabilities $w_1,\ldots,w_s$. If all are rational let $D$ be their least common denominator, and otherwise write $D=\infty$. Define
+\begin{equation}\label{eq:eta}
+ \eta_i(d)=
+ \begin{cases}
+ (\lceil D/2\rceil-1)/D &D<\infty,\\
+ 1/2&D=\infty ,
+ \end{cases}
+ \qquad
+ A(y)=\sum_{i=1}^h\E[\eta_i(R_i)\mid R_h=y] .
+\end{equation}
+In particular both $D=1$ and $D=2$ give zero.
+
+\begin{theorem}[Fixed-chain formula]\label{th:fixed}
+Fix a divisor chain $M_0,\ldots,M_h=L$ with $M_i\mid M_{i-1}$ and the state law of exponent $\alpha>0$. For each final state $y$, $A(y)$ sums the conditional mean local error radii in \eqref{eq:eta}. Write $\Phi(t)=t^2-\dist(t,\Z)^2$.
+With complete labels, unrestricted height and unique successive nearest integers, the supremum on this chain is
+\begin{equation}\label{eq:fixed}
+ \sup_X(R_{\rm seq}-R_*)=\sum_{y\mid L}\PP(R_h=y)\Phi(A(y)).
+\end{equation}
+It is a maximum when all conditional probabilities are rational. Every tie-free input has zero excess if and only if $A(y)\le1/2$ on every terminal state of positive probability.
+\end{theorem}
+\begin{proof}
+The possible child means form the additive group $\sum_j w_j\Z$. For finite $D$ it is $D^{-1}\Z$. Indeed a common factor of the $Dw_j$ would divide their sum $D$ and contradict minimality of $D$, so B\'ezout's identity applies. In the other case the group contains one and an irrational number. By putting the fractional parts of $n+1$ multiples of this number into $n$ equal intervals, one finds a nonzero group element of absolute value less than $1/n$. Its multiples give density. Thus $\eta_i(d)$ is the supremum of the absolute error strictly below a half. Applying \eqref{eq:tower} conditionally yields the upper bound.
+
+For the reverse bound prescribe the terminal outputs, say all zero. For a parent prescribed to have value $k$, assign integer child values of mean $k+\eta_i(d)$ when $D$ is finite. Otherwise choose a realizable mean arbitrarily close to $k+1/2$ from below. Each parent rounds uniquely to its prescribed value. Since every child has a unique parent, continue simultaneously to the finest level. Formula \eqref{eq:inverse} realizes the resulting array. All errors have the same sign. Finiteness and continuity give the right side of \eqref{eq:fixed}, exactly in the rational case. Finally $\Phi(t)=0$ precisely for $0\le t\le1/2$.
+\end{proof}
+
+In the opening example the denominators are five and three, so $A(1)=2/5+1/3=11/15$ and $\Phi(A(1))=7/15$. Appendix~\ref{app:den} computes all denominators for positive integer $\alpha$. In particular if $\alpha=1$ and $M_0/L$ is a power of one prime, then $A(y)<1/2$ for all $y$, even when the exponent is reduced many times.
+
+\subsection{Two sharpness constructions}\label{s:sharp}
+For the remainder of the paper the arithmetic model has $\alpha=1$ unless specified. Choose distinct odd primes $p_1,\ldots,p_h$, let $M_i=\prod_{j>i}p_j$, and take
+\begin{equation}\label{eq:sharp}
+ X=\sum_{i=1}^h\frac{p_i-1}{2}\Id_{p_i\mid n}.
+\end{equation}
+Dropping $p_i$ leaves its mean $1/2-1/(2p_i)$ on top of a visible integer. This term disappears uniquely. Hence $Z_h=0$ and $\E X=h/2-\sum_i1/(2p_i)$. Letting all primes grow proves sharpness in Theorem~\ref{th:add}. For $h\ge2$ a finite tie-free chain has $|Z_h-u|<h/2$ on every terminal state, so it cannot attain the upper endpoint.
+
+\begin{lemma}[Prime blocks]\label{lem:blocks}
+For any $q\in(0,1)$ and a finite forbidden set of primes, the probability of no hit in a finite block of fresh odd primes can approach $q$ from either side. Finitely many such choices can be made independently.
+\end{lemma}
+\begin{proof}
+Start beyond a large cutoff. Multiply the factors $1-1/p$ until the product first crosses $q$. It tends to zero by divergence of $\sum_p1/p$, and each change is at most the reciprocal cutoff. In case of equality take the adjacent products. Repeat on disjoint prime sets and use the Chinese remainder theorem.
+\end{proof}
+
+For the ratio choose $h\ge2$ blocks with no-hit probabilities $q_i\downarrow1/2$ from above. Take $X$ to be the indicator that all blocks miss. Removing a block rounds its no-hit probability to one whenever the remaining blocks miss. Thus $Z_h=1$ while $m=0$ once $a=\prod_i q_i<1/2$. Consequently
+\[
+ R_*=a,\qquad R_{\rm seq}=1-a,\qquad R_{\rm seq}/R_*\longrightarrow2^h-1 .
+\]
+For $h=1$ the ratio is one whenever defined. The binary example has excess below one at every length. Large absolute and large relative losses need different tests.
+
+\section{How much intermediate precision is enough?}\label{s:bits}
+At step $i$ round to the nearest point of $Q_i^{-1}\Z$, where $Q_i\ge1$ is an integer and $Q_h=1$. The direct decision remains the nearest terminal integer to $u$. The intermediate grids need not be nested.
+\begin{theorem}[Precision and loss]\label{th:precision}
+Use the grid of step $1/Q_i$ at each intermediate level $1\le i<h$ and the integer grid at the final level. Set $\Phi(t)=t^2-\dist(t,\Z)^2$.
+Over inputs and divisor chains with unique successive decisions,
+\begin{equation}\label{eq:precision}
+ \sup\Delta=\Phi\left(\frac{1+\sum_{i<h}Q_i^{-1}}2\right).
+\end{equation}
+The upper bound holds for arbitrary decreasing information, including ties.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:tower} replace each half-unit bound by $1/(2Q_i)$. The last decision remains integral, so the same risk identity applies. For the other direction replace the coefficients in \eqref{eq:sharp} by $\lfloor p_i/(2Q_i)\rfloor$. All surviving terms are integers and belong to every grid. When prime $p_i$ is dropped its contribution to the mean is strictly below $1/(2Q_i)$ since $p_i$ is odd. It tends to that value as $p_i\to\infty$. The term therefore rounds to zero uniquely. The final drift tends to the argument of $\Phi$ in \eqref{eq:precision}.
+\end{proof}
+
+\begin{corollary}[Fractional bits]\label{cor:bits}
+For $h\ge2$, use $b$ binary fractional bits at each intermediate step. When $(h-1)2^{-b}\le2$ the worst excess is $(h-1)2^{-b}$. For $0<\epsilon\le2$ the least uniform precision guaranteeing $\Delta\le\epsilon$ is
+\begin{equation}\label{eq:bmin}
+ b_{\min}=\max\left\{0,\left\lceil\log_2\frac{h-1}{\epsilon}\right\rceil\right\}.
+\end{equation}
+Among nonnegative integer allocations with fixed sum $\sum_{i<h}b_i$, the optimal allocations have entries differing by at most one.
+\end{corollary}
+\begin{proof}
+For $0\le s\le2$, $\Phi((1+s)/2)=s$. Beyond this interval the function is strictly increasing, giving \eqref{eq:bmin} also at $\epsilon=2$. If $v\ge u+2$, replacing $(u,v)$ by $(u+1,v-1)$ reduces $2^{-u}+2^{-v}$ by $2^{-u-1}-2^{-v}>0$. Repeat and apply \eqref{eq:precision}.
+\end{proof}
+
+\subsection{A one-bit change in a six-step chain}
+For $h=6$ and tolerance $1/100$, \eqref{eq:bmin} gives nine fractional bits. To see eight fail on a specific chain, delete the primes
+\[
+ 521,\ 523,\ 541,\ 547,\ 557,\ 127
+\]
+in that order, starting from their product. Use coefficient one on each of the first five primes and $63$ on the last, with all other coefficients zero. The direct mean is $63/127+\sum_{p\ne127}1/p$, where the sum is over the five displayed primes. It rounds to one. With eight bits each $1/p$ in this sum is below $1/512$ and disappears. The final $63/127$ rounds to zero. Therefore
+\[
+ \Delta=2\sum_{p\ne127}\frac1p-\frac1{127}>
+        \frac{10}{557}-\frac1{127}>\frac1{100}.
+\]
+With nine bits the five increments round to $1/512$ each, so the last mean is $63/127+5/512>1/2$. The excess on this input drops to zero. Over all chains the bound is $5/512<1/100$.
+
+The bit allocation above adds the precisions per state across levels. If the number of stored states varies by level, total memory has different weights and the balancing argument need not apply.
+
+\section{Two exact budget curves}\label{s:budget}
+\subsection{The cost of producing one integer}
+Write $a_+=\max(a,0)$ and $B_j\sim\Bin(j,1/2)$, with $B_0=0$. For a nonnegative integer $k$ put $V_j(k)=\E(k-B_j)_+^2$. Here and below an expectation involving only a binomial variable refers to its indicated law.
+\begin{proposition}[Energy needed for a prescribed output]\label{pr:output}
+For $z=Z_h$ the conditional input energy $P_h(X^2)$ is almost surely at least
+\begin{equation}\label{eq:V}
+ V_h(|z|)=2^{-h}\sum_{j=0}^{\min(h,|z|)}\binom hj(|z|-j)^2 .
+\end{equation}
+For $z\ne0$ the bound is strict with unique successive decisions. It is the infimum on tie-free divisor chains with $L=1$ and prescribed output $z$.
+\end{proposition}
+\begin{proof}
+Extend $V_j$ evenly to the integers and interpolate linearly. This function is convex and nondecreasing on the positive half-line. On $\{Z_i=k\ne0\}$, $|P_i Z_{i-1}|\ge|k|-1/2$. By conditional Jensen, $P_i(V_j(Z_{i-1}))$ is at least
+\[
+ \tfrac12\{V_j(|k|)+V_j(|k|-1)\}=V_{j+1}(|k|).
+\]
+For $k=0$ use nonnegativity. Iterate from $V_0(|X|)=X^2$. At the last step the inequality is strict for nonzero $z$ without ties because every increment of $V_{h-1}$ on the nonnegative integers is positive, already from $B_{h-1}=0$.
+
+For $z\ge0$ take $h$ independent prime-block events of probabilities approaching $1/2$ from below and let $N$ count the events. Use $X=(z-N)_+$. On deletion of a block the larger of two adjacent values has probability greater than a half, or both values coincide. The rounded value is exactly the one with that event removed. Thus $Z_h=z$ and the energy approaches \eqref{eq:V}. Reflect the construction for $z<0$.
+\end{proof}
+
+\subsection{Truncated binomial moments}
+Fix $h\ge2$. Let $B=B_h$ and for $0\le d\le h$ define
+\begin{equation}\label{eq:moments}
+ \begin{aligned}
+ U_d&=\min(B,d),& \mu_d&=\E U_d,& \nu_d&=\E U_d^2,\\
+ w_d&=\Phi(\mu_d),& r_d&=\nu_d-w_d,& e_d&=\E(d-B)_+^2.
+ \end{aligned}
+\end{equation}
+In particular $e_d=\nu_d+d^2-2d\mu_d$ and $r_d=\min_{j\in\Z}\E(j-U_d)^2\le e_d$. The differences are
+\begin{equation}\label{eq:inc}
+ \mu_d-\mu_{d-1}=\PP(B\ge d),\qquad
+ \nu_d-\nu_{d-1}=(2d-1)\PP(B\ge d).
+\end{equation}
+All three sequences $e_d,r_d,w_d$ increase strictly. For $e_d$ this follows already from $B=0$, and for $w_d$ from $\mu_1>1/2$. For $r_d$ take a minimizing $j\in[0,d]$. If $j=d$, use $r_d=e_d>e_{d-1}\ge r_{d-1}$. Otherwise the risk at this same $j$ increases by $(2d-1-2j)\PP(B\ge d)>0$ from $d-1$ to $d$.
+
+For $b_d=r_d$ or $b_d=e_d$, set
+\begin{equation}\label{eq:envelope}
+ H_b(R)=\max\left\{\sum_{d=0}^hp_dw_d:
+       p_d\ge0,\ \sum_{d=0}^hp_d=1,\ \sum_{d=0}^hp_db_d\le R\right\}.
+\end{equation}
+This is the upper concave envelope of the points $(b_d,w_d)$ with a horizontal continuation. Each boundary point is a vertex or lies on an edge, so at most two truncation levels are needed.
+
+\begin{theorem}[Free terminal information]\label{th:curves}
+The objective is the excess risk $\Delta=R_{\rm seq}-R_*$. Write $H_r,H_e$ for the upper concave envelopes in \eqref{eq:envelope}, indexed by direct risk and nonnegative input energy, respectively.
+Fix $h\ge2$. Vary the initial period, the strict divisor chain and its terminal modulus. With complete labels, $\alpha=1$, and unique successive nearest integers, for $R>0$ one has
+\begin{equation}\label{eq:curves}
+ \begin{aligned}
+ \sup_{R_*\le R}\Delta
+ &=\sup_{X\ge0,\,R_*\le R}\Delta
+ =\sup_{\E X^2\le R}\Delta=H_r(R),\\
+ \sup_{X\ge0,\,\E X^2\le R}\Delta&=H_e(R).
+ \end{aligned}
+\end{equation}
+The energy constraint in the first line allows signed inputs. The upper estimates hold for arbitrary decreasing $\sigma$-algebras, with ties allowed. At $R=0$ the unrestricted problems have zero excess.
+\end{theorem}
+
+\subsection{The conditional moment inequality}
+Set $z=Z_h$, $t=|z-P_hX|$ and $v=P_h((z-X)^2)$. All conditional inequalities hold almost surely. Expectations involving only $B$ use its binomial law, holding any terminal parameters fixed. Let $\mathcal L$ be the piecewise linear interpolant through $(\mu_d,\nu_d)$, defined on $[0,h/2]$. Its successive slopes are $2d-1$, $1\le d\le h$, by \eqref{eq:inc}.
+\begin{lemma}\label{lem:moment}
+One has $v\ge\mathcal L(t)$. With unique successive decisions the inequality is strict for $t\ge\mu_1$.
+\end{lemma}
+\begin{proof}
+Choose an $\cF_h$-measurable sign $\sigma$ so that $D_i=\sigma(z-Z_i)$ satisfies $P_hD_0=t$. Then $D_h=0$ and $P_iD_{i-1}\le D_i+1/2$. For a convex nonincreasing $f$ on the integers with at most quadratic growth, use linear interpolation. Conditional Jensen gives
+\[
+ P_i f(D_{i-1})\ge (Tf)(D_i),\qquad
+ (Tf)(a)=\tfrac12(f(a)+f(a+1)).
+\]
+The operator $T$ preserves discrete convexity and monotonicity. For integers $0\le j<h$ take $g_j(a)=(j-a)_+(j+1-a)_+$. This is convex and nonincreasing, and is bounded above on $\Z$ by $(a-j)(a-j-1)$. Hence
+\[
+ \begin{aligned}
+ v-(2j+1)t+j(j+1)&\ge P_h g_j(D_0)\ge (T^h g_j)(0)\\
+ &=\E g_j(B)=\nu_j-(2j+1)\mu_j+j(j+1).
+ \end{aligned}
+\]
+The last equality follows by replacing $B$ by $U_j$ in the quadratic. The resulting lines have slopes $2j+1$ and join consecutive points. Taking their maximum gives $\mathcal L(t)$. When $j\ge1$, $(T^{h-1}g_j)(0)>(T^{h-1}g_j)(1)$ because the zero translation has positive mass. Without a tie the last child mean is strictly less than $1/2$, so the last Jensen bound with interpolation is strict. For $t\ge\mu_1$ one may use a supporting segment with $j\ge1$, including at $t=\mu_1$.
+\end{proof}
+
+\subsection{From conditional costs to the upper envelope}
+\begin{proof}[Proof of Theorem~\ref{th:curves}]
+Pointwise, write $t=(1-\lambda)\mu_{d-1}+\lambda\mu_d$, $0\le\lambda\le1$, and abbreviate the corresponding interpolation by $\overline a=(1-\lambda)a_{d-1}+\lambda a_d$. Convexity of $\Phi$ and Lemma~\ref{lem:moment} give the conditional inequalities
+\begin{equation}\label{eq:mix}
+ \Delta_{\rm cond}=\Phi(t)\le\overline w,\qquad
+ R_{*,{\rm cond}}=v-\Phi(t)\ge\overline\nu-\overline w=\overline r .
+\end{equation}
+Choose the smaller segment index at a shared endpoint. The interpolation weights are measurable, so taking their expectations gives a feasible mixture in \eqref{eq:envelope}. This proves the $H_r$ bound, including the signed energy case because zero is an available decision and $R_*\le\E X^2$.
+
+Suppose now that $X\ge0$, so $z\ge0$. On $\{z\le P_hX\}$ one has $P_h(X^2)\ge v\ge\overline\nu\ge\overline e$. The last comparison follows from $U_d\ge dB/h$, which implies $\mu_d\ge d/2$. On $\{z>P_hX\}$ choose $D_0=z-X$ in the proof of Lemma~\ref{lem:moment}. Apply the iteration to $a\mapsto(z-a)_+$ separately on each terminal event $\{Z_h=z\}$, $z\in\Z_{\ge0}$. It gives $P_hX\ge\E(z-B)_+$, so $t\le\E\min(z,B)$. Choose the interval with $\mu_{d-1}<t\le\mu_d$. Then $z\ge d$ by integrality. Since $t\le d$,
+\begin{equation}\label{eq:nonnegative}
+ P_h(X^2)=v+z^2-2zt\ge\mathcal L(t)+d^2-2dt\ge\overline e .
+\end{equation}
+At the right endpoint the last comparison is equality. At the left endpoint use $(d-U_{d-1})^2\ge(d-1-U_{d-1})^2$, then interpolate. This proves the $H_e$ bound.
+
+To realize a point, use $X=(d-N)_+$ from Proposition~\ref{pr:output}. The final output is $d$ and its difference from $X$ is $\min(N,d)$. Hence the successive risk, excess, direct risk and energy tend to $\nu_d,w_d,r_d,e_d$, respectively. Subtracting the direct terminal integer preserves the two risks and converts energy into direct risk. This translation is used only for the signed energy problem.
+
+For two points use independent blocks and remove them in parallel at each step. A separate block retained at the terminal level selects which input to use. Lemma~\ref{lem:blocks} approximates any desired mixing weight. Since the selector is always visible, conditional expectations and decisions act separately on each side. If the limiting mixture exhausts $R>0$, first mix in a small positive proportion of zero input with a second retained selector. The resulting strict slack absorbs the approximation errors. Let this proportion tend to zero. These constructions use only odd primes and have unique decisions. At zero budget the claim follows from Theorem~\ref{th:ratio}.
+\end{proof}
+Appendix~\ref{app:height} shows that the same suprema for $R>0$ are possible with coefficient height one and fixed endpoint values at every level. This uses extra retained primes and makes no assertion about the least period.
+
+\subsection{Six steps and the two endpoints}
+For $h=6$ the points from \eqref{eq:moments} are
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+$d$&0&1&2&3&4&5&6\\
+\midrule
+$\mu_d$&0&$63/64$&$15/8$&$81/32$&$23/8$&$191/64$&3\\
+$r_d$&0&$1/64$&$5/32$&$3/4$&$35/32$&$91/64$&$3/2$\\
+$e_d$&0&$1/64$&$5/32$&$3/4$&$75/32$&$351/64$&$21/2$\\
+$w_d$&0&$31/32$&$7/2$&$99/16$&$33/4$&$285/32$&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[htbp]
+\centering
+% Scales in big points: 144 per unit of budget, 16 per unit of excess.
+% Both broken lines use exact rational coordinates up to R=75/32.
+\begingroup
+\setlength{\unitlength}{1bp}
+\footnotesize
+\newcommand{\datapoint}[2]{\put(#1,#2){\special{pdf:content q
+  0.16 0.22 0.27 rg -2 -2 4 4 re f Q}}}
+\begin{picture}(388,184)(-25,-17)
+\put(0,0){\special{pdf:content q
+  .86 G .38 w 0 32 m 337.5 32 l 0 64 m 337.5 64 l
+  0 96 m 337.5 96 l 0 128 m 337.5 128 l S
+  .32 G .6 w 0 151 m 0 0 l 342 0 l S
+  72 0 m 72 -3 l 144 0 m 144 -3 l 216 0 m 216 -3 l 288 0 m 288 -3 l S
+  .38 G .6 w [2.2 2.2] 0 d 144 0 m 144 147 l S [] 0 d
+  1 J 1 j .14 .21 .27 RG 1.4 w 0 0 m 2.25 15.5 l 22.5 56 l S
+  .04 .29 .46 RG 1.45 w 22.5 56 m 157.5 132 l 204.75 142.5 l 216 144 l 337.5 144 l S
+  .68 .29 .1 RG 1.35 w [5 3] 0 d 22.5 56 m 108 99 l 337.5 132 l S
+  [] 0 d .04 .29 .46 rg 144 127.4 m 147 124.4 l 144 121.4 l 141 124.4 l h f
+  .68 .29 .1 rg 144 107.17647 m 147 104.17647 l 144 101.17647 l 141 104.17647 l h f Q}}
+\datapoint{2.25}{15.5}\datapoint{22.5}{56}\datapoint{108}{99}
+\datapoint{157.5}{132}\datapoint{204.75}{142.5}\datapoint{216}{144}
+\datapoint{337.5}{132}
+\put(-5,0){\makebox(0,0)[r]{$0$}}
+\put(-5,32){\makebox(0,0)[r]{$2$}}
+\put(-5,64){\makebox(0,0)[r]{$4$}}
+\put(-5,96){\makebox(0,0)[r]{$6$}}
+\put(-5,128){\makebox(0,0)[r]{$8$}}
+\put(0,160){\makebox(0,0){$\Delta$}}
+\put(72,-10){\makebox(0,0){$0.5$}}
+\put(144,-10){\makebox(0,0){$1$}}
+\put(216,-10){\makebox(0,0){$1.5$}}
+\put(288,-10){\makebox(0,0){$2$}}
+\put(352,0){\makebox(0,0){$R$}}
+\put(31,49){\makebox(0,0)[l]{$d=2$}}
+\put(108,88){\makebox(0,0){$d=3$}}
+\put(163,121){\makebox(0,0)[l]{$d=4$}}
+\put(337,121){\makebox(0,0)[r]{$d=4$}}
+\put(273,154){\makebox(0,0){$H_r$}}
+\put(262,110){\makebox(0,0){$H_e$}}
+\end{picture}
+\endgroup
+\caption{Six steps, $0\le R\le75/32$. The solid and dashed lines give $H_r$ and $H_e$ after they separate. Diamonds mark the optima at $R=1$.}
+\label{fig:budget}
+\end{figure}
+As Figure~\ref{fig:budget} shows, the risk chord from $d=2$ to $4$ passes above $d=3$. At $R=1$, weights $1/10,9/10$ give $H_r(1)=311/40$. For nonnegative energy the active edge joins $3$ to $4$. The weight at $4$ is $8/51$, giving $H_e(1)=1771/272$. In each case substitution of the seven points verifies that all lie below or on the active line. Appendix~\ref{app:single} derives the smaller single-state answers. Corollary~\ref{cor:fixed-six} shows that a fixed terminal modulus $L$ preserves the free risk supremum exactly when $10\mid L$. Every finite $L$ lowers the nonnegative energy supremum.
+
+For every $h\ge2$, $r_1=e_1=2^{-h}$ and $w_1=1-2^{1-h}$. Theorem~\ref{th:ratio} and the chord from zero show that both curves equal $(2^h-2)R$ through $2^{-h}$. Only $d=h$ has the largest ordinate. Since $\mu_h=h/2$ and $\nu_h=h(h+1)/4$, the first saturation budgets are
+\begin{equation}\label{eq:saturation}
+ r_h=\frac{h+\Id_{\{h\ {\rm odd}\}}}{4},\qquad e_h=\frac{h(h+1)}4 .
+\end{equation}
+
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<.25\textheight\newpage\fi
+\section{Why the two curves agree from step 52 onward}\label{s:52}
+\subsection{The last common truncation}
+\begin{theorem}[Unit budget interval]\label{th:52}
+Use full divisor labels, uniform residues, a free terminal modulus and unique successive decisions. Let $H_r(R)$ be the supremum of $R_{\rm seq}-R_*$ subject to $R_*\le R$ and $H_e(R)$ the supremum subject to $X\ge0$, $\E X^2\le R$. For every integer $h\ge52$,
+\begin{equation}\label{eq:52}
+ H_r(R)=H_e(R)\qquad(0\le R\le1).
+\end{equation}
+The least starting index valid for all later lengths is 52. Equality also holds throughout this interval at some earlier lengths, including 25.
+\end{theorem}
+The distinction between the last failure and the first coincidence can be seen from the following entries. Values in the middle columns are rounded to six decimals.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$h$ & $H_r(1)$ & $H_e(1)$ & $r$-edge & $e$-edge\\
+\midrule
+51&470.966192&470.958524&$(22,24)$&$(22,23)$\\
+52&487.614322&487.614322&$(22,23)$&$(22,23)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $m_d=d-\mu_d=\E(d-B)_+$ and $q_d=\PP(B<d)$. These $m_d$ are mean deficits, distinct from the decision $m$ of \eqref{eq:process}. Define $D=\max\{d:m_d\le1/2\}$. Since $\dist(\mu_d,\Z)=\dist(m_d,\Z)$,
+\begin{equation}\label{eq:mr}
+ r_d=e_d-\Phi(m_d),\qquad m_d-m_{d-1}=q_d,\qquad
+ e_d-e_{d-1}=2m_d-q_d .
+\end{equation}
+Thus precisely the points $0,\ldots,D$ are common to the two lists. A later point could nevertheless move the upper boundary over one of the common points.
+
+\begin{proposition}[Common boundary]\label{pr:common}
+For every $h\ge2$, let $i=D$ if $(r_D,w_D)$ lies on the upper risk boundary, including collinear contact. Otherwise put $i=D-1$. Then
+\begin{equation}\label{eq:contact}
+ \{R\ge0:H_r(R)=H_e(R)\}=[0,e_i]\cup[e_h,\infty).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $1\le d\le D$ the slope joining the neighboring common points is
+\begin{equation}\label{eq:slope}
+ s_d=\frac{(2d-1)(1-q_d)}{2m_d-q_d}-1 .
+\end{equation}
+The quantity $(2m_d-q_d)/(2d-1)$ is the weighted average of $q_1,\ldots,q_d$ with weights $2,\ldots,2,1$. It increases strictly, since the next average adds one more copy each of $q_d$ and $q_{d+1}$. Hence these slopes decrease strictly.
+
+For $d>D$ let $j\ge1$ be a nearest integer to $m_d$ and let $k=d-j$. Then $k$ is nearest to $\mu_d$. Evaluate the previous risk at this same $k$ and use the supporting line of $\Phi$ at $\mu_d$ of slope $2k$. This gives
+\begin{equation}\label{eq:laterslope}
+ r_d-r_{d-1}\ge(2j-1)(1-q_d),\qquad
+ \frac{w_d-w_{d-1}}{r_d-r_{d-1}}\le\frac{2k}{2j-1}\le h+1 .
+\end{equation}
+Indeed $2k\le2\mu_d+1\le h+1$. Thus if $D\ge2$ and $s_{D-1}\ge h+1$, every edge up to $D-1$ is on the risk boundary, since all later consecutive slopes are at most $s_{D-1}$. Appendix~\ref{app:52} proves this condition for $h\ge4096$ and verifies the same boundary property directly or by the slope test for smaller $h$. When $D=1$ the assertion through $D-1$ is empty.
+
+Since $r_d\le e_d$, we always have $H_r\ge H_e$. Through $i$, consecutive common points are on the risk boundary. There is no other abscissa strictly between consecutive ones, so each connecting segment is on that boundary, even at collinear contacts. The energy mixture of the same endpoints realizes this segment as well. Conversely, suppose $R<r_h$ and equality holds. An optimal energy mixture cannot put positive mass on a point beyond $D$. It would then use strictly less risk than $R$ for the same ordinate, contradicting strict increase of $H_r$ up to $r_h$. Nor can a risk point strictly below that boundary have positive mass in an optimal mixture, by replacement at its own cost. Thus $R\le e_i$. On $[r_h,e_h)$ only the risk curve has saturated. This proves \eqref{eq:contact}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:52}]
+For $h\ge4096$, Appendix~\ref{app:52} proves $e_{D-1}>1$. For $2\le h\le4095$ the same appendix computes whether $e_i\ge1$ with integer arithmetic. Its last failure is $h=51$. Since $e_h>1$ throughout, \eqref{eq:contact} gives the whole interval in \eqref{eq:52}. In particular this reasoning uses the supporting edges up to the unit budget. An equality at a single budget without the common boundary argument would not establish the claim.
+\end{proof}
+
+\subsection{What a fixed terminal modulus changes}
+Write $G_b$ for the supremum with one terminal state and $H_{b,L}$ for the supremum with fixed terminal modulus $L$, with $b=r$ for direct risk and $b=e$ for nonnegative energy. In both cases the initial modulus can vary. Appendix~\ref{app:single} proves the exact formulas for $G_b$ and
+\begin{equation}\label{eq:fixedL}
+ H_{b,L}(R)=\sup_{\substack{R_y\ge0\\ \sum_{y\mid L}\pi_yR_y\le R}}
+       \sum_{y\mid L}\pi_yG_b(R_y),\qquad \pi_y=\frac{\varphi(L/y)}L .
+\end{equation}
+The smallest mass is $1/L$. Both values vanish through $R=2^{-h}/L$, including the endpoint. On the next interval one is strictly increasing and the other is constant. Thus the hypothesis that terminal information is free in Theorem~\ref{th:52} cannot be replaced by any one finite $L$.
+
+\section{How large a period is needed for quadratic loss?}\label{s:period}
+\subsection{An exponentially small input}
+Logarithms without a base are natural. For $0\le x\le1/2$ let
+\[
+ I(x)=x\log(2x)+(1-x)\log(2(1-x)),\qquad 0\log0=0 .
+\]
+The function decreases strictly from $\log2$ to zero. For $0\le\rho\le\log2$ let $x_\rho\in[0,1/2]$ be the unique solution of $I(x_\rho)=\rho$. For $\rho>\log2$ put $x_\rho=0$.
+\begin{theorem}[Energy exponent]\label{th:exp}
+Fix $\rho\ge0$. For $0\le\rho\le\log2$, let $x_\rho\in[0,1/2]$ solve $x\log(2x)+(1-x)\log(2(1-x))=\rho$, and set $x_\rho=0$ above this range. With unrestricted initial modulus the maximum excess risk on the scale $h^2$ satisfies
+\begin{equation}\label{eq:exp}
+ \lim_{h\to\infty}h^{-2}\sup_{\E X^2\le e^{-\rho h}}\Delta=x_\rho^2 .
+\end{equation}
+The upper bound holds for arbitrary decreasing $\sigma$-algebras. Tie-free divisor chains with one terminal state and $X\ge0$ give the lower bound.
+\end{theorem}
+\begin{proof}
+If $\rho=0$ use Theorem~\ref{th:add} for the upper bound. Otherwise take $x_\rho<a<1/2$ and $k_0=\lceil ah\rceil$. By retaining $j=k_0-1$ in \eqref{eq:V},
+\[
+ V_h(k_0)\ge2^{-h}\binom h{k_0-1}=\exp(-hI(a)+O(\log h)),
+\]
+by the integral estimate for $\log(n!)$. Hence $\PP(|Z_h|\ge k_0)\le\exp[-h(\rho-I(a))+O(\log h)]$. For $k>h$, Jensen's inequality gives $V_h(k)\ge(k-h/2)^2\ge k^2/4$. Splitting at $k_0$ and $h$ shows $\limsup h^{-2}\E Z_h^2\le a^2$. Now $\Delta\le(\norm X_2+\norm{Z_h}_2)^2$. Let $a\downarrow x_\rho$.
+
+For $\rho<\log2$ fix $0<a<x_\rho$, take $k=\lfloor ah\rfloor$, and use $X=(k-N)_+$ from Proposition~\ref{pr:output}, with event probabilities in $(1/2-h^{-2},1/2)$. Each pattern has probability at most $(1+2h^{-2})^h$ times its fair probability. Summing up to $k$ and using increasing binomial coefficients on that range gives
+\[
+ \E X^2\le k^2\PP(N<k)\le\exp[-hI(a)+O(\log h)] .
+\]
+This meets the budget for large $h$ since $I(a)>\rho$. The final answer is $k$ although $X$ is nonzero only on a rare lower tail. Since $R_*\le\E X^2$, $\Delta\ge k^2-2k\E X$. Let $a\uparrow x_\rho$. For $\rho\ge\log2$ zero input suffices.
+\end{proof}
+
+\subsection{The least period at unit energy}
+Fix $0<x<1/2$. Let $M_{\min}(h,x)$ be the least initial modulus of a strict divisor chain of length $h$ admitting an integer state function with $\E X^2\le1$ and $\Delta\ge x^2h^2$. Fix any measurable tie convention, or restrict to tie-free successive decisions. By Theorem~\ref{th:exp} such chains exist for large $h$. At every level allow the full divisor set and unrestricted integer coefficients. Put
+\begin{equation}\label{eq:psi}
+ \Psi(x)=1-2x+2x\log(2x),\qquad
+ a_p=-\log(1-1/p),\qquad S=\sum_{p\mid M_0/L}a_p .
+\end{equation}
+The sum counts a prime just once, even if its exponent is reduced many times.
+
+\begin{theorem}[Least period at unit energy]\label{th:period}
+Fix $0<x<1/2$. For uniform residues ($\alpha=1$), let $M_{\min}(h,x)$ be the least initial modulus of a strict $h$-step divisor chain with full labels and unrestricted coefficient height admitting $\E X^2\le1$ and $R_{\rm seq}-R_*\ge x^2h^2$. Then
+\begin{equation}\label{eq:period}
+ \lim_{h\to\infty}\frac{\log\log\log M_{\min}(h,x)}{\log h}
+ =\frac{2}{1-2x+2x\log(2x)}.
+\end{equation}
+The same limit holds with $R_*\le1$ in place of $\E X^2\le1$. The necessary bound allows ties. The construction has unique decisions, one terminal state, an odd squarefree period and nonnegative input.
+\end{theorem}
+At $x=1/4$ the coefficient in \eqref{eq:period} is $4/(1-\log 2)$, between $13.03556$ and $13.03557$. A finite six-step example at this $x$ appears in \eqref{eq:finiteenergy}. The distinction between $I$ and $\Psi$ comes from the frequency of a useful change. Without a period bound one may use a probability close to a half at every step. When $S$ is of order $\log h$, the average available mass per step is small. The construction in Appendix~\ref{app:mass} uses rare events of probability about $S/h$ and integer decrements of size about $h/(2S)$.
+
+\begin{proposition}[The logarithmic prime budget]\label{pr:mass}
+Let $c>0$ be fixed and put $H=c\log h$. For fixed $0<z<1/2$ the following implications hold.
+\begin{enumerate}
+\item If $c\Psi(z)<2$, then $\displaystyle\limsup_{h\to\infty} h^{-2}\sup_{S\le H,\,R_*\le1}\Delta\le z^2$.
+\item If $c\Psi(z)>2$, there are chains with $S\le H$, $\E X^2=o(1)$ and $\liminf_{h\to\infty}\Delta/h^2\ge z^2$. Their prime blocks are disjoint and use consecutive primes above $h^4$.
+\end{enumerate}
+\end{proposition}
+Appendix~\ref{app:mass} proves the proposition by changing the probability of a single high-mass child at each sufficiently concentrated node. A uniform likelihood bound handles large input values.
+
+\begin{proof}[Proof of Theorem~\ref{th:period}]
+For large $M$ split its prime factors at $\log M$. Mertens' product estimate \cite{Dusart} gives the first term below. At most $\log M/\log\log M$ larger factors remain, each of weight at most $2/\log M$. Thus
+\begin{equation}\label{eq:primeperiod}
+ \sum_{p\mid M}a_p\le\log\log\log M+O(1).
+\end{equation}
+If the lower limit in \eqref{eq:period} were smaller than $2/\Psi(x)$, choose $c$ strictly between them. Along a subsequence we would have $S\le c\log h$. Choose $z<x$ close enough that $c\Psi(z)<2$. Proposition~\ref{pr:mass}(1) contradicts the required loss, even under the weaker risk bound.
+
+Conversely take $c>2/\Psi(x)$ and $z>x$ close enough that $c\Psi(z)>2$. For the consecutive primes of Proposition~\ref{pr:mass}(2), ending at $P$, Mertens' estimate gives $\log\log P\le H+O(\log\log h)$. Since $\log M_0\le P\log P$, we get $\log\log\log M_0\le c\log h+O(\log\log h)$. The strict gap $z>x$ ensures the required loss for all large $h$. Let $c$ decrease to $2/\Psi(x)$.
+\end{proof}
+
+\subsection{Removing both input bounds}
+Keep unique successive decisions and strict steps, but impose no bound on input energy, direct risk or coefficient height. Denote the corresponding least period by $M_{\rm free}(h,x)$.
+\begin{proposition}[Least initial modulus without an input budget]\label{pr:free}
+For fixed $0<x<1/2$ let $M_{\rm free}(h,x)$ be the least initial modulus allowing $R_{\rm seq}-R_*\ge x^2h^2$ on a strict $h$-step chain with full labels, uniform residues and no ties. With no bound on input energy, direct risk or height,
+\begin{equation}\label{eq:free}
+ \log M_{\rm free}(h,x)=(2x+o(1))h\log h .
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $r$ different primes change exponent, \eqref{eq:telescope} gives $A(y)<r/2$ for every $y$. Since $\Phi(t)\le t^2$, we need $r>2xh$. Therefore $M_0\ge r!$. For the upper bound use the first $r=\lceil2xh+\sqrt h\rceil$ odd primes and add $h-r$ extra copies of three, for large $h$. Remove one prime factor at a time down to $L=1$. Equality holds in \eqref{eq:telescope} and $2A(1)\ge r-\sum_{j=1}^r1/(j+1)$. The drift exceeds $xh$ by a quantity tending to infinity. Use $\Phi(t)\ge t^2-1/4$ and Theorem~\ref{th:fixed}. The prime number theorem bounds the largest prime used by $O(r\log r)$, while extra copies cost $O(h)$ in the logarithm. This proves \eqref{eq:free}.
+\end{proof}
+Appendix~\ref{app:4096} determines $M_{\rm free}(4096,1/4)$ exactly. Its 4096 is the prescribed chain length. The cutoff 4096 in Appendix~\ref{app:52} is a choice in an analytic estimate for a different problem.
+
+\section{How many steps can keep a small sieve output nonzero?}\label{s:conclusion}
+The preceding period problem allowed us to choose the input. Now fix an integer divisor sum and require it to survive the removal of all information. For $N\ge2$ put
+\begin{equation}\label{eq:sieve}
+ M_0=\operatorname{lcm}(1,\ldots,N),\qquad
+ X=F_c(n)=\sum_{q\le N}c_q\Id_{q\mid n},\qquad
+ P_N=\prod_{p\le N}(1-1/p),
+\end{equation}
+where the product is over primes, $n$ is uniform modulo $M_0$, $c_q\in\Z$ and $c_1=1$. The initial label set is an interval. At later levels we observe the full gcd and allow all divisor labels of the current modulus. The input energy is
+\[
+ \E X^2=\mathcal E_N(c)=\sum_{q,r\le N}\frac{c_qc_r}{\operatorname{lcm}(q,r)}
+\]
+by counting joint hits. Thus a bound on the quadratic form controls a question about the order in which observations are discarded.
+
+\begin{theorem}[Depth for a nonzero output]\label{th:depth}
+Take $n$ uniform modulo $M_0=\operatorname{lcm}(1,\ldots,N)$, $N\ge2$. Assume $X=F_c(n)=\sum_{q\le N,\,q\mid n}c_q\ge0$ on every residue, $c_1=1$ and $c_q\in\Z$. At each level observe the full gcd and round the conditional mean by $\nint(t)=\lfloor t+1/2\rfloor$. Let $h_{\min}$ be the shortest strict divisor chain length from $M_0$ to $1$ giving $Z_h\ne0$. With $P_N=\prod_{p\le N}(1-1/p)$, this minimum exists and
+\begin{equation}\label{eq:depth}
+ \left\lceil\log_2\frac{1}{\E X}\right\rceil
+ \le h_{\min}\le
+ \left\lceil\log_2\frac{1}{P_N}\right\rceil+1 .
+\end{equation}
+If $\E X^2=O(1/\log N)$, then $h_{\min}=\log_2\log N+O(1)$.
+\end{theorem}
+\begin{proof}
+For any integer input and any choice at ties, $|\nint(t)|\le2|t|$ gives
+\begin{equation}\label{eq:survival}
+ \PP(Z_h\ne0)\le\E|Z_h|\le2^h\E|X|\le2^h\E X^2 .
+\end{equation}
+Indeed, conditional expectation contracts the $L^1$ norm and $|j|\le j^2$ on $\Z$. The last output at modulus one is constant, proving the lower bound for a successful chain.
+
+For the upper bound, use $a_p=-\log(1-1/p)$ and capacity $b=\log 2$. Place the primes up to $N$ in increasing order in consecutive blocks. Close a block only when the next weight would exceed the remaining capacity. Each weight is at most $b$. In one step remove every power of every prime of one block. Each block misses with probability at least $e^{-b}=1/2$, independently of the remaining gcd.
+
+Initially $X=1$ at gcd one. Suppose the current values are nonnegative and the value at gcd one is at least one. Conditional on the next gcd being one, a miss of the deleted block makes the previous gcd one. The conditional mean is at least $1/2$, so rounding preserves a value at least one there. All other rounded values remain nonnegative. Induction gives $Z_h\ge1$.
+
+We bound the unused capacity. Apart from the last block, the first block is $\{2\}$ and the second, if present, is $\{3,5\}$, since $(2/3)(4/5)(6/7)<1/2$. These leave zero and $\log(16/15)<1/15$, respectively. In any later nonfinal block $J$, the unfilled amount $u_J$ is smaller than the next weight, hence smaller than $1/6$ and than every $a_p$ in $J$. Thus $\sum_{p\in J}a_p>b-1/6>1/2$ and $u_J<2\sum_{p\in J}a_p^2$. All nonfinal blocks together leave less than
+\[
+ \frac1{15}+2\sum_{m=7}^{\infty}\frac1{(m-1)^2}
+ <\frac1{15}+\frac25<b,
+\]
+using $a_p\le1/(p-1)$ and a telescoping bound. The last block leaves less than $b$. For $h$ blocks we obtain $hb<-\log P_N+2b$, which gives the integer upper bound in \eqref{eq:depth}. Finally $P_N\sim e^{-\gamma}/\log N$ by Mertens' estimate \cite{Dusart}, while $\E X\le\E X^2$. This proves the asymptotic statement.
+\end{proof}
+
+\begin{corollary}[Risk on a shortest chain]\label{cor:sieve-risk}
+Under the nonnegativity and rounding hypotheses of Theorem~\ref{th:depth}, assume $\E X^2=(\kappa+o(1))/\log N$ with $\kappa>0$. On every shortest chain from $M_0$ to one with nonzero final output,
+\[
+ \log_2\log N-\log_2\kappa+o(1)\le h_{\min},\qquad
+ (1-o(1))\frac{\log N}{\kappa}\le\frac{R_{\rm seq}}{R_*}=O(\log N).
+\]
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:survival}. Eventually $\E X<1/2$, so $m=0$ and $R_*=\E X^2$. The constant integer $Z_h\ge1$ gives $\Delta=Z_h^2-2Z_h\E X\ge1-2\E X$. The upper estimate follows from Theorems~\ref{th:ratio} and~\ref{th:depth}.
+\end{proof}
+
+\subsection{The role of ties and of the input}
+\emph{Specialization to the nonnegative sieve.} If $F_c$ minimizes the input energy over nonnegative divisor sums with unrestricted height and first coefficient one, then $\E X^2=L_{+,\infty}(N)$. Whenever $(\log N)L_{+,\infty}(N)\to\kappa_{+,\infty}>0$, the constant in Corollary~\ref{cor:sieve-risk} is $\kappa_{+,\infty}$. The signed minimum defining $C_{\Z}^*$ permits negative values and does not furnish the nonnegativity used here.
+Take $N=7$ and $X=(1-\Id_{2\mid n})(1-\Id_{3\mid n})$. Its mean is $1/3$, so a single step gives zero. The chain $420\to105\to1$ first rounds the mean $1/2$ up on the states missing three and then rounds $2/3$ to one. Thus two steps suffice, although the consecutive blocks in the proof use three.
+
+For $X=1-\Id_{2\mid n}$, every chain preserves the input until the modulus first becomes odd. The mean is then exactly $1/2$. Rounding down produces zero permanently, and no such chain is tie-free. For $X=1-2\Id_{2\mid n}$ the same transition has mean zero under any tie convention. The upper bound therefore uses both nonnegativity of the divisor sum and the indicated tie rule. The script \texttt{check\_sieve\_depth.py} counts residues and searches shorter chains for all nonnegative sums with $2\le N\le8$ and $c_2,\ldots,c_N\in\{0,\pm1\}$.
+
+\appendix
+\section{Conditional probabilities, ties and prime powers}\label{app:den}
+\subsection{Explicit denominators}
+For $\alpha=s\in\N$ put $a_{ip}=v_p(M_i)$ and $r_{ip}=a_{i-1,p}-a_{ip}$. Given $R_i=d$, a prime's finer exponent is determined unless $v_p(d)=a_{ip}$ and $r_{ip}>0$. For such a prime the additional exponent is truncated geometric with tail $p^{-sj}$ through $j=r_{ip}$. All conditional probabilities therefore have common denominator
+\begin{equation}\label{eq:Dden}
+ D_i(d)=\prod_{\substack{p:\,r_{ip}>0\\v_p(d)=a_{ip}}}p^{sr_{ip}} .
+\end{equation}
+The child at which every uncertain exponent reaches its previous cap has probability exactly $1/D_i(d)$. This proves minimality and gives a direct realization of the extremal mean. Start all children at $k$ and increase just this one by $D_i(d)\eta_i(d)$.
+
+For finite $D$ write $\eta(D)=(\lceil D/2\rceil-1)/D$. Then $\eta(D)\le(1-1/D)/2$, with equality for odd $D$. Use $1-\prod t_p\le\sum(1-t_p)$ for $t_p\in[0,1]$. Conditional on $R_h=y$, the probability of $v_p(R_i)=a_{ip}$ for $a_{ip}\ge a_{hp}$ is $\Id_{\{v_p(y)=a_{hp}\}}p^{-s(a_{ip}-a_{hp})}$. Multiplication by $1-p^{-sr_{ip}}$ makes the sum over $i$ telescope, giving
+\begin{equation}\label{eq:telescope}
+ A(y)\le\frac12\sum_{p\mid M_0/L}\Id_{\{v_p(y)=a_{hp}\}}
+        (1-p^{-s(a_{0p}-a_{hp})}).
+\end{equation}
+For a single changed prime the right side is strictly below a half. For several primes the estimate is exact if each step changes the exponent of only one odd prime. In particular repeated reductions of the same odd prime do not increase the bound.
+
+\subsection{Tie conventions}
+When ties can be chosen consistently in one direction, replace $\eta(D)$ by $\lfloor D/2\rfloor/D$. For half-integers always rounded down, use the backward construction with means on the upper side of the prescribed outputs. For rounding up reverse all signs. The same expression is an upper bound for rounding ties to even, since parent parities can constrain the direction. The tie-free qualification matters even on a single prime. On $4\to2\to1$ take $X=\Id_{2\mid n}+\Id_{4\mid n}$. Rounding halves down gives successive answers $\Id_{2\mid n}$ and zero. The direct mean is $3/4$, so the excess is $1/2$.
+
+\subsection{When is one prime always harmless?}
+\begin{proposition}\label{pr:alpha}
+For fixed $\alpha>0$, all tie-free inputs on all chains changing powers of a single prime have zero excess, for every prime, if and only if $\alpha$ is a positive integer.
+\end{proposition}
+\begin{proof}
+Sufficiency follows from \eqref{eq:telescope}. Write $r=p^{-\alpha}$. If $r$ is irrational, on $p^2\to p\to1$ we have $A(1)=(1+r)/2$. If $r=u/v$ in lowest terms with $u\ge2$, use $p^{b+1}\to p^b\to1$. The last denominator is $v^b$ by its top probability $u^b/v^b$. Thus
+\[
+ A(1)=\eta(v^b)+r^b\eta(v)\ge\tfrac12+(u^b\eta(v)-1)/v^b>\tfrac12
+\]
+for large $b$, since $v\ge3$. Hence $p^\alpha$ must be integral for all primes, and then $n^\alpha$ is integral for all positive integers $n$. If $\alpha$ is nonintegral take $k=\lfloor\alpha\rfloor+1$. The $k$th forward difference of $n^\alpha$ is the integral over $[0,1]^k$ of the $k$th derivative at $n+t_1+\cdots+t_k$. It is positive and tends to zero, contradicting integrality.
+\end{proof}
+
+\section{Height one at every level}\label{app:height}
+\begin{proposition}\label{pr:height}
+For $R>0$ the suprema in Theorem~\ref{th:curves} are unchanged if the input, every successive output and the direct output all satisfy
+\[
+ c_1=1,\qquad \sum_{q\mid M}c_q=0,\qquad \max_{q\mid M}|c_q|\le1
+\]
+at their respective moduli $M$. In the two problems with $X\ge0$ all intermediate values can be nonnegative.
+\end{proposition}
+\subsection{A disjoint expansion}
+Take ordered positions of specified colors, with a bit $z_i$ deciding whether the letter at position $i$ is read. For a nonempty word $w$ with neighboring letters distinct let $H_w$ indicate that the letters read contain $w$ as a subsequence. In the list restricted to $A$, contract every run of equal colors to one letter and write the result as $r(A)$. Then in the unique multilinear expansion
+\begin{equation}\label{eq:word}
+ [\prod_{i\in A} z_i]\,H_w
+ =(-1)^{|A|-|w|}\Id_{\{r(A)=w\}} .
+\end{equation}
+This identity is related to the subword formula of Knutson and Miller \cite[Theorem 4.1]{KM}. Here is a direct proof. Set the variables outside $A$ to zero. If the first remaining color differs from the initial letter of $w$, the function ignores that variable. Otherwise its coefficient is $H_{w'}-H_w$ on the remaining positions, where $w'$ deletes the initial letter and $H_\emptyset=1$. This follows by matching the earliest available first letter. If the next color is the same, only the second term can contribute to the full monomial and the sign flips. If it differs, only the first can contribute. The one-position case is immediate, giving induction and \eqref{eq:word}.
+
+Substitute for each bit the hit indicator of its own prime block, $1-\prod_{p}(1-\Id_{p\mid n})$. It has zero constant term and other coefficients in $\{0,\pm1\}$. A nonempty expanded label identifies all positions used because blocks are disjoint. Thus the height bound and disjoint supports for different words both survive.
+
+\subsection{Realizing a truncation}
+\begin{proof}[Proof of Proposition~\ref{pr:height}]
+Fix $d>0$. At $d$ retained positions alternate red and blue, beginning with red. Let their independent hit probabilities tend to one. Write $A_j$ for the indicator of matching the first $j$ letters of the alternating word and $K$ for the longest matched prefix. Thus $A_j=\Id_{\{K\ge j\}}$ and $\PP(K=d)\to1$. Their nonzero labels are pairwise disjoint by \eqref{eq:word}.
+
+Use $h$ further positions, each with two fresh block bits $U,V$. Read red if $U=1$, blue if $(1-U)V=1$ and nothing otherwise. Make the red probability $p<1/2$ close to a half and the hit probability of $V$ close to $1/(2(1-p))$ from below, using Lemma~\ref{lem:blocks}. Both colors then have probability below and tending to a half. Treat the two colors as consecutive positions in \eqref{eq:word}. Products using both at one time vanish. The remaining choices are identifiable from their labels, since blue uses the second block and red does not. Thus heights remain at most one.
+
+Let $P'_j$ indicate an alternating prefix of length $j$ in these active positions, and $N$ the length reached, continuing through $h$. At each time the next required color is determined by the past. Its conditional probability tends uniformly to $1/2$, so $N$ converges in distribution to $\Bin(h,1/2)$ for fixed $h$. Use
+\[
+ W=\sum_{j=1}^d A_j(1-P'_j)=(K-N)_+ .
+\]
+Remove the active positions in reverse order. The last available position can reduce $W$ by at most one and does so with conditional probability less than a half. The unique rounded answer is therefore the same formula with that position deleted. This holds for every retained pattern and all intermediate levels. The final answer is $K$.
+
+The direct answer conditional on $K=k$ is $a_k=\nint(\E(k-N)_+)$. There is no tie because the block denominators are odd. The adjacent means differ by a number in $[0,1]$. Hence $a_0=0$ and $\delta_j=a_j-a_{j-1}\in\{0,1\}$. In particular
+\[
+ a_K=\sum_{j=1}^d\delta_j A_j,\qquad
+ W-a_K=\sum_{j=1}^d A_j(1-\delta_j-P'_j).
+\]
+The retained labels separate the summands, and $P'_j$ has no constant term. Every coefficient of $W$, $a_K$, and the translated $W-a_K$ has absolute value at most one. The same holds after any number of deletions. Use $W$ for nonnegative problems and $W-a_K$ for signed energy. As $K\to d$ in probability, boundedness gives the moments of the intended truncation, including any limit at a direct tie by continuity of the minimum risk. For $d=0$ start from zero.
+
+For mixtures give each component its own retained labels and use independent retained hit selectors, as in Section~\ref{s:budget}. Expansions of a selector and its complement have height one. Each nonzero summand is identified by the retained labels of its component. Use another selector if slack is needed. Finally choose an independent retained squarefree product $D'$ of an odd number of odd primes. Write $Y'=\gcd(n,D')$ and at every level apply
+\begin{equation}\label{eq:gates}
+ W'\longmapsto\Id_{\{Y'=1\}}+\Id_{\{1<Y'<D'\}}W'.
+\end{equation}
+The second indicator has constant coefficient zero and coefficient $-\mu(D')-1=0$ at $D'$. Its remaining coefficients and those of the first indicator have absolute value at most one. Every nonzero term of $W'$ involves a separate retained label, preventing overlap. Since $Y'$ is visible throughout, this transformation commutes with the rounding decisions. It fixes the all-miss and all-hit values at one and zero respectively. Both exceptional probabilities $\varphi(D')/D'$ and $1/D'$ tend to zero by taking enough primes. For fixed $h$ the resulting change in any budget is arbitrarily small, so the strict slack argument still applies.
+\end{proof}
+
+\section{One terminal state and a prescribed terminal modulus}\label{app:single}
+\subsection{The strict endpoints}
+Use complete labels, unrestricted height and tie-free decisions throughout. The endpoint conditions in Appendix~\ref{app:height} are not imposed. Define $f(t)=\mathcal L(t)-\Phi(t)$ and $t_R=\mathcal L^{-1}(\min(R,\nu_h))$.
+\begin{theorem}[One terminal state]\label{th:single}
+For $h\ge2$ and $R>0$ the exact suprema with $L=1$ are
+\begin{equation}\label{eq:G}
+ \begin{aligned}
+ G_r(R)&=\sup\{\Phi(t):0\le t\le h/2,\ f(t)<R\},\\
+ G_e(R)&=\max\{\Phi(t_R),\ \max_{e_d<R}w_d\}.
+ \end{aligned}
+\end{equation}
+Set $G_r(0)=G_e(0)=0$. The first formula also applies to nonnegative inputs under a direct risk bound and to signed inputs under an energy bound.
+\end{theorem}
+\begin{proof}
+First approximate a point on any segment of $\mathcal L$. Let $N$ count $h$ events with probabilities tending to $1/2$ from below. Independently choose $C=d-1$ or $d$ with the desired limiting probabilities and use $X=\min(N,C)$. Retain this selector until the final step and then remove it together with the last block. While the selector is visible, each rounding deletes the current event. In the last step the mean is at most the probability of the last event, strictly below $1/2$. The output is zero and $(\E X,\E X^2)\to(t,\mathcal L(t))$. All choices are available by Lemma~\ref{lem:blocks}, including a constant selector.
+
+For direct risk this proves attainability in the limit whenever $f(t)<R$. Conversely Lemma~\ref{lem:moment} forces $f(t)<R$ if $t\ge\mu_1$. For $1/2<t<\mu_1$ we have $f(t)=1-t$, so moving $t$ slightly to the right produces strict slack if needed and increases $\Phi$. Values $t\le1/2$ have zero excess. This proves the first line. The input just used is nonnegative. Subtract its direct nearest integer to obtain the signed energy assertion.
+
+For nonnegative energy, if $z\le\E X$, use $\E X^2\ge v\ge\mathcal L(t)$ as in \eqref{eq:nonnegative}. The same segment construction, approaching $t_R$ from below, gives $\Phi(t_R)$. If $z>\E X$ and $\mu_{d-1}<t\le\mu_d$, that proof gives $z\ge d$. By Proposition~\ref{pr:output}, $\E X^2>V_h(z)\ge e_d$. The excess is at most $w_d$, and $X=(d-N)_+$ approaches it whenever $e_d<R$. This proves the second line.
+\end{proof}
+
+For $h=6$ and $R=1$, on $[\mu_3,\mu_4]=[81/32,23/8]$ the slope of $f$ is $7-6=1$ and $f(\mu_3)=3/4$. Its first crossing of one there is $89/32$. Later segments have both endpoint risks above one and $f$ is concave on each, since $\mathcal L$ is affine there. Thus $G_r(1)=\Phi(89/32)=123/16$. For energy, $e_3=3/4<1<e_4=75/32$ and $\nu_3>1$, so $G_e(1)=w_3=99/16$.
+
+\subsection{Allocating the budget among visible states}
+The probability of $y\mid L$ as a terminal gcd is $\pi_y=\varphi(L/y)/L$ by counting residues. Condition on $y$ and use the upper-bound proofs of Theorem~\ref{th:single}, which only need one terminal atom. This gives the upper bound in \eqref{eq:fixedL}. Conversely, for each $y$ choose a near-optimal single-state construction avoiding the primes of $L$ and those used for other $y$. At each step remove all chosen blocks for that step in parallel. The retained value $y$ selects the prescribed construction throughout. An atom assigned zero budget uses the zero input. Unused independent factors may be deleted to maintain strictness. The weighted risks and energies are exactly the corresponding averages, proving \eqref{eq:fixedL}.
+
+For clarity put $c=2^{-h}$. Both single-state functions vanish for $0\le R\le c$. Indeed, $f(t)=1-t\ge c$ on $[1/2,\mu_1]$, and on all later segments concavity gives $f\ge r_1=c$. For energy use $e_1=c$ and $t_c=c$. Just above $c$, both functions are positive. Since the masses are positive multiples of $1/L$ and the minimum occurs at $y=L$, it follows that
+\[
+ H_{b,L}(R)=0\quad\Longleftrightarrow\quad R\le c/L.
+\]
+When $c/L<R\le2c/L$ at most one atom can incur positive loss and it must have mass $1/L$. Give it the full budget. For $c<u=LR\le2c$, we have $\mu_1=1-c$, $\mu_2=2-(h+2)c\ge1$, and $f$ has slope one on $[\mu_1,1]$ with $f(1)=2c$. Also $r_2=(h+4)c-\max(0,2(h+2)c-1)\ge2c$. Concavity on the rest of the second segment and the endpoint bounds on later ones make the first crossing $t=1-2c+u$ decisive. Since $u\le\min(e_2,\nu_1)$, the energy optimum stays at $w_1$. Thus
+\begin{equation}\label{eq:window}
+ H_{r,L}(R)=\frac{1-4c}{L}+2R,\qquad
+ H_{e,L}(R)=\frac{1-2c}{L}\qquad(c/L<R\le2c/L).
+\end{equation}
+
+\begin{corollary}[Six steps with fixed terminal modulus]\label{cor:fixed-six}
+Fix $h=6$ and a terminal modulus $L\ge1$. Use full labels, unrestricted height and unique successive decisions. The direct-risk and nonnegative-energy suprema at unit budget are $H_{r,L}(1)$ and $H_{e,L}(1)$. Put
+\[
+ \mathcal P_L=\Big\{\sum_{y\in A}\pi_y:A\subseteq\{y:y\mid L\}\Big\},
+ \qquad j_L=\lceil 8L/51\rceil-1 .
+\]
+Under the assumptions of this appendix,
+\begin{equation}\label{eq:six-L}
+ \begin{aligned}
+ H_{r,L}(1)&=\tfrac{311}{40}-\min_{P\in\mathcal P_L}
+ \big\{(\tfrac9{10}-P)_++\tfrac78(P-\tfrac9{10})_+\big\},\\
+ H_{e,L}(1)&\le\tfrac{99}{16}+\tfrac{33}{16}\tfrac{j_L}{L}
+ \le\tfrac{1771}{272}-\tfrac{11}{272L}.
+ \end{aligned}
+\end{equation}
+Thus $H_{r,L}(1)=311/40$ exactly when $10\mid L$. The first energy bound is sharp exactly when $j_L/L\in\mathcal P_L$.
+\end{corollary}
+\begin{proof}
+Write $u$ for an atom's conditional budget. Here are the nonconstant pieces of $64G_r(u)$ as a function of $64u$. Each starts at the indicated right limit.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$64u$ & $(1,10]$ & $(10,48]$ & $(48,70]$ & $(70,91]$ & $(91,96]$\\
+\midrule
+Right limit & 62 & 224 & 396 & 528 & 570\\
+Slope & 2 & 4 & 6 & 2 & $6/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The values before and after this range are zero and $576$, respectively. To obtain the table, locate $r_{d-1}<u\le r_d$. By concavity of $f$ on each moment segment and the increasing endpoint risks, no later segment admits $f<u$. On $[\mu_{d-1},\mu_d]$ the crossing is on the initial increasing piece of $f$. There $\Phi$ has slope $2k$, with $k=1,2,3,3,3$ for $d=2,\ldots,6$. Thus the slopes in the table are $2k/(2d-1-2k)$. The strict inequality in \eqref{eq:G} selects the left limit at a jump.
+
+Split the atoms at $u=3/4$, putting mass $P$ in the group with $u>3/4$. In the lower group both lines of slopes $s=4,6$ through $(r_2,w_2)$ dominate $G_r$, by the table. In the upper group the same holds through $(r_4,w_4)$. For each slope the average excess is at most
+\[
+ \tfrac72+\tfrac{19}4P+s\big(1-\tfrac5{32}-\tfrac{15}{16}P\big).
+\]
+Taking the smaller bound gives the first line of \eqref{eq:six-L} as an upper estimate. For $9/10\le P<1$, give each lower atom $r_2+\epsilon$, distribute the rest uniformly per unit mass over the upper group and let $\epsilon\downarrow0$. The limiting upper budget lies in $[1,r_4]$, on the piece of slope six. For $P=1$ use $u=1$. For $13/16\le P<9/10$, give the upper group $r_4$ and the lower group $(1-Pr_4)/(1-P)\in(r_2,3/4]$, on the piece of slope four. Smaller $P$ gives a bound below the value for $P=1$. This proves equality by \eqref{eq:fixedL}. A mass of $9/10$ requires $10\mid L$. Conversely, if $10\mid L$, take the event $10\nmid R_h$.
+
+For energy assign $k=-1,0,1,2$ to the four successive budget ranges cut at $e_3,e_4,e_5$, putting each breakpoint in the range on its left. Formula \eqref{eq:G} gives the respective bounds $7/2,99/16,33/4,9$ since $e_{j+1}\le\nu_j$ for $j=2,3,4$. Thus
+\[
+ u>\tfrac34+\tfrac{51}{32}k,\qquad
+ G_e(u)\le\tfrac{99}{16}+\tfrac{33}{16}k .
+\]
+With $k_y$ the value assigned to atom $y$, $L\sum_y\pi_y k_y$ is an integer strictly below $8L/51$. This proves the energy estimates since $8L-51j_L\ge1$. For $k=-1,2$ the loss bound has a fixed positive gap. There are finitely many assignments, so equality in the first estimate requires only $k=0,1$ with total mass $j_L/L$ at one. Conversely such a subset permits truncations four and three on it and its complement, with strict budget slack.
+\end{proof}
+
+\section{The analytic tail and the integer certificate}\label{app:52}
+\subsection{All lengths at least 4096}
+We prove $D\ge2$, $s_{D-1}\ge h+1$ and $e_{D-1}>1$ in this range. The largest mass of $B$ is at most $1/\sqrt h\le1/64$. Indeed for $h=2n$ the central probability is at most $1/\sqrt{2n+1}$ by induction using the ratio $(2n+1)/(2n+2)$. An odd row of probabilities averages adjacent entries in the preceding even row.
+
+Set $a=h-2D$. Since $\E e^{t(h/2-B)}=\cosh(t/2)^h\le e^{ht^2/8}$, the choice $t=2/5$ gives $\PP(B\le2h/5)\le e^{-h/50}$. Thus $m_{\lfloor2h/5\rfloor}\le he^{-h/50}<1/2$ and $a\le h/5+2$. For the reverse inequality put $V=B-h/2$. Expanding the sum of independent centered bits gives $\E V^2=h/4$ and $\E V^4=(3h^2-2h)/16$. Symmetry and H\"older's inequality imply
+\[
+ \E(h/2-B)_+=\tfrac12\E|V|
+ \ge\frac{(\E V^2)^{3/2}}{2(\E V^4)^{1/2}}\ge\frac{\sqrt h}{4\sqrt3}.
+\]
+The mean positive part is nondecreasing and one-Lipschitz in the truncation point. Since $m_D\le1/2$, we have $D<h/2$ and $a\ge\sqrt{h/12}-1>8$.
+
+The ratio of successive binomial masses moving left from $D-1$ is at most $(D-1)/(h-D+2)$. The same ratio bounds successive left tails by summation. Hence
+\[
+ m_D=\sum_{j=1}^D q_j\le q_D\frac{h-D+2}{a+3}.
+\]
+Since $m_{D+1}=m_D+q_D+\PP(B=D)>1/2$ and $\PP(B=D)\le1/64$, it follows that
+\begin{equation}\label{eq:q}
+ 2q_D>\frac{31}{32}\frac{2(a+3)}{h+3a+10}>\frac{a+5}{h+2}.
+\end{equation}
+The second comparison uses $(a+3)/(a+5)\ge11/13$ and $(h+3a+10)/(h+2)\le8/5+16/4096$. As $2m_{D-1}\le1-2q_D$, equation \eqref{eq:slope} gives
+\[
+ s_{D-1}+1\ge
+ \frac{(2D-3)(1-q_{D-1})}{1-q_{D-1}-2q_D}\ge h+2 .
+\]
+The denominator is at least $2m_{D-1}-q_{D-1}>0$. For the last step use $2D-3=h-a-3$ and $2(h+2)q_D>(a+5)(1-q_{D-1})$ from \eqref{eq:q}.
+
+If $e_{D-1}\le1$ put $j=D-1-B$. The positive part of $(j+2)_+-j_+^2/5$ is supported on the eight integers $-1,\ldots,6$. Multiplied by five its values there are $5,10,14,16,16,14,10,4$, with sum 89. The maximal mass bound now gives
+\[
+ m_{D+1}\le e_{D-1}/5+89/(5\cdot64)\le153/320<1/2,
+\]
+contrary to the definition of $D$. This completes the infinite range.
+
+\subsection{Exact arithmetic below 4096}
+Let $A=2^h$ and $N,T,S$ be the partial sums of $\binom hj,j\binom hj,j^2\binom hj$ for $j<d$. With $\widehat m=Am_d$ and $\widehat e=Ae_d$, compute
+\begin{equation}\label{eq:ints}
+ \begin{aligned}
+ \widehat m&=dN-T,&\widehat e&=d^2N-2dT+S,\\
+ j_0&=\lfloor(\widehat m+A/2)/A\rfloor,&
+ A r_d&=\widehat e-2j_0\widehat m+j_0^2 A,\\
+ A w_d&=d^2 A-2d\widehat m+\widehat e-A r_d .
+ \end{aligned}
+\end{equation}
+Insert the current binomial coefficient into the three sums, then update it by the exact multiplier $(h-d)/(d+1)$. The first $d$ with $2\widehat m>A$ is $D+1$. For each $2\le h\le4095$, first check $D\ge2$, $s_{D-1}\ge h+1$ and $e_{D-1}\ge1$ by integer comparisons. When these suffice, the common chain of edges already covers the unit interval. Otherwise build both upper hulls. For points $a,b,c$ in increasing order of abscissa, remove the middle point and repeat while
+\[
+ (y_b-y_a)(x_c-x_b)\le(y_c-y_b)(x_b-x_a).
+\]
+Check collinear contact separately at $D$. In each fallback case verify that every point through $D-1$ is on the risk boundary. Of the 4094 lengths, 78 require both hulls, the largest being 101. The list with $e_i<1$ in \eqref{eq:contact} is precisely
+\[
+ \{2,\ldots,24\}\ \cup\ \{26,28,29,30,31,33,35,40,42,51\}.
+\]
+This procedure is implemented in \texttt{check\_budget\_windows.py}. At $h=51$ it gives
+\[
+ \begin{aligned}
+ 470.966191566888 &<H_r(1)<470.966191566889,\\
+ 470.958524233874 &<H_e(1)<470.958524233875 .
+ \end{aligned}
+\]
+
+\subsection{An independent supporting-line test}
+For a second computation, eliminate $T,S$ in \eqref{eq:ints}. With $p=\binom hd$ the identity $(h-2j)\binom hj=(j+1)\binom h{j+1}-j\binom hj$ summed against $1$ and $j$ yields
+\[
+ 2T=hN-dp,\qquad 2S=(h+1)T-(d-1)dp.
+\]
+For $h<52$ enumerate all points and all chords straddling one. For $52\le h\le4095$ find the consecutive common points with $e_d<1\le e_{d+1}$. With coordinates scaled by $A$, let $(x_0,y_0)$ be the left point and $(\delta x,\delta y)$ the difference vector. For every risk point $(x,y)$ test
+\[
+ \delta y(x-x_0)-\delta x(y-y_0)\ge0 .
+\]
+Since $e_j\ge r_j$ and $\delta y>0$, the same line supports the energy data. The common earlier slopes decrease, so the earlier consecutive segments also support both lists. The script \texttt{dual\_52\_independent.py} checks $8\,389\,278$ points on 4044 lines, with $8088$ equalities and no additional contacts.
+
+\section{The logarithmic prime budget}\label{app:mass}
+\subsection{Changing one conditional distribution}
+We give a proof specific to $H=c\log h$. Fix $0<z<1/2$. Work backwards from one terminal atom $y$ to the finest level. Write $m$ for the direct integer on this atom. If a parent has output $v$ and a child has output $v'$, denote the reduction in distance by
+\begin{equation}\label{eq:reduction}
+ D=|v-m|-|v'-m|\in\Z .
+\end{equation}
+Under the original child law $P$, the rounding rule and Jensen's inequality imply $\E_P D\le|v-\E_Pv'|\le1/2$. The reduction need not be bounded below.
+
+\begin{lemma}[One large child]\label{lem:tilt}
+Suppose a specified child has probability $1-\delta$, $0\le\delta\le1/4$. There exists a law $Q$ on the children with density $\ell=Q/P$ such that
+\begin{equation}\label{eq:kl}
+ \begin{aligned}
+ \E_Q D&\le z,\qquad \min(2z,2/3)\le\ell\le2,\\
+ \E_Q\log\ell&\le\delta\Psi(z)+2\delta^2,\qquad
+ \E_Q(\log\ell)^2\le C_z\delta .
+ \end{aligned}
+\end{equation}
+The constant $C_z$ is independent of all child outputs and probabilities.
+\end{lemma}
+\begin{proof}
+Let $j$ be the value of $D$ at that child. Set $a=2z$ for $j\le0$ and $a=2(1-z)$ for $j\ge1$. These two cases exhaust the possibilities by integrality. Multiply the probabilities of all other children by $a$ and assign mass $1-a\delta$ to the specified one. Thus
+\[
+ \E_Q D=a\E_P D+(1-a)j\le a/2+(1-a)j\le z .
+\]
+In the second case $1-a<0$, so the last comparison uses $j\ge1$. The two density values are $a$ and $(1-a\delta)/(1-\delta)$. The latter lies between $2/3$ and $4/3$ and differs from one by at most $4\delta/3$. This proves the density and second moment estimates, since the other children have total $Q$-mass $a\delta$.
+
+The relative entropy equals
+\[
+ K_a(\delta)=a\delta\log a+(1-a\delta)
+                     \log\frac{1-a\delta}{1-\delta}.
+\]
+Here $K_a(0)=0$, $K_a'(0)=\phi(a):=1-a+a\log a$, and
+\[
+ K_a''(\delta)=\frac{(a-1)^2}{(1-a\delta)(1-\delta)^2}\le32/9<4 .
+\]
+For $0<t<1$, $\phi(1-t)-\phi(1+t)$ starts at zero and has derivative $-\log(1-t^2)>0$. Thus $\phi(a)\le\phi(2z)=\Psi(z)$ in both cases. Taylor's formula proves \eqref{eq:kl}.
+\end{proof}
+
+\subsection{Repeated powers}
+Index the $h$ transitions in reverse order by $i=1,\ldots,h$. When a prime's exponent cap first increases on this traversal, include $a_p$ in the deterministic sum $s_i$ for that step. Thus $\sum_i s_i=S\le H$. A cap increase can change the observed exponent only if it is currently at the cap. Call such primes active for this step. Let $\sigma_i$ be the sum of $a_p$ over active increases that are not first increases. This sum depends on the path already seen. Set $u_i=s_i+\sigma_i$. The child at which none of the active exponents rises has probability
+\[
+ \prod_{p\ {\rm active}}(1-1/p)\ge e^{-u_i}.
+\]
+This follows from the independent geometric tails conditional on the current caps. The coarser history is a function of the current state.
+
+Take $\eta=H^{-1/3}$ for large $h$ so that $\eta\le1/4$. At $u_i\le\eta$ apply Lemma~\ref{lem:tilt} to this child, since $\delta\le1-e^{-u_i}\le u_i$. For $u_i>\eta$ keep the original law. We will also stop all changes after a likelihood threshold. In either case the density bounds in \eqref{eq:kl} hold, including after stopping. Let $Q$ denote the resulting path measure. Uniformly in the starting atom and the stopping rule used below,
+\begin{equation}\label{eq:repeat}
+ \E_Q\sum_i\sigma_i=O_z(1).
+\end{equation}
+Indeed after its first increase, a prime reaches the new cap with conditional probability at most $2/p$ under $Q$. After each further increase the probability of still reaching the cap is at most $1-\min(2z,2/3)(1-1/p)$, using the lower density bound on the event of no rise. Failure to reach a cap is permanent for all later increases. Summing a geometric series bounds the expected number of repeat activations by $4/(p\min(2z,2/3))$. Now sum over primes, using $\sum_p a_p/p<\infty$, to obtain \eqref{eq:repeat}.
+
+\subsection{Stopping the change of measure}
+Write $\ell_i$ for the conditional density and $Y_i=\log\ell_i$. As soon as the running sum of $Y_i$ first exceeds
+\[
+ T_h=(\Psi(z)+2\eta)H+H^{2/3},
+\]
+use the original transitions from the next step onward. Thus $\Lambda=\prod_i\ell_i$ is the path density and $\Lambda\le2e^{T_h}$ everywhere. Let $\mathcal G_{i-1}$ be the history before step $i$. For $b_i=\E_Q(Y_i\mid\mathcal G_{i-1})$, \eqref{eq:kl} yields
+\[
+ 0\le b_i\le(\Psi(z)+2\eta)u_i,\qquad
+ \E_Q(Y_i^2\mid\mathcal G_{i-1})\le C_z u_i.
+\]
+On unmodified steps both left sides vanish. The centered increments $Y_i-b_i$ are pairwise orthogonal, so their sum has second moment $O_z(H+1)$ by \eqref{eq:repeat}. On the event of stopping, the final sum is still greater than $T_h$ because later $Y_i$ vanish. Either the centered sum exceeds $H^{2/3}/2$ or $(\Psi(z)+2\eta)\sum_i\sigma_i>H^{2/3}/2$. Chebyshev's inequality and \eqref{eq:repeat} bound the stopping probability by $O_z(H^{-1/3})$.
+
+The expected number of steps with $u_i>\eta$ is at most $(H+O_z(1))/\eta=o(h)$. The expected number after stopping is also $o(h)$. On modified steps the conditional mean of \eqref{eq:reduction} is at most $z$, and elsewhere it is at most $1/2$. Summing the reductions, with $k=|Z_h-m|$ on the chosen terminal atom, gives
+\[
+ \E_Q|X-m|\ge k-(z+o(1))h .
+\]
+Since $\E_P\Lambda^2\le\sup\Lambda$, Cauchy's inequality gives the conditional lower bound
+\begin{equation}\label{eq:conditionalrisk}
+ \E_P(X-m)^2\ge\tfrac12 e^{-T_h}\big(k-(z+o(1))h\big)_+^2 .
+\end{equation}
+All errors are uniform in $y$, the chain and the allowed integer input. If $c\Psi(z)<2$, the lower bound for $k\ge(z+\epsilon)h$ diverges for every fixed $\epsilon>0$, since $T_h=(c\Psi(z)+o(1))\log h$. The total original probability of those terminal atoms tends to zero when $R_*\le1$. On the rest use $|Z_h-u|\le k+1/2$ and on the exceptional atoms use \eqref{eq:add}. Letting $\epsilon\downarrow0$ proves Proposition~\ref{pr:mass}(1).
+
+\subsection{Independent rare hits}
+For the converse put $s=H/h$, $q=1-e^{-s}$, $b=\lfloor1/(2q)\rfloor$ and $k=\lfloor zh\rfloor$. Starting just above $h^4$, fill $h$ consecutive disjoint blocks in order, stopping each immediately before its mass would reach or exceed $s$. Reuse the first unassigned prime to start the next block. Since $a_p\le2/p$ and the sum over all primes diverges, each block is nonempty for large $h$ and its mass is in $[s-2h^{-4},s)$. The hit indicators $I_i$ are independent with probabilities $q_i<q$, $q_i=q+O(h^{-4})$. Use
+\begin{equation}\label{eq:rare}
+ X=\left(k-b\sum_{i=1}^h I_i\right)_+ .
+\end{equation}
+Removing one block changes the conditional mean from the value with that block absent by at most $bq_i<1/2$. Successive rounding therefore deletes the events one by one and ends at $k$. The product of the primes is odd and squarefree, and $S\le H$.
+
+We have $\sum_i q_i=H+o(H)$ and $k/b=(2z+o(1))H$. Put $\lambda=-\log(2z)>0$. Exponential Markov and $\log(1-v)\le-v$ give
+\[
+ \begin{aligned}
+ \PP\left(\sum_i I_i<k/b\right)
+ &\le e^{\lambda k/b}\prod_i(1-q_i(1-e^{-\lambda}))\\
+ &\le \exp\!\left[-(\Psi(z)+o(1))H\right].
+ \end{aligned}
+\]
+Thus $\E X^2\le k^2\exp[-(\Psi(z)+o(1))H]=o(1)$ when $c\Psi(z)>2$. Finally $\Delta\ge k^2-2k\E X$, completing Proposition~\ref{pr:mass}(2). This argument uses neither a restriction on repeated prime powers in the upper estimate nor a height-one assumption in the construction.
+
+\subsection{A six-step construction under unit energy}
+Here is a finite example for $x=1/4$. Set aside the prime three as block zero. Assign each prime from 5 through 601, in increasing order, to whichever of five further blocks currently has the largest no-hit probability, breaking ties by the smaller block index. Thus each of $a_1,\ldots,a_5$ starts at one and an assignment to block $j$ multiplies $a_j$ by $1-1/p$. Exact products give
+\[
+ \min_j a_j>0.76428,\qquad
+ 0.26166222<A:=\prod_{j=1}^5a_j<0.26166223.
+\]
+Let $I_j$ indicate a hit in block $j$. Use the product of all six blocks as initial modulus and take
+\begin{equation}\label{eq:finiteenergy}
+ X=\left(2-I_0-2\sum_{j=1}^5 I_j\right)_+ .
+\end{equation}
+Remove blocks from five down to zero. The mean change on dropping block $j>0$ is at most $2(1-a_j)<1/2$, and on the last block it is $1/3$. Thus $Z_6=2$. Conditioning on no hit in blocks one through five gives $\E X=5A/3<1/2$ and $\E X^2=3A<1$. Consequently $m=0$ and $\Delta=4-20A/3>2.25558>6^2/16$. The script \texttt{check\_period.py} lists the blocks and verifies all $64$ input patterns. This 821-bit modulus is a feasible example. Its minimality is open here.
+
+\section{An exact unrestricted period at 4096 steps}\label{app:4096}
+\begin{theorem}[Least initial modulus at 4096 steps]\label{th:instance}
+Take $\alpha=1$, $h=4096$, $x=1/4$, full divisor labels, strictly decreasing moduli and unique successive nearest integers. No input energy, direct risk or height bound is imposed. A step may preserve the state function. For the target $\Delta\ge1\,048\,576$ and arbitrary terminal modulus,
+\begin{equation}\label{eq:instance}
+ M_{\rm free}(4096,1/4)=2^{2047}3^3
+        \prod_{\substack{5\le p\le17891\\p\ {\rm prime}}}p .
+\end{equation}
+Its binary length is $27\,611$.
+\end{theorem}
+\subsection{Attainment}
+Write $p_i$ for the $i$th prime, starting with $p_1=2$. We have $p_{2049}=17881$, $p_{2050}=17891$ and $p_{2051}=17903$. Use the modulus in \eqref{eq:instance}, $L=1$, and input
+\begin{equation}\label{eq:instanceX}
+ X=3\Id_{8\mid n}+13\Id_{27\mid n}
+       +\sum_{5\le p\le17891}\frac{p-1}{2}\Id_{p\mid n}.
+\end{equation}
+Sums and products with index $p$ in this appendix run over primes. Remove 2044 factors of two one at a time, keeping $8$ visible. These steps are strict decreases of the modulus and leave $X$ unchanged. Indeed $M_0/2^{2044}$ is already a period of $X$. Then remove all odd prime factors individually in $2051$ steps, counting three copies of three. Finally remove eight in one step. This gives $2044+2051+1=4096$ strict steps. When the cap on an odd prime falls from $j$ to $j-1$, its coefficient $(p^j-1)/2$ on the top state has conditional mean there
+\[
+ \frac{p^j-1}{2p}=\frac{p^{j-1}-1}{2}+\frac{p-1}{2p}.
+\]
+It rounds down uniquely. Away from that state the contribution is zero. The last contribution $3/8$ rounds to zero. Thus $Z_h=0$ and the exact direct mean $\mu$ satisfies
+\[
+ 2\mu=2050-\left(\tfrac14+\tfrac1{27}+\sum_{5\le p\le17891}\frac1p\right).
+\]
+Exact fractions give $1024.00128416<\mu<1024.00128417$. The direct output is $1024$ and $1048578.62<\Delta=2048\mu-1024^2<1048578.64$.
+
+\subsection{A ratio for excluding smaller periods}
+Let $Q=M_0/L=\prod_{p\mid Q}p^{u_p}$, $r=\omega(Q)$, $E=\Omega(Q)-h\ge0$, where $\omega$ counts distinct primes and $\Omega$ counts multiplicity. The last inequality uses strictness at every step. Define $C_h(r)=2^{h-r}\prod_{i=1}^r p_i$. This expression is increasing for $r\ge1$, also when $r>h$. Write $q_1<\cdots<q_r$ for the primes dividing $Q$. Then
+\begin{equation}\label{eq:price}
+ \frac{M_0}{C_h(r)}
+  =L\,2^E\prod_{i=1}^r\frac{q_i}{p_i}
+         \prod_{p\mid Q}(p/2)^{u_p-1}.
+\end{equation}
+After canceling common primes from the two sets, each missing $p\le p_r$ costs a separate factor at least $p_{r+1}/p$. Also \eqref{eq:telescope} and $\Phi(t)\le t^2$ require
+\begin{equation}\label{eq:debit}
+ 2048\le r-\sum_{p\mid Q}p^{-u_p}.
+\end{equation}
+In particular $r\ge2049$. The candidate in \eqref{eq:instance} is $9C_h(2050)$, which is smaller than $C_h(2051)$. Hence a smaller modulus has $r=2049$ or $2050$.
+
+\subsection{Excluding 2049 primes}
+For $r=2049$, the ratio in \eqref{eq:price} would be less than $9\cdot17891/2<161019$. A prime $3\le p\le14000$ that does not occur exactly once costs at least $\min(p/2,17891/p)$ in this ratio. These factors multiply since higher powers and replacements are paid for separately. Up to 181 the smaller factor is $p/2$. The product of the eight smallest such factors already exceeds $161019$. At worst the seven smallest odd primes can therefore be removed from the reciprocal sum in this range. The next prime is 23. For larger primes use the following table.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Range & Factor at least & Number omitted at most & Debit at most\\
+\midrule
+$191$--$1000$ & $17$ & 4 & $4/191$\\
+$1001$--$4000$ & $4$ & 8 & $8/1001$\\
+$4001$--$9000$ & $19/10$ & 18 & $18/4001$\\
+$9001$--$14000$ & $5/4$ & 53 & $53/9001$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row the next power of the factor lower bound exceeds $161019$. The last column sums to less than $0.04$. With $A=10^{12}$, direct integer addition gives
+\[
+ A^{-1}\sum_{23\le p\le14000}\lfloor A/p\rfloor
+ =1.063149513228>1.063 .
+\]
+Thus the sum in \eqref{eq:debit} exceeds one, a contradiction.
+
+\subsection{A sharper deduction for the prime two}
+For $r=2050$ the ratio in \eqref{eq:price} must be less than nine. In particular $2\mid Q$, since replacing two would already cost $17903/2$. We claim the stronger necessary condition
+\begin{equation}\label{eq:two}
+ 2048\le2050-\left(2^{-E}+\sum_{\substack{p\mid Q\\p>2}}p^{-u_p}\right).
+\end{equation}
+For a step deleting $t>0$ factors of two, at a state attaining the current cap for two the conditional denominator is $2^tD'$ with $D'$ odd. Twice the maximum tie-free error is at most
+\[
+ 1-\frac{2^{1-t}}{D'}\le (1-2^{-(t-1)})+(1-1/D').
+\]
+Off the cap the first summand is absent. For odd primes apply the same telescoping bound as in \eqref{eq:telescope}. The first summand, after projection to any terminal state, carries a probability factor at most $2^{-v}$ where $v$ is the total number of twos removed later. Replacing $v$ by the sum of the later $(t-1)_+$ increases the bound. The resulting terms telescope to $1-2^{-\sum(t-1)_+}$. Each step removes at least one prime factor, so $\sum(t-1)_+\le\Omega(Q)-h=E$. This proves \eqref{eq:two}.
+
+\par\penalty-120\relax
+\subsection{The final 29 branches}
+By \eqref{eq:price}, $0\le E\le3$. Only $p\in\{3,5,7,11,13,17\}$ can have an extra odd exponent $f_p=u_p-1>0$. Put $f_p=0$ for a missing prime and enumerate
+\[
+ t=2^E\prod_{3\le p\le17}(p/2)^{f_p}<9,\qquad
+ U=\min\{17891,\lfloor17903\,t/9\rfloor\}.
+\]
+Every prime up to $U$ must occur, since a missing one would already give $t\cdot17903/p\ge9$. Here $U\ge17$. For each of the six primes start its extra exponent at zero and increase it while $t<9$. At a leaf of this recursion compute
+\[
+ 2^{-E}+A^{-1}\sum_{3\le p\le U}\left\lfloor\frac{A}{p^{1+f_p}}\right\rfloor ,
+ \qquad f_p=0\quad(p>17).
+\]
+This bounds the parenthesis in \eqref{eq:two} from below. The minima below are rounded down to six decimal places.\nopagebreak[4]
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$E$&0&1&2&3\\
+\midrule
+Branches&19&7&2&1\\
+Minimum&2.538675&2.142895&2.029231&2.157186\\
+\bottomrule
+\end{tabular}
+\end{center}
+All exceed two, contradicting \eqref{eq:two}. Together with the construction this proves Theorem~\ref{th:instance}. The script \texttt{verify\_minimum\_4096.py} generates the primes by trial division and retains every branch. The bit length and the digest in its output identify the candidate. The exclusions above establish minimality.
+
+\begin{thebibliography}{CHM}
+\raggedright
+\bibitem[BK]{BK} L. B\"ottcher and G. Kernell.
+Examining the limits of the Condorcet Jury Theorem: Tradeoffs in hierarchical information aggregation systems.
+\emph{Collective Intelligence} \textbf{1} (2022), no.~2. \doi{10.1177/26339137221133401}.
+\bibitem[CHM]{CHM} M. P. Connolly, N. J. Higham and T. Mary.
+\href{https://eprints.maths.manchester.ac.uk/2778/1/paper.pdf}{Stochastic rounding and its probabilistic backward error analysis}.
+MIMS EPrint 2020.12, University of Manchester, 2020.
+\bibitem[BM]{BM} S. Boldo and G. Melquiond.
+\href{https://guillaume.melquiond.fr/doc/05-imacs17_1-article.pdf}{When double rounding is odd}.
+17th IMACS World Congress, 2005.
+\bibitem[KM]{KM} A. Knutson and E. Miller.
+Subword complexes in Coxeter groups. \arxiv{math/0309259}.
+\bibitem[Du]{Dusart} P. Dusart. Estimates of some functions over primes without R.H.
+\arxiv{1002.0442}.
+\bibitem[P0]{P0} ICARUS. \emph{Arithmetic of Phase Averaging. Spectral Triples, Arithmetic Rate--Distortion and Inverse Geometry}. Companion overview, manuscript, 17 December 2026.
+\bibitem[Lev]{Lev} C. Levrard.
+\emph{Nonasymptotic bounds for vector quantization in Hilbert spaces}. \arxiv{1405.6672}.
+\bibitem[PS]{PS} G. Pag\`es and A. Sagna.
+\emph{Improved error bounds for quantization based numerical schemes for BSDE and nonlinear filtering}. \arxiv{1510.01048}.
+\bibitem[BBP]{BBP} O. A. Bardou, S. Bouthemy and G. Pag\`es.
+\emph{Optimal quantization for the pricing of swing options}. \arxiv{0705.2110}.
+\bibitem[DI]{DI} P. Drineas and I. C. F. Ipsen.
+\emph{Stochastic rounding 2.0, with a view towards complexity analysis}. \arxiv{2410.10517}.
+\end{thebibliography}
+\end{document}

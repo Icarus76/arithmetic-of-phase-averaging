@@ -1,0 +1,324 @@
+{
+  "sizes_after_spectral": 76,
+  "rows": [
+    {
+      "a": 230,
+      "b": 304,
+      "overlap": [
+        13
+      ],
+      "directions": 0,
+      "max_steps": 0,
+      "min_margin_scaled": null
+    },
+    {
+      "a": 233,
+      "b": 300,
+      "overlap": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "directions": 74,
+      "max_steps": 3,
+      "min_margin_scaled": 1144640000
+    },
+    {
+      "a": 236,
+      "b": 296,
+      "overlap": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "directions": 28,
+      "max_steps": 3,
+      "min_margin_scaled": 2560000
+    },
+    {
+      "a": 237,
+      "b": 295,
+      "overlap": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "directions": 2428,
+      "max_steps": 8,
+      "min_margin_scaled": 5018067
+    },
+    {
+      "a": 240,
+      "b": 291,
+      "overlap": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "directions": 45,
+      "max_steps": 2,
+      "min_margin_scaled": 4739200000
+    },
+    {
+      "a": 241,
+      "b": 290,
+      "overlap": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "directions": 1848,
+      "max_steps": 5,
+      "min_margin_scaled": 8000000
+    },
+    {
+      "a": 245,
+      "b": 285,
+      "overlap": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "directions": 18,
+      "max_steps": 2,
+      "min_margin_scaled": 7226880000
+    },
+    {
+      "a": 246,
+      "b": 284,
+      "overlap": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "directions": 227,
+      "max_steps": 3,
+      "min_margin_scaled": 237600000
+    },
+    {
+      "a": 247,
+      "b": 283,
+      "overlap": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "directions": 6714,
+      "max_steps": 28,
+      "min_margin_scaled": 960000
+    },
+    {
+      "a": 255,
+      "b": 274,
+      "overlap": [
+        13,
+        14
+      ],
+      "directions": 0,
+      "max_steps": 0,
+      "min_margin_scaled": null
+    },
+    {
+      "a": 256,
+      "b": 273,
+      "overlap": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "directions": 0,
+      "max_steps": 0,
+      "min_margin_scaled": null
+    },
+    {
+      "a": 257,
+      "b": 272,
+      "overlap": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "directions": 78,
+      "max_steps": 3,
+      "min_margin_scaled": 36800000
+    },
+    {
+      "a": 258,
+      "b": 271,
+      "overlap": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "directions": 651,
+      "max_steps": 10,
+      "min_margin_scaled": 11677996
+    },
+    {
+      "a": 259,
+      "b": 270,
+      "overlap": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "directions": 976,
+      "max_steps": 10,
+      "min_margin_scaled": 15546516
+    }
+  ],
+  "special": [
+    [
+      56,
+      56,
+      56,
+      56,
+      26,
+      20,
+      20,
+      18,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      0
+    ],
+    [
+      58,
+      56,
+      56,
+      56,
+      24,
+      20,
+      20,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      2
+    ]
+  ],
+  "directions": 13087,
+  "max_steps": 28,
+  "min_margin_scaled": 960000,
+  "witness": {
+    "rows": 248,
+    "columns": 282,
+    "area": 69936,
+    "edges": 57604,
+    "blocks": [
+      [
+        48576,
+        2628
+      ],
+      [
+        5824,
+        576
+      ]
+    ]
+  },
+  "inverse_D": 69936
+}

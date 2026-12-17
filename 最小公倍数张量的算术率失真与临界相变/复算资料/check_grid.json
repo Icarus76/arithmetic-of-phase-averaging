@@ -1,0 +1,56 @@
+{
+  "euler": {
+    "odd_primes": 148932,
+    "cutoff": 2000000,
+    "scale": 1000000000000,
+    "gamma": [
+      577215664901,
+      577215664902
+    ],
+    "A3": [
+      1088551229652,
+      1088551229654
+    ],
+    "c3": [
+      2211203131757,
+      2211203131759
+    ]
+  },
+  "capacity": {
+    "triples": 2744,
+    "active_paths": 402776
+  },
+  "grid": {
+    "gram": [
+      [
+        77,
+        53,
+        35
+      ],
+      [
+        53,
+        41,
+        23
+      ],
+      [
+        35,
+        23,
+        21
+      ]
+    ],
+    "error_grid": "19/36",
+    "error_one_slice": "11/36",
+    "triples": 60681,
+    "near": 881,
+    "far": 59800,
+    "local_excess_tests": 364086
+  },
+  "supplement": {
+    "greedy": {
+      "maps_and_weights": 3645,
+      "zero_mass": 101,
+      "zero_mass_nonzero_map": 96
+    },
+    "signed_excess": 5265
+  }
+}
