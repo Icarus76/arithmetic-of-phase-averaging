@@ -31,14 +31,14 @@ CASES = {'0': ('check_inverse', 'check_divisors'),
         'check_sieve_depth')}
 
 PAPERS = {
-    '0': ('相位平均的算术：谱三元组、算术率失真与几何反演', 'Arithmetic of phase averaging. Spectral triples, arithmetic rate–distortion and inverse geometry'),
-    'I': ('最小公倍数张量的算术率失真与临界相变', 'Arithmetic rate–distortion and critical scaling of least common multiple tensors'),
-    'II': ('有损谱几何与等谱空间的算术辨识', 'Lossy spectral geometry and arithmetic distinguishability of isospectral spaces'),
-    'III': ('临界整系数筛的极限常数与 Poisson–Dirichlet 表示', 'Limiting constants and Poisson–Dirichlet representations for critical integer sieves'),
-    'IV': ('逐层取整的代价', 'The cost of successive rounding - conditional expectations and arithmetic realizations'),
+    '0': ('Arithmetic of Phase Averaging', 'Arithmetic of Phase Averaging - Spectral Triples, Arithmetic Rate-Distortion and Inverse Geometry'),
+    'I': ('Least Common Multiple Tensors', 'Arithmetic Rate-Distortion and Critical Scaling of Least Common Multiple Tensors'),
+    'II': ('Lossy Spectral Geometry', 'Lossy Spectral Geometry and Arithmetic Distinguishability of Isospectral Spaces'),
+    'III': ('Critical Integer Sieves', 'Limiting Constants and Poisson-Dirichlet Representations for Critical Integer Sieves'),
+    'IV': ('Successive Rounding', 'The Cost of Successive Rounding - Conditional Expectations and Arithmetic Realizations'),
 }
-COLLECTION = ('相位平均的算术（中文合订本）.pdf', 'Arithmetic of Phase Averaging (English Collection).pdf')
-GUIDES = ('论文修订说明.md', '数学写作原则与记号表.md', '有限计算复核索引.md', '临界整系数筛常数导读.md', '版权与访问.md', '参考文献与正文页码.html', 'CITATION.cff')
+COLLECTION = ('Arithmetic of Phase Averaging (Chinese Collection).pdf', 'Arithmetic of Phase Averaging (English Collection).pdf')
+GUIDES = ('Revision Notes.md', 'Notation and Writing Conventions.md', 'Computational Checks.md', 'Critical Integer Sieve Constant.md', 'Rights.md', 'Bibliography and Page Index.html', 'CITATION.cff', 'Citations.bib', 'How to Cite.md', '.zenodo.json')
 
 def check_manifest():
     manifest = ROOT / "SHA256SUMS.txt"
@@ -57,16 +57,16 @@ def check_manifest():
         folder = ROOT / PAPERS[paper][0]
         for name in cases:
             for ext in (".py", ".json"):
-                required.add(folder / "复算资料" / (name + ext))
-        chinese, english = PAPERS[paper]
-        required.update(folder / fn for fn in (chinese + ".pdf", english + ".pdf", english + ".tex"))
+                required.add(folder / "checks" / (name + ext))
+        _, english = PAPERS[paper]
+        required.update(folder / fn for fn in (english + " (Chinese).pdf", english + ".pdf", english + ".tex"))
     required.update(ROOT / name for name in COLLECTION + GUIDES)
     if required - seen:
         raise ValueError(f"Incomplete manifest: {required - seen}")
     print(f"OK   SHA-256 for {len(seen)} files", flush=True)
 
 def replay(paper, stem):
-    folder = ROOT / PAPERS[paper][0] / "复算资料"
+    folder = ROOT / PAPERS[paper][0] / "checks"
     script = folder / (stem + ".py")
     expected = json.loads(script.with_suffix(".json").read_bytes())
     command = [sys.executable, "-I", "-B", "-S", "-X", "utf8", str(script)]

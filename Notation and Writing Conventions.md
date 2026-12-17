@@ -1,6 +1,6 @@
 # 《相位平均的算术》数学写作规范与记号表
 
-**ICARUS · R4 · 2026 年 12 月 17 日**　[目录](index.html)　[临界常数导读](临界整系数筛常数导读.md)　[修订说明](论文修订说明.md)
+**ICARUS · R4 · 2026 年 12 月 17 日**　[目录](index.html)　[临界常数导读](Critical%20Integer%20Sieve%20Constant.md)　[修订说明](Revision%20Notes.md)
 
 ## 七条写作原则
 

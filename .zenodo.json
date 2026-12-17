@@ -1,0 +1,31 @@
+{
+  "title": "Arithmetic of Phase Averaging",
+  "creators": [
+    {
+      "name": "ICARUS",
+      "orcid": "0009-0005-1631-8843"
+    }
+  ],
+  "description": "<p><strong>What can a finite phase average reveal about a spectrum?</strong> If two integer frequencies differ by <em>n</em>, averaging their relative phase over the <em>q</em>th roots of unity keeps that term exactly when <em>q</em> divides <em>n</em>. This observation turns a question in spectral geometry into a family of divisibility measurements. The five preprints in <em>Arithmetic of Phase Averaging</em> study how much information those measurements retain when precision, storage or the number of observation stages is limited.</p>\n<p><strong>One problem, three coefficient models.</strong> Consider the divisor sum F(n) = ∑<sub>q | n, q ≤ N</sub> c<sub>q</sub>, with c<sub>1</sub> = 1. Over a complete period its mean square is ∑<sub>q,r ≤ N</sub> c<sub>q</sub>c<sub>r</sub>/lcm(q,r). How much does the minimum increase when real coefficients must be replaced by integers? The real minimum has leading constant 1 on the 1/log N scale. For unrestricted integer coefficients and divisor sums allowed to change sign, the third companion paper proves existence of the critical integer sieve constant Cℤ* and obtains <strong>1.47037 &lt; Cℤ* &lt; 3.51902</strong>. A second-moment formula uses a Poisson–Dirichlet partition scaled by two. The exact value and whether requiring every divisor sum to be nonnegative strictly increases the constant remain open.</p>\n<p><strong>Guide to the five papers</strong></p>\n<ol>\n<li><strong>Arithmetic of Phase Averaging: Spectral Triples, Arithmetic Rate-Distortion and Inverse Geometry.</strong> The overview reconstructs finite spectral energy tables from divisibility measurements and compares noise amplification for two-point probes and heat probes under equal scalar observation budgets.</li>\n<li><strong>Arithmetic Rate-Distortion and Critical Scaling of Least Common Multiple Tensors.</strong> For tensors with entries 1/lcm(i<sub>1</sub>,…,i<sub>d</sub>), the paper quantifies how the minimum number of slices decreases when the allowed error rises above the grid minimum.</li>\n<li><strong>Lossy Spectral Geometry and Arithmetic Distinguishability of Isospectral Spaces.</strong> In a common experiment on Milnor’s 16-dimensional isospectral flat tori, a labeled correlation tensor distinguishes the two candidates. At the specified tolerance Q²ε₀² = 118,080, the exact minimum capacity products are 57,600 for E₈ ⊕ E₈ and 69,936 for D₁₆⁺. The conclusion depends on the observation rule, grid and single triangle network.</li>\n<li><strong>Limiting Constants and Poisson-Dirichlet Representations for Critical Integer Sieves.</strong> Theorems 1.1 and 1.3 give the limit and bounds above. Theorems 4.4 and 4.5 give the doubled-partition representation and a common limiting optimizer. The comparison concerns the required moments, without identifying the two point processes in law.</li>\n<li><strong>The Cost of Successive Rounding: Conditional Expectations and Arithmetic Realizations.</strong> The paper compares rounding after each conditional average with making a single decision at the final stage. For a nonnegative low-energy family of divisor sums, the shortest chain preserving a nonzero output has length log₂ log N + O(1) under the observation and tie rules in Theorem 8.1.</li>\n</ol>\n<p><strong>中文摘要</strong>　《相位平均的算术》从一个简单问题出发：有限相位平均保留了哪些谱差？五篇论文依次研究谱三元组的反演稳定性、最小公倍数张量的算术率失真、等谱平坦环面的辨识、临界整系数筛常数与二倍 Poisson–Dirichlet 分割，以及逐层取整的风险。论文分别给出了整数限制的渐近代价和指定等谱实验中的最小容量。中英文稿采用相同的定理与公式编号，便于按篇引用和复核。</p>\n<p><strong>Files and reproducibility.</strong> The English collection has 123 pages and the Chinese collection 139. The ZIP contains both collections, ten individual PDFs, five standalone English LaTeX sources, a bibliography with page links and 24 Python checks with reference outputs. Extract it and open <em>index.html</em>. Run <em>python -I -B -S -X utf8 verify.py</em> with Python 3.10 or later. The checks cover finite calculations. The proofs of the limiting results are in the papers. These preprints have not undergone formal peer review.</p>\n<p><strong>Citation.</strong> ICARUS (2026). <em>Arithmetic of Phase Averaging</em>, version R4. For a specific result, include the individual paper title and theorem number. <a href=\"https://orcid.org/0009-0005-1631-8843\">ORCID 0009-0005-1631-8843</a> · <a href=\"https://github.com/Icarus76/arithmetic-of-phase-averaging/releases/tag/r4\">Versioned GitHub release</a>.</p>",
+  "keywords": [
+    "phase averaging",
+    "spectral triples",
+    "inverse spectral geometry",
+    "arithmetic rate-distortion",
+    "least common multiple tensors",
+    "slice rank",
+    "isospectral flat tori",
+    "integer sieve weights",
+    "critical integer sieve constant",
+    "Poisson-Dirichlet distribution",
+    "conditional expectation",
+    "successive rounding"
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "other-closed",
+  "language": "eng",
+  "version": "R4",
+  "publication_date": "2026-12-17"
+}

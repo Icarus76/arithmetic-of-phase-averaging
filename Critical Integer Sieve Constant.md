@@ -2,7 +2,7 @@
 
 **ICARUS · 《相位平均的算术》总论 §6.3 与专论 III 阅读导引**
 
-[中文论文](临界整系数筛的极限常数与%20Poisson–Dirichlet%20表示/临界整系数筛的极限常数与%20Poisson–Dirichlet%20表示.pdf)　·　[English paper](临界整系数筛的极限常数与%20Poisson–Dirichlet%20表示/Limiting%20constants%20and%20Poisson–Dirichlet%20representations%20for%20critical%20integer%20sieves.pdf)　·　[英文 LaTeX](临界整系数筛的极限常数与%20Poisson–Dirichlet%20表示/Limiting%20constants%20and%20Poisson–Dirichlet%20representations%20for%20critical%20integer%20sieves.tex)　·　[复算索引](有限计算复核索引.md)
+[中文论文](Critical%20Integer%20Sieves/Limiting%20Constants%20and%20Poisson-Dirichlet%20Representations%20for%20Critical%20Integer%20Sieves%20%28Chinese%29.pdf)　·　[English paper](Critical%20Integer%20Sieves/Limiting%20Constants%20and%20Poisson-Dirichlet%20Representations%20for%20Critical%20Integer%20Sieves.pdf)　·　[英文 LaTeX](Critical%20Integer%20Sieves/Limiting%20Constants%20and%20Poisson-Dirichlet%20Representations%20for%20Critical%20Integer%20Sieves.tex)　·　[复算索引](Computational%20Checks.md)
 
 ## 一个有限例子
 
